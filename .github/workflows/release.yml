@@ -229,8 +229,8 @@ jobs:
 
       - if: steps.done.outputs.skip != 'true'
         # To the account's TikTok inbox as a draft, which the owner posts from
-        # the app: until TikTok audits the app, direct posts are private only.
-        # Add --direct once audited (docs/tiktok.md).
+        # the app with the caption from the job summary: the app is a sandbox
+        # and not audited, so direct posts could only be private (docs/tiktok.md).
         run: npm run publish:tiktok -- "$ID"
         env:
           TIKTOK_OAUTH: ${{ secrets.TIKTOK_OAUTH }}

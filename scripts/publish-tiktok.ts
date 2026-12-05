@@ -10,7 +10,7 @@
 // Needs out/<id>/<id>-portrait.mp4 (npm run render), the episode's
 // <id>.publish.yaml, and TIKTOK_OAUTH: the JSON from `npm run tiktok:auth`
 // (the release workflow gets it from the `tiktok` environment).
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
@@ -126,4 +126,9 @@ for (let i = 0; ; i++) {
 }
 
 console.log(direct ? "Posted to TikTok" : "Sent to the TikTok inbox: open TikTok to post it. Caption to paste:\n\n" + caption);
+// Inbox uploads cannot carry a caption, so put it on the run's page, where it
+// is easy to copy from a phone (GitHub app or browser).
+if (!direct && process.env.GITHUB_STEP_SUMMARY) {
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## TikTok: ${id} is in the inbox\n\nOpen TikTok, tap the notification from Sigma Studio Publish, paste this caption and post.\n\n\`\`\`text\n${caption}\n\`\`\`\n`);
+}
 writeFileSync(path.join(root, "out", id, "tiktok.json"), JSON.stringify({ publishId: init.publish_id, mode: direct ? "direct" : "inbox", caption }, null, 2));
