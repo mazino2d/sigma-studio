@@ -2,15 +2,19 @@
 
 *Last updated: 5 December 2026*
 
-These terms cover **Sigma Studio Publisher**, the YouTube integration of [Sigma Studio](https://github.com/mazino2d/sigma-studio). It uploads Sigma Studio's own episodes to its own YouTube channel, **Sigma Studio** ([@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d)).
+These terms cover **Sigma Studio Publisher**, the publishing integration of [Sigma Studio](https://github.com/mazino2d/sigma-studio). It posts Sigma Studio's own episodes to its own accounts, all named **Sigma Studio**: the YouTube channel [@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d), the Facebook Page and the TikTok account.
 
 ## Who can use it
 
-Sigma Studio Publisher is an internal tool with one user: the owner of the Sigma Studio channel. It is not offered to the public, and no one else can sign in to it or upload through it. The source code is public under the repository's license; anyone who runs their own copy does so with their own Google Cloud project and credentials, and these terms do not cover that copy.
+Sigma Studio Publisher is an internal tool with one user: the owner of the Sigma Studio accounts. It is not offered to the public, and no one else can sign in to it or upload through it. The source code is public under the repository's license; anyone who runs their own copy does so with their own projects, apps and credentials, and these terms do not cover that copy.
 
 ## YouTube Terms of Service
 
 Sigma Studio Publisher uses the YouTube API Services. By using it you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms). Google's handling of data is described in the [Google Privacy Policy](https://policies.google.com/privacy).
+
+## Facebook and TikTok
+
+Posting to Facebook is subject to [Meta's Terms](https://www.facebook.com/terms.php) and [Platform Terms](https://developers.facebook.com/terms/); posting to TikTok, to [TikTok's Terms of Service](https://www.tiktok.com/legal/terms-of-service) and [Developer Terms](https://www.tiktok.com/legal/tik-tok-developer-terms-of-service).
 
 ## Content
 

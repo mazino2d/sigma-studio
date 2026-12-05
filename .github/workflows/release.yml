@@ -1,6 +1,7 @@
 # A tag named after an episode (for example ds-s01e01) renders it at 1080p,
 # publishes a GitHub Release with the video and captions, and posts it to the
-# YouTube channel and the Facebook Page. See docs/ci.md.
+# YouTube channel and the Facebook Page, and sends it to the TikTok inbox.
+# See docs/ci.md.
 name: Release
 
 on:
@@ -184,3 +185,55 @@ jobs:
 
       - if: steps.done.outputs.skip != 'true'
         run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook.json"
+
+  tiktok:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Only episode tags may deploy to this environment, and only it holds the
+    # TikTok credentials (everything-as-code: terraform/github).
+    environment:
+      name: tiktok
+    permissions:
+      contents: write # attach tiktok.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Sending twice would make a duplicate: a release that already has
+      # tiktok.json is done. Delete that asset to send again.
+      - name: Already sent to TikTok?
+        id: done
+        run: |
+          if gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx tiktok.json; then
+            echo "Already sent; skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.done.outputs.skip != 'true'
+        run: npm ci
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: out/${{ github.ref_name }}
+
+      - if: steps.done.outputs.skip != 'true'
+        # To the account's TikTok inbox as a draft, which the owner posts from
+        # the app: until TikTok audits the app, direct posts are private only.
+        # Add --direct once audited (docs/tiktok.md).
+        run: npm run publish:tiktok -- "$ID"
+        env:
+          TIKTOK_OAUTH: ${{ secrets.TIKTOK_OAUTH }}
+
+      - if: steps.done.outputs.skip != 'true'
+        run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/tiktok.json"

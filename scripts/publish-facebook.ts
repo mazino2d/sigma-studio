@@ -56,6 +56,12 @@ const call = async <T>(method: "GET" | "POST", url: string, params: Record<strin
 const { name } = await call<{ name: string }>("GET", `${GRAPH}/${page.page_id}`, { fields: "name" });
 if (name !== PAGE_NAME) throw new Error(`Token is for the Page ${name}, not ${PAGE_NAME}`);
 
+// The token never expires, but Meta's data access does, 90 days after the
+// sign-in (npm run facebook:auth); after that, posting fails. Warn two weeks ahead.
+const { data: debug } = await call<{ data: { data_access_expires_at?: number } }>("GET", `${GRAPH}/debug_token`, { input_token: page.page_token });
+const days = debug.data_access_expires_at ? (debug.data_access_expires_at * 1000 - Date.now()) / 86_400_000 : Infinity;
+if (days < 14) console.log(`::warning::Facebook data access expires in ${Math.floor(days)} days; run npm run facebook:auth again (docs/facebook.md)`);
+
 // Three phases: start (get a video id), upload the bytes, finish (publish).
 const { video_id: videoId } = await call<{ video_id: string }>("POST", `${GRAPH}/${page.page_id}/video_reels`, { upload_phase: "start" });
 const size = statSync(video).size;
