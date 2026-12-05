@@ -1,7 +1,8 @@
 id: ds-s01e01
 title: "Data scientist ở ngân hàng làm gì cả ngày?"
 topic: ds
-# Mentions a loan application, so the "not financial advice" line is shown.
+# Mentions a loan application, so the post description carries the
+# "not financial advice" line (never the video).
 disclaimer: true
 captions:
   burn_in: [portrait]
@@ -55,8 +56,10 @@ scenes:
     beat: takeaway
     visual: >-
       Sigma faces the camera; the line "Đặt đúng câu hỏi" stays on screen,
-      then a teaser card: a transactions table, blurred.
+      then the series outro card: "Data Science ở Sigma Bank", "Theo dõi để
+      xem tiếp", Sigma waving.
     narration: >-
       Data scientist giỏi không phải người có model phức tạp nhất, mà là
-      người đặt đúng câu hỏi, và biết dữ liệu nào trả lời được nó. Tập sau,
-      mình mở bảng giao dịch của Sigma Bank ra xem bên trong có gì.
+      người đặt đúng câu hỏi, và biết dữ liệu nào trả lời được nó. Mỗi tập,
+      một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó. Theo dõi để
+      xem tiếp nhé.

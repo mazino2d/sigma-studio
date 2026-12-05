@@ -7,7 +7,7 @@ Every episode, in every topic, takes place at **Sigma Bank**, a fictional digita
 - **Fictional.** Sigma Bank is not modelled on any real bank. Its name, colors, logo and tone must not resemble one.
 - **Fake data only.** Every number, chart and dataset is generated. No real customer data, and no figures, thresholds, processes or models from any real institution.
 - **Public knowledge only.** Episodes teach what textbooks, papers and public documentation already cover.
-- **Not financial advice.** Episodes about loans, interest or investing carry the disclaimer "educational content, not financial advice".
+- **Not financial advice.** Episodes about loans, interest or investing carry the disclaimer "educational content, not financial advice" in their post description, not in the video.
 
 ## Characters
 

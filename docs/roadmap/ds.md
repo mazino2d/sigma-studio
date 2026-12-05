@@ -2,7 +2,13 @@
 
 One concept per episode, made for short-form first: 60–90 seconds in 9:16 for TikTok, YouTube Shorts and Reels. Longer 16:9 compilations for YouTube can come later. Episodes are produced in order.
 
-Each episode follows the same arc: a hook question, a situation at [Sigma Bank](../universe.md), the concept with a visual, a common trap, and a one-line takeaway that leads into the next episode.
+Each episode follows the same arc: a hook question, a situation at [Sigma Bank](../universe.md), the concept with a visual, a common trap, and a one-line takeaway, then the series outro.
+
+The takeaway sums up this episode only; it does not tease the next one. Short-form viewers watch episodes alone and out of order, and a teaser for a specific episode reads as a jump. Every episode ends with the same outro:
+
+> Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó. Theo dõi để xem tiếp nhé.
+
+On screen: an outro card, "Data Science ở Sigma Bank" with "Theo dõi để xem tiếp", and Sigma waving.
 
 Episodes marked *(Manim)* need a math animation.
 
