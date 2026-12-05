@@ -21,9 +21,9 @@ Episodes go to the **Sigma Studio** channel (`@sigma.mazino2d`) as Shorts, from 
 4. **Store it.** In everything-as-code, `make secrets-edit STACK=terraform/github`, add the printed line, save, and apply `terraform/github` (a PR, or re-run the last apply). Then delete the downloaded client file and clear the terminal.
 5. **Release.** Push an episode tag, for example `git tag ds-s01e01 && git push origin ds-s01e01`.
 
-## Private until audited
+## Privacy
 
-Videos uploaded through the API by an unverified project are locked to private until the project passes YouTube's API compliance audit. Until then, make each upload public by hand in YouTube Studio, or upload the release's video by hand if YouTube refuses. Once audited, set `privacy: public` in the episode's `publish.yaml`.
+Uploads are public by default (`privacy` in the episode's `publish.yaml`: `public`, `unlisted` or `private`). Google can lock uploads from an unverified API project to private; this one was tested on 5 December 2026 and public uploads stay public. If uploads start coming out private, or more quota is needed, send the audit request below.
 
 ### Audit request
 
@@ -34,6 +34,7 @@ Videos uploaded through the API by an unverified project are locked to private u
 - **Channel**: <https://www.youtube.com/@sigma.mazino2d>
 - **Links**: repository <https://github.com/mazino2d/sigma-studio>, this page, privacy policy <https://github.com/mazino2d/sigma-studio/blob/main/docs/privacy.md>, upload code `scripts/publish-youtube.ts`.
 - **Quota**: the default is enough (a few uploads a week); no increase.
+- **Evidence**: architecture and user-flow diagrams, an upload-process document (the release run, the command, the API calls), and screenshots of the README's *Policies* section, [privacy.md](privacy.md) and [terms.md](terms.md), each with the address bar.
 
 ## Rotating the token
 
