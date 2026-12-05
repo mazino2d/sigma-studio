@@ -99,3 +99,20 @@ export type Timeline = {
   durationMs: number;
   scenes: TimelineScene[];
 };
+
+// Publishing copy for one episode, per platform: episodes/<topic>/<id>.publish.yaml.
+export const publishSchema = z.object({
+  youtube: z.object({
+    title: z.string().min(1).max(100),
+    description: z.string().max(4500),
+    tags: z.array(z.string()).default([]),
+    // Uploads from an unverified API project are private whatever is asked,
+    // until YouTube's API audit passes.
+    privacy: z.enum(["private", "unlisted", "public"]).default("private"),
+  }),
+});
+export type Publish = z.infer<typeof publishSchema>;
+
+// Added to every post of an episode with `disclaimer: true`. Never in the video.
+export const DISCLAIMER =
+  "Nội dung giáo dục, không phải tư vấn tài chính. Sigma Bank, các nhân vật và mọi số liệu trong video đều là hư cấu.";
