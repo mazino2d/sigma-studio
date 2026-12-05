@@ -56,8 +56,8 @@ const Fraud = ({ t }: { t: number }) => {
         OTP?
       </text>
       <g transform={`translate(0 ${(1 - hook) * -50})`} opacity={hook > 0.02 ? 1 : 0}>
-        <path d="M58 -10 L58 26 Q58 35 51 35 Q45 35 45 29" stroke={ink} strokeWidth="4" fill="none" strokeLinecap="round" />
-        <path d="M45 29 L42 33" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+        <path d="M76 -10 L76 50 Q76 59 69 59 Q63 59 63 53" stroke={ink} strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M63 53 L60 57" stroke={ink} strokeWidth="4" strokeLinecap="round" />
       </g>
       <g transform={`translate(72 72) rotate(${shake}) scale(${alert})`}>
         <circle r="15" fill="#EF4444" stroke={ink} strokeWidth="4" />
@@ -104,29 +104,30 @@ const Target = ({ t }: { t: number }) => {
   const fly = spring({ frame: t - 10, fps, config: { damping: 14, stiffness: 160 } });
   const hit = t - 10 - 8;
   const burst = interpolate(hit, [0, 10], [0, 1], clamp);
+  const burstFade = interpolate(hit, [6, 20], [1, 0], clamp);
   const wobble = hit > 0 ? Math.sin(hit * 1.4) * 4 * Math.max(0, 1 - hit / 20) : 0;
-  const cx = 46;
-  const cy = 56;
+  const cx = 56;
+  const cy = 60;
   return (
     <>
       <g transform={`rotate(${wobble} ${cx} ${cy})`}>
-        <circle cx={cx} cy={cy} r="36" fill="#fff" stroke={ink} strokeWidth="4" />
-        <circle cx={cx} cy={cy} r="26" fill={colors.orange} stroke={ink} strokeWidth="4" />
-        <circle cx={cx} cy={cy} r="16" fill="#fff" stroke={ink} strokeWidth="4" />
-        <circle cx={cx} cy={cy} r="7" fill={colors.main} stroke={ink} strokeWidth="4" />
+        <circle cx={cx} cy={cy} r="32" fill="#fff" stroke={ink} strokeWidth="4" />
+        <circle cx={cx} cy={cy} r="23" fill={colors.orange} stroke={ink} strokeWidth="4" />
+        <circle cx={cx} cy={cy} r="14" fill="#fff" stroke={ink} strokeWidth="4" />
+        <circle cx={cx} cy={cy} r="6" fill={colors.main} stroke={ink} strokeWidth="4" />
       </g>
-      {hit > 0 &&
+      {hit > 0 && burstFade > 0 &&
         [0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
-          const [x1, y1] = polar(cx, cy, 40 + 4 * burst, deg);
-          const [x2, y2] = polar(cx, cy, 46 + 10 * burst, deg);
-          return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink} strokeWidth="4" strokeLinecap="round" opacity={1 - burst * 0.7} />;
+          const [x1, y1] = polar(cx, cy, 36 + 4 * burst, deg);
+          const [x2, y2] = polar(cx, cy, 41 + 8 * burst, deg);
+          return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink} strokeWidth="4" strokeLinecap="round" opacity={burstFade} />;
         })}
       <g transform={`translate(${(1 - fly) * 70} ${(1 - fly) * -70})`} opacity={fly > 0.02 ? 1 : 0}>
         <line x1={cx} y1={cy} x2={cx + 26} y2={cy - 26} stroke={ink} strokeWidth="5" strokeLinecap="round" />
         <path d={`M${cx + 22} ${cy - 30} L${cx + 34} ${cy - 34} L${cx + 30} ${cy - 22} Z`} fill={colors.sky} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
         <circle cx={cx} cy={cy} r="3" fill={ink} />
       </g>
-      <g transform={`translate(18 16) scale(${ask})`}>
+      <g transform={`translate(19 15) scale(${ask * 0.75})`}>
         <path d="M-14 -12 H14 A4 4 0 0 1 18 -8 V8 A4 4 0 0 1 14 12 H-2 L-10 20 L-8 12 H-14 A4 4 0 0 1 -18 8 V-8 A4 4 0 0 1 -14 -12 Z" fill={colors.main} stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
         <text y="7" textAnchor="middle" fontSize="20" fontWeight="900" fill={ink}>?</text>
       </g>

@@ -1,4 +1,5 @@
-import { Composition, getStaticFiles, staticFile, type CalculateMetadataFunction } from "remotion";
+import { Composition, getStaticFiles, Still, staticFile, type CalculateMetadataFunction } from "remotion";
+import { BrandAvatar, BrandBanner } from "./Brand";
 import { Episode, type EpisodeProps } from "./Episode";
 import type { Format, Timeline } from "./schema";
 import { fps, sizes } from "./theme";
@@ -19,6 +20,8 @@ const calculateMetadata: CalculateMetadataFunction<EpisodeProps> = async ({ prop
 
 export const Root = () => (
   <>
+    <Still id="brand-avatar" component={BrandAvatar} width={800} height={800} />
+    <Still id="brand-banner" component={BrandBanner} width={2560} height={1440} defaultProps={{ handle: "@sigma.mazino2d" }} />
     {builtEpisodes.flatMap((id) =>
       (["portrait", "landscape"] as Format[]).map((format) => (
         <Composition
