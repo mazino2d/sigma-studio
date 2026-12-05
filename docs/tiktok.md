@@ -6,7 +6,7 @@ Episodes go to the **Sigma Studio** TikTok account from the release workflow ([C
 
 TikTok's Content Posting API has two modes:
 
-- **Inbox** (used): the video lands in the account's TikTok inbox as a draft. The owner opens TikTok, adds a sound if wanted, pastes the caption (the workflow log prints it, and `tiktok.json` on the release holds it) and posts it publicly. Works without TikTok's audit.
+- **Inbox** (used): the video lands in the account's TikTok inbox as a draft. The owner opens TikTok, adds a sound if wanted, pastes the caption (inbox uploads cannot carry one; the run's job summary shows it ready to copy, and `tiktok.json` on the release holds it) and posts it publicly. Works without TikTok's audit.
 - **Direct** (not used): the video is posted straight away. An unaudited app may only post privately: TikTok lists `PUBLIC_TO_EVERYONE` but refuses it at init with `unaudited_client_can_only_post_to_private_accounts` (tested 2026-12-06), so `--direct` falls back to `SELF_ONLY`.
 
 The app is **not submitted for review** on purpose. TikTok's [Content Sharing Guidelines](https://developers.tiktok.com/docs/en/content-sharing-guidelines) name "a utility tool to help upload contents to the account(s) you or your team manages" as an unacceptable direct-post use case, which is exactly this tool. So the workflow runs on the app's **sandbox** (`ci`), whose only target user is the Sigma Studio account, in inbox mode. TikTok may change or remove sandboxes; if the token stops working, run the setup again.
