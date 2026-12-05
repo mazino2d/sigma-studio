@@ -4,7 +4,8 @@ Rendering runs on GitHub Actions. The repository is public, so standard runners 
 
 ## Workflows
 
-- **Preview** (`.github/workflows/preview.yml`): on pull requests that touch episodes or the pipeline, renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact. Authenticates to GCP with Workload Identity Federation (repository variables `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`).
+- **CI** (`.github/workflows/preview.yml`): on pull requests that touch episodes or the pipeline, renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact. Authenticates to GCP with Workload Identity Federation (repository variables `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`).
+- **Required check**: `gate` passes when every job passed or was skipped (docs-only PRs skip rendering). Branch protection on `main` requires it; it is set in everything-as-code.
 - **Release** on tags: not built yet.
 
 ## Measured locally

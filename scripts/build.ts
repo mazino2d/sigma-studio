@@ -162,10 +162,11 @@ async function whisperWords(audio: string): Promise<{ text: string; startMs: num
   await installWhisperCpp({ version: WHISPER_VERSION, to: whisperPath, printOutput: false });
   await downloadWhisperModel({ model: WHISPER_MODEL, folder: whisperPath, printOutput: false });
 
-  // whisper.cpp reads 16 kHz mono WAV only.
+  // whisper.cpp reads 16 kHz mono WAV only. Remotion ships its own ffmpeg,
+  // so no system install is needed.
   const input = path.join(cacheDir, "whisper", `${audioHash}.16k.wav`);
   mkdirSync(path.dirname(input), { recursive: true });
-  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", audio, "-ar", "16000", "-ac", "1", input]);
+  execFileSync("npx", ["remotion", "ffmpeg", "-loglevel", "error", "-y", "-i", audio, "-ar", "16000", "-ac", "1", input]);
 
   const output = await transcribe({
     inputPath: input,
