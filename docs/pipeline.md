@@ -4,7 +4,7 @@ Every episode is a script in Git. CI turns it into narration, captions and video
 
 ## Status
 
-Episodes render locally and as previews on pull requests. Releases on tags and publishing are not built yet.
+Episodes render locally, as previews on pull requests, and as releases on tags, which also upload to YouTube. See [CI](ci.md).
 
 ```bash
 npm ci
@@ -13,6 +13,7 @@ npm run render -- ds-s01e01            # → out/ds-s01e01/ds-s01e01-portrait.mp
 npm run render -- ds-s01e01 --preview  # half resolution, ~35 s
 npm run studio                         # Remotion Studio, after a build
 npm run brand                          # channel avatar and banner → brand/
+npm run publish:youtube -- ds-s01e01 --dry-run  # what the release would send to YouTube
 ```
 
 Narration and word timings are cached in `.cache/` by content hash, so only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
@@ -20,6 +21,7 @@ Narration and word timings are cached in `.cache/` by content hash, so only scen
 - [Universe](universe.md): Sigma Bank, the fictional digital bank every episode takes place in
 - [Data science roadmap](roadmap/ds.md): the episode list, produced in order
 - [CI](ci.md): render times and how to keep them short
+- [YouTube](youtube.md): publishing to the channel, one-time setup
 
 ## Pipeline
 
@@ -37,7 +39,7 @@ episode YAML → TTS narration → Whisper word timings → Remotion render → 
 | CI | GitHub Actions: preview renders on pull requests, final renders on tags. See [CI](ci.md) for how it stays fast |
 | Storage | GitHub Releases, one tag per episode (for example `ds-s01e01`) |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | By hand at first; CI produces the video, thumbnail and metadata |
+| Publishing | YouTube Shorts from the release workflow (copy in `episodes/<topic>/<id>.publish.yaml`); TikTok and Facebook Reels by hand from the release for now |
 
 ## How a script drives the video
 

@@ -1,0 +1,133 @@
+# A tag named after an episode (for example ds-s01e01) renders it at 1080p,
+# publishes a GitHub Release with the video and captions, and uploads it to
+# the YouTube channel. See docs/ci.md.
+name: Release
+
+on:
+  push:
+    tags: ["*-s[0-9][0-9]e[0-9][0-9]"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  ID: ${{ github.ref_name }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Text-to-Speech
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: build-${{ hashFiles('episodes/**', 'pronunciations.yaml', 'scripts/build.ts') }}
+          restore-keys: build-
+
+      - run: npm run render -- "$ID"
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode
+          path: out/${{ github.ref_name }}/
+          retention-days: 30
+
+  release:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: out
+
+      - name: Create or update the release
+        run: |
+          files=(out/"$ID"-portrait.mp4 out/"$ID".srt)
+          if gh release view "$ID" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$ID" -R "$GITHUB_REPOSITORY" --clobber "${files[@]}"
+          else
+            gh release create "$ID" -R "$GITHUB_REPOSITORY" --title "$ID" --generate-notes "${files[@]}"
+          fi
+
+  youtube:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Only episode tags may deploy to this environment, and only it holds the
+    # channel's credentials (everything-as-code: terraform/github).
+    environment:
+      name: youtube
+      url: ${{ steps.publish.outputs.url }}
+    permissions:
+      contents: write # attach youtube.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Uploading twice would make a duplicate video: a release that already
+      # has youtube.json is done. Delete that asset to upload again.
+      - name: Already on YouTube?
+        id: done
+        run: |
+          if gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx youtube.json; then
+            echo "Already uploaded; skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.done.outputs.skip != 'true'
+        run: npm ci
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: out/${{ github.ref_name }}
+
+      - if: steps.done.outputs.skip != 'true'
+        id: publish
+        run: |
+          npm run publish:youtube -- "$ID"
+          echo "url=$(jq -r .url "out/$ID/youtube.json")" >> "$GITHUB_OUTPUT"
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+
+      - if: steps.done.outputs.skip != 'true'
+        run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube.json"

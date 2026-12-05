@@ -1,0 +1,13 @@
+# Publishing copy for ds-s01e01 (schema: publishSchema in src/schema.ts).
+# The disclaimer is appended automatically because the script sets
+# `disclaimer: true`.
+youtube:
+  title: "Data scientist ở ngân hàng làm gì cả ngày?"
+  description: |-
+    Không phải cả ngày train model AI. Một sáng thứ Hai ở Sigma Bank có ba câu hỏi: có nên cho chị Bình vay, tin nhắn xin mã OTP có phải lừa đảo, và tính năng mới có thật sự hiệu quả. Đó là credit scoring, fraud detection và A/B test.
+
+    Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó.
+
+    #datascience #hocdata #shorts
+  tags: [data science, khoa học dữ liệu, data scientist, credit scoring, fraud detection, A/B test, học data]
+  privacy: private

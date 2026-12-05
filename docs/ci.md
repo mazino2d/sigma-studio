@@ -6,7 +6,7 @@ Rendering runs on GitHub Actions. The repository is public, so standard runners 
 
 - **CI** (`.github/workflows/preview.yml`): on pull requests that touch episodes or the pipeline, renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact. Authenticates to GCP with Workload Identity Federation (repository variables `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`).
 - **Required check**: `gate` passes when every job passed or was skipped (docs-only PRs skip rendering). Branch protection on `main` requires it; it is set in everything-as-code.
-- **Release** on tags: not built yet.
+- **Release** (`.github/workflows/release.yml`): pushing a tag named after an episode (`git tag ds-s01e01 && git push origin ds-s01e01`) renders it at 1080p, creates a GitHub Release with the video and `.srt`, then uploads it to YouTube as a Short with Vietnamese captions and attaches `youtube.json` (video id and link) to the release. A release that already has `youtube.json` is not uploaded again; delete that asset to re-upload. The YouTube job runs in the `youtube` environment, which only episode tags may deploy to and which alone holds the channel's credentials (`YOUTUBE_OAUTH`); only repo admins may push episode tags. Both are managed in everything-as-code (`terraform/github`). Setup: [YouTube](youtube.md).
 
 ## Measured locally
 

@@ -142,11 +142,15 @@ Don't rewrite silently: propose the change, apply it when the user agrees.
 
 ## Mode: publish `<id>`
 
-Write `episodes/<topic>/<id>.publish.yaml` with Vietnamese copy per platform:
+Write `episodes/<topic>/<id>.publish.yaml` with Vietnamese copy per platform,
+in the shape of `publishSchema` in `src/schema.ts` (see
+`episodes/ds/ds-s01e01.publish.yaml`). The release workflow uploads the
+`youtube` part as is; check it with `npm run publish:youtube -- <id> --dry-run`.
 
 - **Title / caption** — hook-first, no clickbait the video doesn't pay off.
-- **Description** — two or three sentences, plus the disclaimer when the script
-  has `disclaimer: true`.
+- **Description** — two or three sentences, then the series line and the
+  hashtags. Don't write the disclaimer: it is appended automatically when the
+  script has `disclaimer: true`.
 - **Hashtags** — a few specific ones over many generic ones; mix Vietnamese
   and English (`#datascience`, `#hocdata`).
 - **Thumbnail text** — at most five words.
