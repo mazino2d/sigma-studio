@@ -1,0 +1,25 @@
+# CI
+
+Rendering runs on GitHub Actions. The repository is public, so standard runners cost nothing; the goal is fast feedback, not saving money.
+
+## Estimated time per short episode
+
+Estimates, not measurements. Replace them with real numbers once the first episode renders.
+
+| Step | Estimate | Notes |
+| --- | --- | --- |
+| Dependencies (Node, headless Chrome) | ~1 min | ~20 s with a cache |
+| TTS (Google Cloud) | seconds | Only when narration changes |
+| Whisper word timings | 30 s–1 min | Small model, cached |
+| Manim scene (when present) | 1–3 min each | Plus 3–5 min to install LaTeX without a prebuilt image |
+| Remotion render, 9:16 1080p | 1–3 min | 90 s at 30 fps is 2,700 frames on a 4 vCPU runner |
+| Upload to the release | seconds | |
+
+About 3–6 minutes per episode with caches, 8–12 minutes cold.
+
+## Keeping it fast
+
+- **Cache by content hash.** TTS audio, Whisper timings and Manim clips are keyed by a hash of their inputs (text, voice, pronunciation dictionary, scene source). Editing one scene redoes only that scene.
+- **Cheap previews on pull requests.** Render 540p, one format, and attach it to the pull request (1–2 minutes). Full 1080p renders run only on a release tag.
+- **Prebuilt image.** One container image with Node, Chrome, whisper.cpp, Manim and LaTeX, built by the `docker/` pipeline in [everything-as-code](https://github.com/mazino2d/everything-as-code) and pushed to `ghcr.io`. Jobs skip installation entirely.
+- **Parallel jobs.** A matrix job per format and per episode.
