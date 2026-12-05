@@ -1,0 +1,5 @@
+node_modules/
+# Build output: narration, timings and renders are reproducible from the scripts
+.cache/
+public/build/
+out/

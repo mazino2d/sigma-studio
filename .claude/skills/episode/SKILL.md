@@ -63,19 +63,29 @@ These come from `docs/universe.md`; a script that breaks one is not done.
    | Trap | ~10 s | The common mistake |
    | Takeaway | ~8 s | One sentence to remember, then the series outro from the topic's roadmap. No teaser for the next episode |
 
-4. Write the narration to length. The voice (`vi-VN-Chirp3-HD-Orus`) speaks
-   about **3.8 syllables per second**, so 60–90 s is **230–340 syllables**
-   (count space-separated words). Count, don't guess, and report the count.
+4. Write the narration to length. The voice (`vi-VN-Chirp3-HD-Orus`) runs at
+   about **3.4 syllables per second** including pauses (ds-s01e01: 241
+   syllables, 71 s), so 60–90 s is **200–300 syllables** (count
+   space-separated words, without the `|` marks). Count, don't guess, and
+   report the count.
 5. Write for the ear: short sentences, one idea each, numbers rounded and said
    the way people say them ("gần một phần trăm"), no parentheses, no symbols
    the voice would read out.
 6. Add every English term in the narration that the voice might mispronounce
-   to `pronunciations.yaml` (term → how to say it in Vietnamese spelling).
-   Captions keep the original term.
-7. Pick one visual per beat and describe it in English in `visual`. Use scene
-   types that exist in `src/`; if a beat needs a new one, describe it and say
-   that `render scene` must build it first.
-8. Save to `episodes/<topic>/<id>.yaml` in the format below, run `review` on it,
+   to `pronunciations.yaml` (term → how to say it in Vietnamese spelling, e.g.
+   `model: "mô đồ"`). Captions keep the original term.
+7. Mark up the narration for captions:
+   - `*words*` for the few phrases that carry the point of a sentence. Emphasis
+     is about meaning, not about a word being English or technical; two or
+     three per scene at most.
+   - ` | ` where a caption should end, so each caption is one idea a viewer
+     reads at a glance (up to ~20 words, about three lines).
+8. Pick one visual per beat, describe it in English in `visual`, and write its
+   `shots` with the types in `src/schema.ts`. Start a shot or an item when its
+   phrase is spoken with `at`; draw characters with `character` and concepts
+   with `icon`. If a beat needs a shot type or icon that doesn't exist, say
+   that `render` must build it first.
+9. Save to `episodes/<topic>/<id>.yaml` in the format below, run `review` on it,
    and show the user the narration read straight through, with the syllable
    count and estimated duration.
 
@@ -96,9 +106,13 @@ scenes:
   - id: hook
     beat: hook
     visual: "Big number '50 triệu' fills the screen, then shrinks to '8 triệu'"
+    shots:
+      - type: headline
+        text: "50 triệu?"
+        sub: "Một nửa có chưa tới 8 triệu"
     narration: >-
-      Số dư trung bình của khách Sigma Bank là năm mươi triệu. Nghe giàu nhỉ?
-      Nhưng một nửa số khách có chưa tới tám triệu.
+      Số dư trung bình của khách Sigma Bank là *năm mươi triệu.* | Nghe giàu
+      nhỉ? | Nhưng một nửa số khách có *chưa tới tám triệu.*
   - id: situation
     beat: situation
     visual: "..."
@@ -117,9 +131,10 @@ id and a concrete fix:
 - **Retention** — the hook works in the first 3 seconds without context; no
   slow intro, no "xin chào các bạn"; one concept only; the takeaway is one
   sentence.
-- **Length** — 230–340 syllables; flag scenes that run long.
+- **Length** — 200–300 syllables; flag scenes that run long.
 - **Ear** — sentences a listener can follow once; terms explained on first use;
-  nothing the voice will stumble on; pronunciations added.
+  nothing the voice will stumble on; pronunciations added; emphasis on the
+  point of each sentence, not on every term; captions break between ideas.
 - **Continuity** — characters behave as in `docs/universe.md`; nothing
   contradicts earlier episodes.
 

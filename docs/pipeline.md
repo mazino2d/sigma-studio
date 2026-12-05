@@ -4,7 +4,17 @@ Every episode is a script in Git. CI turns it into narration, captions and video
 
 ## Status
 
-Planning. Nothing renders yet.
+Episodes render locally and as previews on pull requests. Releases on tags and publishing are not built yet.
+
+```bash
+npm ci
+export GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)   # Text-to-Speech, billed to mazino2d-as-se1-sigma
+npm run render -- ds-s01e01            # → out/ds-s01e01/ds-s01e01-portrait.mp4 and .srt
+npm run render -- ds-s01e01 --preview  # half resolution, ~35 s
+npm run studio                         # Remotion Studio, after a build
+```
+
+Narration and word timings are cached in `.cache/` by content hash, so only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
 
 - [Universe](universe.md): Sigma Bank, the fictional digital bank every episode takes place in
 - [Data science roadmap](roadmap/ds.md): the episode list, produced in order
@@ -20,13 +30,24 @@ episode YAML → TTS narration → Whisper word timings → Remotion render → 
 | --- | --- |
 | Scripts | One YAML file per episode, validated with a zod schema |
 | Rendering | [Remotion](https://www.remotion.dev); math-heavy scenes in [Manim](https://www.manim.community), embedded as clips |
-| Narration | Google Cloud Text-to-Speech, voice `vi-VN-Chirp3-HD-Orus`, with a pronunciation dictionary |
-| Captions | Word timings from Whisper on the narration audio, text from the script. Every render ships a `.srt`; burning captions into the video is a per-episode option |
+| Narration | Google Cloud Text-to-Speech, voice `vi-VN-Chirp3-HD-Orus`, with a pronunciation dictionary (`pronunciations.yaml`) |
+| Captions | Word timings from Whisper (whisper.cpp, `small` model) on the narration audio, text from the script. Captions show whole ideas, not word by word. Every render ships a `.srt`; burning captions into the video is a per-episode option |
 | Formats | Short-form first: 9:16 for TikTok, YouTube Shorts and Reels. 16:9 for YouTube can come later from the same script |
 | CI | GitHub Actions: preview renders on pull requests, final renders on tags. See [CI](ci.md) for how it stays fast |
 | Storage | GitHub Releases, one tag per episode (for example `ds-s01e01`) |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
 | Publishing | By hand at first; CI produces the video, thumbnail and metadata |
+
+## How a script drives the video
+
+The zod schema in `src/schema.ts` is the reference; the [episode skill](../.claude/skills/episode/SKILL.md) explains how to write one.
+
+- **Narration** is split per scene. Text-to-Speech reads it with `pronunciations.yaml` applied; captions show it as written.
+- **Markup in narration**: `*words*` are emphasised (yellow marker in captions); ` | ` ends a caption there, so each caption carries one idea. A scene without `|` breaks captions after every sentence.
+- **Shots** are what is on screen during a scene: `headline`, `cards`, `boxes`, `flow`, `bar`. They share the scene's time by `weight`, or start when a phrase is spoken (`at`). Items inside a shot can also appear `at` a phrase.
+- **Pictures**: `cards` items take a `character` (drawn portraits of the [universe](universe.md) characters); `boxes` items and `headline` take an `icon` (drawn, animated pictures in `src/Icons.tsx`).
+- **Look**: neo-brutalism on warm paper, yellow as the main colour, set in `src/theme.ts`. Sigma, the narrator, is a living Σ that talks with the narration and changes mood with the beat.
+- **Glitch check**: the voice sometimes babbles nonsense mid-sentence. The build spots it as one word lasting over 1.5 s, synthesises again, and after three tries fails and asks for the sentence to be reworded.
 
 ## Episode ids
 
