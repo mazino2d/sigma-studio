@@ -1,0 +1,6 @@
+# How the narration voice should say terms it might get wrong. Keys are the
+# text as written in a script (captions keep it); values are what is sent to
+# text-to-speech instead. Add an entry when a render mispronounces a term.
+A/B: "ây bi"
+OTP: "ô tê pê"
+SQL: "ét kiu eo"

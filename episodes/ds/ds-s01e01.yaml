@@ -1,0 +1,62 @@
+id: ds-s01e01
+title: "Data scientist ở ngân hàng làm gì cả ngày?"
+topic: ds
+# Mentions a loan application, so the "not financial advice" line is shown.
+disclaimer: true
+captions:
+  burn_in: [portrait]
+sources: []
+scenes:
+  - id: hook
+    beat: hook
+    visual: >-
+      Sigma at a desk, a glowing "AI MODEL" sign above them. A big question mark
+      pops in, then the sign flickers off.
+    narration: >-
+      Data scientist ở ngân hàng cả ngày train model AI? Không hẳn.
+
+  - id: situation
+    beat: situation
+    visual: >-
+      Monday morning at Sigma Bank, three cards slide in one after another:
+      Bình's loan application for her online shop; a chat bubble from an
+      unknown account asking Cường for his OTP; the boss asking about last
+      week's new app feature.
+    narration: >-
+      Sáng thứ Hai ở Sigma Bank. Chị Bình nộp hồ sơ vay vốn cho shop online.
+      Một tài khoản lạ nhắn bác Cường xin mã OTP. Còn sếp thì hỏi: tính năng
+      mới ra tuần trước có làm khách dùng app nhiều hơn không?
+
+  - id: concept
+    beat: concept
+    visual: >-
+      The three cards turn into three labelled boxes, each lighting up as it
+      is named: "Credit scoring", "Fraud detection", "A/B test". Then an arrow
+      from "Câu hỏi kinh doanh" to "Câu hỏi dữ liệu" to "Quyết định".
+    narration: >-
+      Ba chuyện, ba câu hỏi dữ liệu. Có nên cho chị Bình vay, và vay bao
+      nhiêu? Đó là chấm điểm tín dụng. Tin nhắn kia có phải lừa đảo, và còn
+      ai đang bị nhắm tới? Đó là phát hiện gian lận. Tính năng mới thật sự
+      hiệu quả, hay chỉ là may mắn? Đó là thử nghiệm A/B. Việc của data
+      scientist là biến câu hỏi kinh doanh thành câu hỏi mà dữ liệu trả lời
+      được, rồi trả lời đủ chắc để người khác dám ra quyết định.
+
+  - id: trap
+    beat: trap
+    visual: >-
+      A day as a horizontal bar. Most of it fills with "Hiểu câu hỏi",
+      "SQL", "Dọn dữ liệu"; a thin sliver at the end is labelled "Model".
+    narration: >-
+      Cái bẫy là nghĩ phần lớn thời gian dành cho model. Thực tế, phần lớn
+      thời gian là hỏi lại cho rõ, viết SQL, và dọn dữ liệu. Model chỉ là
+      một phần nhỏ ở cuối. Vì dữ liệu sai thì model càng giỏi càng sai.
+
+  - id: takeaway
+    beat: takeaway
+    visual: >-
+      Sigma faces the camera; the line "Đặt đúng câu hỏi" stays on screen,
+      then a teaser card: a transactions table, blurred.
+    narration: >-
+      Data scientist giỏi không phải người có model phức tạp nhất, mà là
+      người đặt đúng câu hỏi, và biết dữ liệu nào trả lời được nó. Tập sau,
+      mình mở bảng giao dịch của Sigma Bank ra xem bên trong có gì.
