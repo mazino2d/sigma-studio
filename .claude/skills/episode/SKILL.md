@@ -41,7 +41,8 @@ These come from `docs/universe.md`; a script that breaks one is not done.
 3. **Public knowledge.** Teach only what textbooks, papers and public docs
    cover. If a fact needs a source, find one and put it in `sources`.
 4. **Not financial advice.** Episodes about loans, interest, cards or investing
-   set `disclaimer: true`.
+   set `disclaimer: true`; `publish` puts the line in the post description. It
+   is never shown in the video.
 5. **Correct.** Short is no excuse for wrong. Simplify, never distort; if a
    simplification would mislead, say "simplified" on screen or cut the claim.
 
@@ -60,7 +61,7 @@ These come from `docs/universe.md`; a script that breaks one is not done.
    | Situation | ~10 s | A Sigma Bank moment with one of the characters |
    | Concept | ~40 s | The idea, carried by one visual |
    | Trap | ~10 s | The common mistake |
-   | Takeaway | ~5 s | One sentence to remember, and a pointer to the next episode |
+   | Takeaway | ~8 s | One sentence to remember, then the series outro from the topic's roadmap. No teaser for the next episode |
 
 4. Write the narration to length. The voice (`vi-VN-Chirp3-HD-Orus`) speaks
    about **3.8 syllables per second**, so 60–90 s is **230–340 syllables**
