@@ -29,4 +29,4 @@ The Reel's description is the YouTube title and description from `<id>.publish.y
 
 ## Rotating the token
 
-Run steps 3 to 5 again. Removing the app from the Page (*Settings* → *Business integrations*) or changing the admin's password invalidates the old token.
+The Page token itself never expires, but Meta's *data access* does, 90 days after the sign-in; after that, posting fails until the owner signs in again. The workflow warns two weeks ahead. Run steps 3 to 5 again. Removing the app from the Page (*Settings* → *Business integrations*) or changing the admin's password invalidates the old token.

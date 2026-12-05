@@ -146,9 +146,9 @@ Write `episodes/<topic>/<id>.publish.yaml` with Vietnamese copy per platform,
 in the shape of `publishSchema` in `src/schema.ts` (see
 `episodes/ds/ds-s01e01.publish.yaml`). The release workflow uploads the
 `youtube` part as is, and posts the Facebook Reel with the YouTube title and
-description unless a `facebook.description` is set; check both with
-`npm run publish:youtube -- <id> --dry-run` and
-`npm run publish:facebook -- <id> --dry-run`.
+description unless a `facebook.description` is set, and sends TikTok the
+`tiktok.caption` (else the Facebook copy); check them with
+`npm run publish:<youtube|facebook|tiktok> -- <id> --dry-run`.
 
 - **Title / caption** — hook-first, no clickbait the video doesn't pay off.
 - **Description** — two or three sentences, then the series line and the

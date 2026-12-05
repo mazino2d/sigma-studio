@@ -10,6 +10,8 @@
     "publish:youtube": "tsx scripts/publish-youtube.ts",
     "facebook:auth": "tsx scripts/facebook-auth.ts",
     "publish:facebook": "tsx scripts/publish-facebook.ts",
+    "tiktok:auth": "tsx scripts/tiktok-auth.ts",
+    "publish:tiktok": "tsx scripts/publish-tiktok.ts",
     "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-banner brand/banner.png --image-format=png && remotion still brand-cover brand/facebook-cover.png --image-format=png",
     "typecheck": "tsc --noEmit"
   },

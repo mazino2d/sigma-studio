@@ -4,7 +4,7 @@ Every episode is a script in Git. CI turns it into narration, captions and video
 
 ## Status
 
-Episodes render locally, as previews on pull requests, and as releases on tags, which also post to YouTube and Facebook. See [CI](ci.md).
+Episodes render locally, as previews on pull requests, and as releases on tags, which also post to YouTube and Facebook and send to the TikTok inbox. See [CI](ci.md).
 
 ```bash
 npm ci
@@ -15,6 +15,7 @@ npm run studio                         # Remotion Studio, after a build
 npm run brand                          # channel avatar and banner → brand/
 npm run publish:youtube -- ds-s01e01 --dry-run  # what the release would send to YouTube
 npm run publish:facebook -- ds-s01e01 --dry-run # and to Facebook
+npm run publish:tiktok -- ds-s01e01 --dry-run   # and to TikTok
 ```
 
 Narration and word timings are cached in `.cache/` by content hash, so only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
@@ -24,7 +25,8 @@ Narration and word timings are cached in `.cache/` by content hash, so only scen
 - [CI](ci.md): render times and how to keep them short
 - [YouTube](youtube.md): publishing to the channel, one-time setup, privacy, API audit
 - [Facebook](facebook.md): publishing to the Page, one-time setup
-- [Privacy policy](privacy.md): of the YouTube and Facebook integrations
+- [TikTok](tiktok.md): sending to the account, one-time setup, audit
+- [Privacy policy](privacy.md): of the YouTube, Facebook and TikTok integrations
 
 ## Pipeline
 
@@ -42,7 +44,7 @@ episode YAML → TTS narration → Whisper word timings → Remotion render → 
 | CI | GitHub Actions: preview renders on pull requests, final renders on tags. See [CI](ci.md) for how it stays fast |
 | Storage | GitHub Releases, one tag per episode (for example `ds-s01e01`) |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | YouTube Shorts and Facebook Reels from the release workflow (copy in `episodes/<topic>/<id>.publish.yaml`); TikTok by hand from the release for now |
+| Publishing | YouTube Shorts and Facebook Reels from the release workflow (copy in `episodes/<topic>/<id>.publish.yaml`); TikTok as a draft in the account's inbox, posted from the app, until TikTok audits the app |
 
 ## How a script drives the video
 
