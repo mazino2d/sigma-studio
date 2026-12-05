@@ -48,3 +48,13 @@ Every episode is set at **Sigma Bank**, a fictional digital bank with its own cu
 - [Universe](docs/universe.md): Sigma Bank, its rules and its characters
 - [Data science roadmap](docs/roadmap/ds.md): every planned episode, in order
 - [CI](docs/ci.md): render times and how they stay short
+- [YouTube publishing](docs/youtube.md): how episodes reach the channel
+
+---
+
+## Policies
+
+Episodes are published to the YouTube channel [Sigma Studio (@sigma.mazino2d)](https://www.youtube.com/@sigma.mazino2d) through the YouTube API Services.
+
+- [Privacy policy](docs/privacy.md)
+- [Terms of service](docs/terms.md)
