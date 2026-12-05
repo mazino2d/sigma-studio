@@ -1,39 +1,50 @@
 # Sigma Studio
 
-Explainer videos as code. Data science first, more topics later.
+Short explainer videos, written as code.
 
-Every episode is a script in Git. CI turns it into narration, captions and video, and publishes the result as a GitHub Release. The videos are in Vietnamese; everything in this repository is in English.
+No timeline editor. No dragging clips around. An episode is a script in Git; a pull request is an edit; a tag is a release.
 
-## Status
+---
 
-Planning. Nothing renders yet.
-
-- [Universe](docs/universe.md): Sigma Bank, the fictional digital bank every episode takes place in
-- [Data science roadmap](docs/roadmap/ds.md): the episode list, produced in order
-- [CI](docs/ci.md): render times and how to keep them short
-
-## Pipeline
+## How it works
 
 ```text
-episode YAML → TTS narration → Whisper word timings → Remotion render → GitHub Release
+script.yaml → voice → captions → render → release
 ```
 
-| Part | Choice |
+Write the script: scenes, visuals and narration. CI does the rest: it narrates the script with a neural voice, times every word, renders the video, and publishes it. Change one line, and only what depends on it is rebuilt.
+
+---
+
+## What it makes
+
+Vertical, 60–90 second videos for TikTok, YouTube Shorts and Reels, narrated in Vietnamese. One concept per episode.
+
+Every episode is set at **Sigma Bank**, a fictional digital bank with its own customers, data and scammer. A shared world means the same dataset, characters and visuals carry from one episode to the next.
+
+| Series | |
 | --- | --- |
-| Scripts | One YAML file per episode, validated with a zod schema |
-| Rendering | [Remotion](https://www.remotion.dev); math-heavy scenes in [Manim](https://www.manim.community), embedded as clips |
-| Narration | Google Cloud Text-to-Speech, voice `vi-VN-Chirp3-HD-Orus`, with a pronunciation dictionary |
-| Captions | Word timings from Whisper on the narration audio, text from the script. Every render ships a `.srt`; burning captions into the video is a per-episode option |
-| Formats | Short-form first: 9:16 for TikTok, YouTube Shorts and Reels. 16:9 for YouTube can come later from the same script |
-| CI | GitHub Actions: preview renders on pull requests, final renders on tags. See [CI](docs/ci.md) for how it stays fast |
-| Storage | GitHub Releases, one tag per episode (for example `ds-s01e01`) |
-| Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | By hand at first; CI produces the video, thumbnail and metadata |
+| **Data science** | Statistics, machine learning, model evaluation, time series and modern AI, told through the problems a bank actually has: credit scoring, fraud, churn |
+| *More to come* | Data engineering, DevOps, cloud, AI engineering |
 
-## Episode ids
+---
 
-`<topic>-s<season>e<episode>`, for example `ds-s05e01`. The id is also the release tag.
+## Stack
 
-| Topic | Code |
+| | |
 | --- | --- |
-| Data science | `ds` |
+| **Remotion** | Videos as React components |
+| **Manim** | Math animations, embedded as clips |
+| **Google Cloud Text-to-Speech** | Vietnamese narration |
+| **Whisper** | Word-level caption timing |
+| **GitHub Actions** | Rendering, cached by content hash |
+| **GitHub Releases** | One release per episode |
+
+---
+
+## Learn more
+
+- [Pipeline](docs/pipeline.md): how an episode becomes a video, and the decisions behind it
+- [Universe](docs/universe.md): Sigma Bank, its rules and its characters
+- [Data science roadmap](docs/roadmap/ds.md): every planned episode, in order
+- [CI](docs/ci.md): render times and how they stay short
