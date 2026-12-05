@@ -12,6 +12,7 @@ export GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)   # Text-to-Speech,
 npm run render -- ds-s01e01            # → out/ds-s01e01/ds-s01e01-portrait.mp4 and .srt
 npm run render -- ds-s01e01 --preview  # half resolution, ~35 s
 npm run studio                         # Remotion Studio, after a build
+npm run brand                          # channel avatar and banner → brand/
 ```
 
 Narration and word timings are cached in `.cache/` by content hash, so only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
@@ -48,6 +49,10 @@ The zod schema in `src/schema.ts` is the reference; the [episode skill](../.clau
 - **Pictures**: `cards` items take a `character` (drawn portraits of the [universe](universe.md) characters); `boxes` items and `headline` take an `icon` (drawn, animated pictures in `src/Icons.tsx`).
 - **Look**: neo-brutalism on warm paper, yellow as the main colour, set in `src/theme.ts`. Sigma, the narrator, is a living Σ that talks with the narration and changes mood with the beat.
 - **Glitch check**: the voice sometimes babbles nonsense mid-sentence. The build spots it as one word lasting over 1.5 s, synthesises again, and after three tries fails and asks for the sentence to be reworded.
+
+## Channel artwork
+
+`brand/avatar.png` (800×800) and `brand/banner.png` (2560×1440) are rendered from `src/Brand.tsx` with the same mascot and icons as the videos; re-run `npm run brand` after changing them. Platforms crop the avatar to a circle and show only the banner's middle 1546×423 on phones. Neither can be set through the YouTube API's channel settings except the banner, so upload them in YouTube Studio for now.
 
 ## Episode ids
 

@@ -6,6 +6,7 @@
     "studio": "remotion studio",
     "build:episode": "tsx scripts/build.ts",
     "render": "tsx scripts/render.ts",
+    "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-banner brand/banner.png --image-format=png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
