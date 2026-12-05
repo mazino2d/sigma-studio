@@ -8,7 +8,9 @@
     "render": "tsx scripts/render.ts",
     "youtube:auth": "tsx scripts/youtube-auth.ts",
     "publish:youtube": "tsx scripts/publish-youtube.ts",
-    "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-banner brand/banner.png --image-format=png",
+    "facebook:auth": "tsx scripts/facebook-auth.ts",
+    "publish:facebook": "tsx scripts/publish-facebook.ts",
+    "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-banner brand/banner.png --image-format=png && remotion still brand-cover brand/facebook-cover.png --image-format=png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

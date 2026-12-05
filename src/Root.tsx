@@ -1,5 +1,5 @@
 import { Composition, getStaticFiles, Still, staticFile, type CalculateMetadataFunction } from "remotion";
-import { BrandAvatar, BrandBanner } from "./Brand";
+import { BrandAvatar, BrandBanner, BrandCover } from "./Brand";
 import { Episode, type EpisodeProps } from "./Episode";
 import type { Format, Timeline } from "./schema";
 import { fps, sizes } from "./theme";
@@ -22,6 +22,7 @@ export const Root = () => (
   <>
     <Still id="brand-avatar" component={BrandAvatar} width={800} height={800} />
     <Still id="brand-banner" component={BrandBanner} width={2560} height={1440} defaultProps={{ handle: "@sigma.mazino2d" }} />
+    <Still id="brand-cover" component={BrandCover} width={1640} height={624} />
     {builtEpisodes.flatMap((id) =>
       (["portrait", "landscape"] as Format[]).map((format) => (
         <Composition

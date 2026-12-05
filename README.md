@@ -49,6 +49,7 @@ Every episode is set at **Sigma Bank**, a fictional digital bank with its own cu
 - [Data science roadmap](docs/roadmap/ds.md): every planned episode, in order
 - [CI](docs/ci.md): render times and how they stay short
 - [YouTube publishing](docs/youtube.md): how episodes reach the channel
+- [Facebook publishing](docs/facebook.md): how episodes reach the Page
 
 ---
 

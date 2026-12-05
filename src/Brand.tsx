@@ -74,3 +74,41 @@ export const BrandBanner = ({ handle }: { handle: string }) => {
     </AbsoluteFill>
   );
 };
+
+// Facebook Page cover, 1640×624. Phones show only the middle ~1110 px, so the
+// text stays there; the icons only show on desktop.
+export const BrandCover = () => {
+  const decorations: { icon: Icon; x: number; y: number; r: number }[] = [
+    { icon: "credit-score", x: 150, y: 190, r: -8 },
+    { icon: "ab-test", x: 140, y: 450, r: 6 },
+    { icon: "fraud", x: 1490, y: 190, r: 7 },
+    { icon: "target", x: 1500, y: 450, r: -6 },
+  ];
+  const s = 0.7;
+  return (
+    <AbsoluteFill style={{ ...paper(5, 56), fontFamily, color: colors.ink, alignItems: "center", justifyContent: "center" }}>
+      {decorations.map(({ icon, x, y, r }) => (
+        <div key={icon} style={{ position: "absolute", left: x - 85, top: y - 85, transform: `rotate(${r}deg)`, ...box(0.8, 11), borderRadius: 24, overflow: "hidden", display: "flex" }}>
+          <IconTile icon={icon} size={170} unit={0} delay={-90} />
+        </div>
+      ))}
+      <div style={{ display: "flex", alignItems: "center", gap: 60 * s }}>
+        <div style={{ transform: `translateY(${30 * s}px)` }}>
+          <Mascot size={250 * s} mood="happy" />
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 44 * s }}>
+          <div style={{ fontSize: 132 * s, fontWeight: 900, letterSpacing: 4 * s, lineHeight: 1 }}>
+            SIGMA{" "}
+            <span style={{ ...box(s, 0), border: `${10 * s}px solid ${colors.ink}`, background: colors.main, borderRadius: 22 * s, padding: `0 ${24 * s}px` }}>STUDIO</span>
+          </div>
+          <div style={{ fontSize: 46 * s, fontWeight: 800, whiteSpace: "nowrap" }}>Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank</div>
+          <div style={{ display: "flex" }}>
+            <span style={{ ...box(s, 8 * s), background: colors.orange, fontSize: 36 * s, fontWeight: 900, padding: `${6 * s}px ${22 * s}px`, transform: "rotate(-2deg)" }}>
+              Mỗi tập, một câu hỏi thật
+            </span>
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};

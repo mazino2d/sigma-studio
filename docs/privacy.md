@@ -8,6 +8,10 @@ Sigma Studio is an open-source project ([mazino2d/sigma-studio](https://github.c
 
 Sigma Studio uses the YouTube API Services. By using it you agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms). Google's handling of data is described in the [Google Privacy Policy](https://policies.google.com/privacy).
 
+## Facebook
+
+Sigma Studio also posts each episode as a Reel to its own Facebook Page, **Sigma Studio**, through a Meta app used only by the Page's admin. It reads the Page's name (to check it posts to the right Page) and publishes Reels; it reads no other data. The Page access token is stored the same way as the YouTube credentials below. Removing the app from the Page revokes it.
+
 ## What it accesses
 
 With the channel owner's consent, Sigma Studio uses these YouTube Data API calls, on the owner's channel only:
