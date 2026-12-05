@@ -5,7 +5,7 @@
 // --dry-run prints the metadata it would send, without signing in.
 // Needs out/<id>/<id>-portrait.mp4 and .srt (npm run render), the episode's
 // <id>.publish.yaml, and YOUTUBE_OAUTH: the JSON from `npm run youtube:auth`
-// (the release workflow reads it from Secret Manager).
+// (the release workflow gets it from the `youtube` environment).
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { OAuth2Client } from "google-auth-library";

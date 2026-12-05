@@ -1,14 +1,13 @@
 // Signs in to the channel once and prints the credentials the release
-// workflow publishes with, as JSON on stdout:
-//   {"client_id", "client_secret", "refresh_token"}
+// workflow publishes with, as the line to paste into everything-as-code's
+// secrets/github.tfvars.json (make secrets-edit STACK=terraform/github):
+//   "sigma_studio_youtube_oauth": "{\"client_id\": …, \"refresh_token\": …}"
 //
-// Usage (pipe straight into Secret Manager so the token is never shown):
-//   npm run -s youtube:auth -- <client_secret_….json> \
-//     | gcloud secrets versions add youtube-oauth --project=mazino2d-as-se1-sigma --data-file=-
+// Usage: npm run -s youtube:auth -- <client_secret_….json>
 //
 // <client_secret_….json> is the Desktop OAuth client downloaded from the
-// console (everything-as-code: terraform/gcp/mazino2d-as-se1-sigma/_docs/setup.md).
-// In the browser, pick the Sigma Studio channel, not the personal account.
+// console (docs/youtube.md). In the browser, pick the Sigma Studio channel,
+// not the personal account.
 import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import http from "node:http";
@@ -60,4 +59,6 @@ const channels = await client.request<{ items?: { snippet: { title: string; cust
 const channel = channels.data.items?.[0]?.snippet;
 console.error(`Signed in as channel: ${channel?.title ?? "(none)"} ${channel?.customUrl ?? ""}`);
 
-process.stdout.write(JSON.stringify({ client_id: clientId, client_secret: clientSecret, refresh_token: tokens.refresh_token }));
+const value = JSON.stringify({ client_id: clientId, client_secret: clientSecret, refresh_token: tokens.refresh_token });
+console.error("\nPaste this line into secrets/github.tfvars.json, then clear the terminal:\n");
+process.stdout.write(`"sigma_studio_youtube_oauth": ${JSON.stringify(value)}\n`);

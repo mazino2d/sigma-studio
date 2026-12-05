@@ -21,6 +21,7 @@ Narration and word timings are cached in `.cache/` by content hash, so only scen
 - [Universe](universe.md): Sigma Bank, the fictional digital bank every episode takes place in
 - [Data science roadmap](roadmap/ds.md): the episode list, produced in order
 - [CI](ci.md): render times and how to keep them short
+- [YouTube](youtube.md): publishing to the channel, one-time setup
 
 ## Pipeline
 

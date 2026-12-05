@@ -83,9 +83,13 @@ jobs:
     needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Only episode tags may deploy to this environment, and only it holds the
+    # channel's credentials (everything-as-code: terraform/github).
+    environment:
+      name: youtube
+      url: ${{ steps.publish.outputs.url }}
     permissions:
       contents: write # attach youtube.json to the release
-      id-token: write # the publish service account, which only tags may use
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -118,23 +122,12 @@ jobs:
           path: out/${{ github.ref_name }}
 
       - if: steps.done.outputs.skip != 'true'
-        uses: google-github-actions/auth@v2
-        with:
-          project_id: ${{ vars.GCP_PROJECT_ID }}
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: gha-sigma-studio-publish@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
-
-      - if: steps.done.outputs.skip != 'true'
-        id: secrets
-        uses: google-github-actions/get-secretmanager-secrets@v2
-        with:
-          secrets: |-
-            youtube:${{ vars.GCP_PROJECT_ID }}/youtube-oauth
-
-      - if: steps.done.outputs.skip != 'true'
-        run: npm run publish:youtube -- "$ID"
+        id: publish
+        run: |
+          npm run publish:youtube -- "$ID"
+          echo "url=$(jq -r .url "out/$ID/youtube.json")" >> "$GITHUB_OUTPUT"
         env:
-          YOUTUBE_OAUTH: ${{ steps.secrets.outputs.youtube }}
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
 
       - if: steps.done.outputs.skip != 'true'
         run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube.json"
