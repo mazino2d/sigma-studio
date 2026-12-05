@@ -2,9 +2,16 @@
 
 Rendering runs on GitHub Actions. The repository is public, so standard runners cost nothing; the goal is fast feedback, not saving money.
 
-## Estimated time per short episode
+## Workflows
 
-Estimates, not measurements. Replace them with real numbers once the first episode renders.
+- **Preview** (`.github/workflows/preview.yml`): on pull requests that touch episodes or the pipeline, renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact. Authenticates to GCP with Workload Identity Federation (repository variables `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`).
+- **Release** on tags: not built yet.
+
+## Measured locally
+
+`ds-s01e01` (71 s, 9:16) on an Apple Silicon laptop: build with warm caches ~2 s, 1080p render ~50 s, half-resolution preview ~35 s.
+
+## Estimated time per short episode on CI
 
 | Step | Estimate | Notes |
 | --- | --- | --- |

@@ -1,0 +1,101 @@
+import { z } from "zod";
+
+// `at` cues an item to a phrase in the scene's narration: it appears when that
+// phrase is spoken. Items without one are spread over the shot.
+const cue = z.string().optional();
+
+// Drawn, animated pictures (src/Icons.tsx).
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target"]);
+
+// One visual inside a scene. Shots split their scene's time evenly unless a
+// weight says otherwise; one with `at` starts when that phrase is spoken.
+export const shotSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("headline"),
+    text: z.string(),
+    sub: z.string().optional(),
+    icon: icon.optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    type: z.literal("cards"),
+    // `character` draws that Sigma Bank character as the card's avatar.
+    items: z
+      .array(z.object({ label: z.string(), text: z.string(), character: z.enum(["binh", "cuong", "sep"]).optional(), at: cue }))
+      .min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    type: z.literal("boxes"),
+    // `icon` adds a drawn, animated picture (src/Icons.tsx).
+    items: z
+      .array(z.object({ text: z.string(), icon: icon.optional(), at: cue }))
+      .min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    type: z.literal("flow"),
+    steps: z.array(z.string()).min(2),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    type: z.literal("bar"),
+    segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+]);
+
+export const sceneSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  beat: z.enum(["hook", "situation", "concept", "trap", "takeaway"]),
+  // What the scene should show, in prose, for whoever designs the shots.
+  visual: z.string(),
+  narration: z.string().min(1),
+  shots: z.array(shotSchema).min(1),
+});
+
+export const formatSchema = z.enum(["portrait", "landscape"]);
+
+export const episodeSchema = z.object({
+  id: z.string().regex(/^[a-z]+-s\d{2}e\d{2}$/),
+  title: z.string(),
+  topic: z.string(),
+  // Adds "not financial advice" to the post description (never the video).
+  disclaimer: z.boolean().default(false),
+  captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),
+  sources: z.array(z.string()).default([]),
+  scenes: z.array(sceneSchema).min(1),
+});
+
+export type Shot = z.infer<typeof shotSchema>;
+export type Scene = z.infer<typeof sceneSchema>;
+export type Episode = z.infer<typeof episodeSchema>;
+export type Format = z.infer<typeof formatSchema>;
+
+// What scripts/build.ts writes to public/build/<id>/timeline.json and the
+// composition reads.
+// `emphasis`: written *like this* in the script, highlighted in captions.
+// `breakAfter`: a "|" in the script, where a caption must end.
+export type Word = { text: string; startMs: number; endMs: number; emphasis: boolean; breakAfter: boolean };
+export type TimelineScene = {
+  id: string;
+  beat: Scene["beat"];
+  audio: string;
+  startMs: number;
+  durationMs: number;
+  words: Word[];
+  shots: Shot[];
+};
+export type Timeline = {
+  id: string;
+  title: string;
+  disclaimer: boolean;
+  burnIn: Format[];
+  durationMs: number;
+  scenes: TimelineScene[];
+};

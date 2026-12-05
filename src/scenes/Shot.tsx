@@ -1,0 +1,301 @@
+import type { CSSProperties, ReactNode } from "react";
+import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import type { Shot } from "../schema";
+import { Avatar, type Character } from "../Characters";
+import { IconTile, type Icon } from "../Icons";
+import { box, colors } from "../theme";
+
+type Cue = (phrase?: string) => number | undefined;
+type Props<T extends Shot["type"]> = {
+  shot: Extract<Shot, { type: T }>;
+  durationInFrames: number;
+  unit: number;
+  cue: Cue;
+};
+
+// Bouncy pop-in (scale with overshoot, fade, lift), starting at `delay` frames.
+const usePop = (delay = 0, from: "below" | "right" = "below") => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame: frame - delay, fps, config: { damping: 11, stiffness: 160, mass: 0.7 } });
+  const offset = (1 - p) * 60;
+  return {
+    opacity: Math.min(1, p * 1.5),
+    transform: `${from === "right" ? `translateX(${offset * 3}px)` : `translateY(${offset}px)`} scale(${0.7 + 0.3 * p})`,
+  } satisfies CSSProperties;
+};
+
+// A sound effect at `delay` frames into the shot.
+const Sfx = ({ name, delay, volume = 0.3 }: { name: string; delay: number; volume?: number }) =>
+  delay >= 0 ? (
+    <Sequence from={delay} layout="none">
+      <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
+    </Sequence>
+  ) : null;
+
+// Item i of n: at its cue if it has one, otherwise spread over the first 70 % of the shot.
+const when = (cue: Cue, at: string | undefined, index: number, count: number, durationInFrames: number) =>
+  Math.max(0, cue(at) ?? Math.round((durationInFrames * 0.7 * index) / Math.max(count, 1)));
+
+const Centre = ({ children, unit }: { children: ReactNode; unit: number }) => (
+  <AbsoluteFill
+    style={{ alignItems: "center", justifyContent: "center", padding: `0 ${80 * unit}px`, gap: 28 * unit, flexDirection: "column" }}
+  >
+    {children}
+  </AbsoluteFill>
+);
+
+// Words pop in one after another.
+const Headline = ({ shot, unit }: Props<"headline">) => {
+  const words = shot.text.split(" ");
+  const sub = usePop(words.length * 3 + 6);
+  const picture = usePop(0);
+  return (
+    <Centre unit={unit}>
+      {shot.icon && (
+        <div style={{ ...picture, ...box(unit), borderRadius: 30 * unit, display: "flex", overflow: "hidden", transform: `${picture.transform} rotate(-2deg)` }}>
+          <IconTile icon={shot.icon} size={300 * unit} unit={0} delay={0} />
+          {shot.icon === "target" && <Sfx name="tick" delay={18} volume={0.6} />}
+        </div>
+      )}
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: `0 ${22 * unit}px`,
+          fontSize: 86 * unit,
+          fontWeight: 900,
+          lineHeight: 1.15,
+        }}
+      >
+        {words.map((word, i) => (
+          <Word key={i} text={word} delay={i * 3} />
+        ))}
+      </div>
+      {shot.sub && (
+        <div
+          style={{
+            ...sub,
+            ...box(unit, 10),
+            background: colors.main,
+            padding: `${10 * unit}px ${30 * unit}px`,
+            fontSize: 52 * unit,
+            fontWeight: 900,
+            textAlign: "center",
+            transform: `${sub.transform} rotate(-2deg)`,
+          }}
+        >
+          {shot.sub}
+        </div>
+      )}
+      <Sfx name="pop" delay={0} />
+    </Centre>
+  );
+};
+
+const Word = ({ text, delay }: { text: string; delay: number }) => {
+  const style = usePop(delay);
+  return <span style={{ ...style, display: "inline-block" }}>{text}</span>;
+};
+
+// A card per character: their portrait (or initial), name and situation.
+const Card = ({ label, text, character, index, delay, unit }: {
+  label: string; text: string; character?: Character; index: number; delay: number; unit: number;
+}) => {
+  const style = usePop(delay, "right");
+  const tilt = [-1.2, 1, -0.6][index % 3]!;
+  return (
+    <div
+      style={{
+        ...style,
+        ...box(unit),
+        transform: `${style.transform} rotate(${tilt}deg)`,
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        gap: 28 * unit,
+        background: colors.white,
+        padding: `${24 * unit}px ${30 * unit}px`,
+      }}
+    >
+      {character ? (
+        <Avatar character={character} size={120 * unit} unit={unit} />
+      ) : (
+        <div
+          style={{
+            flex: "none",
+            width: 120 * unit,
+            height: 120 * unit,
+            border: `${6 * unit}px solid ${colors.ink}`,
+            borderRadius: 24 * unit,
+            background: colors.main,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 56 * unit,
+            fontWeight: 900,
+          }}
+        >
+          {label.split(" ").pop()!.charAt(0)}
+        </div>
+      )}
+      <div>
+        <div style={{ fontSize: 34 * unit, fontWeight: 800 }}>{label}</div>
+        <div style={{ fontSize: 44 * unit, fontWeight: 900, lineHeight: 1.2, marginTop: 4 * unit }}>{text}</div>
+      </div>
+      <Sfx name="pop" delay={delay} />
+    </div>
+  );
+};
+
+const Cards = ({ shot, durationInFrames, unit, cue }: Props<"cards">) => (
+  <Centre unit={unit}>
+    {shot.items.map((item, i) => (
+      <Card key={i} label={item.label} text={item.text} character={item.character} index={i} delay={when(cue, item.at, i, shot.items.length, durationInFrames)} unit={unit} />
+    ))}
+  </Centre>
+);
+
+// Each box pops in when its cue is spoken, with its drawn icon if it has one.
+const Box = ({ text, icon, delay, unit }: { text: string; icon?: Icon; delay: number; unit: number }) => {
+  const style = usePop(delay);
+  return (
+    <div
+      style={{
+        ...style,
+        ...box(unit),
+        transform: `${style.transform} rotate(${icon === "fraud" ? 1 : -1}deg)`,
+        width: "100%",
+        display: "flex",
+        alignItems: "center",
+        gap: 30 * unit,
+        background: colors.white,
+        padding: `${18 * unit}px ${26 * unit}px`,
+        fontSize: 54 * unit,
+        fontWeight: 900,
+      }}
+    >
+      {icon && <IconTile icon={icon} size={150 * unit} unit={unit} delay={delay} />}
+      <div style={{ flex: 1, textAlign: icon ? "left" : "center" }}>{text}</div>
+      <Sfx name="pop" delay={delay} volume={0.35} />
+    </div>
+  );
+};
+
+const Boxes = ({ shot, durationInFrames, unit, cue }: Props<"boxes">) => (
+  <Centre unit={unit}>
+    {shot.items.map((item, i) => (
+      <Box key={i} text={item.text} icon={item.icon} delay={when(cue, item.at, i, shot.items.length, durationInFrames)} unit={unit} />
+    ))}
+  </Centre>
+);
+
+// Steps pop in; the arrow between them grows downwards first.
+const Step = ({ text, arrow, delay, unit }: { text: string; arrow: boolean; delay: number; unit: number }) => {
+  const frame = useCurrentFrame();
+  const style = usePop(delay + (arrow ? 6 : 0));
+  const grow = interpolate(frame, [delay, delay + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 * unit, width: "100%" }}>
+      {arrow && (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", opacity: grow > 0 ? 1 : 0 }}>
+          <div style={{ width: 10 * unit, height: 44 * unit * grow, background: colors.ink }} />
+          <div style={{ width: 0, height: 0, borderLeft: `${18 * unit}px solid transparent`, borderRight: `${18 * unit}px solid transparent`, borderTop: `${22 * unit}px solid ${colors.ink}` }} />
+        </div>
+      )}
+      <div
+        style={{
+          ...style,
+          width: "100%",
+          textAlign: "center",
+          ...box(unit, 10),
+          fontSize: 52 * unit,
+          fontWeight: 900,
+          padding: `${26 * unit}px`,
+          background: colors.white,
+        }}
+      >
+        {text}
+      </div>
+      <Sfx name="pop" delay={delay + (arrow ? 6 : 0)} volume={0.25} />
+    </div>
+  );
+};
+
+const Flow = ({ shot, durationInFrames, unit, cue }: Props<"flow">) => (
+  <Centre unit={unit}>
+    {shot.steps.map((step, i) => (
+      <Step key={i} text={step} arrow={i > 0} delay={when(cue, undefined, i, shot.steps.length, durationInFrames * 0.6)} unit={unit} />
+    ))}
+  </Centre>
+);
+
+// A day as one bar: segments grow in turn, sized by weight; the last one
+// (the point of the shot) in orange.
+const Bar = ({ shot, durationInFrames, unit, cue }: Props<"bar">) => {
+  const frame = useCurrentFrame();
+  const total = shot.segments.reduce((sum, s) => sum + s.weight, 0);
+  const last = shot.segments.length - 1;
+  const delays = shot.segments.map((_, i) => when(cue, undefined, i, shot.segments.length, durationInFrames * 0.8));
+  return (
+    <Centre unit={unit}>
+      <div
+        style={{ ...box(unit), display: "flex", width: "100%", height: 130 * unit, overflow: "hidden", background: colors.white }}
+      >
+        {shot.segments.map((segment, i) => {
+          const grow = interpolate(frame, [delays[i]!, delays[i]! + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <div
+              key={i}
+              style={{
+                width: `${(segment.weight / total) * 100 * grow}%`,
+                background: i === last ? colors.orange : [colors.sky, colors.main, colors.white][i % 3],
+                borderRight: i === last || grow === 0 ? "none" : `${6 * unit}px solid ${colors.ink}`,
+              }}
+            />
+          );
+        })}
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 * unit, width: "100%" }}>
+        {shot.segments.map((segment, i) => (
+          <Legend key={i} text={segment.label} highlight={i === last} index={i} delay={delays[i]!} unit={unit} />
+        ))}
+      </div>
+    </Centre>
+  );
+};
+
+const Legend = ({ text, highlight, index, delay, unit }: { text: string; highlight: boolean; index: number; delay: number; unit: number }) => {
+  const style = usePop(delay, "right");
+  return (
+    <div style={{ ...style, fontSize: 46 * unit, fontWeight: 900, display: "flex", alignItems: "center", gap: 16 * unit }}>
+      <span
+        style={{
+          width: 36 * unit,
+          height: 36 * unit,
+          border: `${5 * unit}px solid ${colors.ink}`,
+          borderRadius: 8 * unit,
+          background: highlight ? colors.orange : [colors.sky, colors.main, colors.white][index % 3],
+        }}
+      />
+      <span style={highlight ? { background: colors.orange, padding: `0 ${10 * unit}px`, border: `${5 * unit}px solid ${colors.ink}`, borderRadius: 10 * unit } : {}}>{text}</span>
+      <Sfx name="tick" delay={delay} volume={0.5} />
+    </div>
+  );
+};
+
+export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; durationInFrames: number; unit: number; cue: Cue }) => {
+  switch (shot.type) {
+    case "headline":
+      return <Headline shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cards":
+      return <Cards shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "boxes":
+      return <Boxes shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "flow":
+      return <Flow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "bar":
+      return <Bar shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+  }
+};

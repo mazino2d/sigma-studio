@@ -1,0 +1,67 @@
+# Renders a half-resolution preview of every episode on pull requests and
+# attaches it to the run. See docs/ci.md.
+name: Preview
+
+on:
+  pull_request:
+    paths:
+      - "episodes/**"
+      - "src/**"
+      - "scripts/**"
+      - "public/sfx/**"
+      - "pronunciations.yaml"
+      - "package*.json"
+      - "remotion.config.ts"
+      - ".github/workflows/preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation to GCP, for Text-to-Speech
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      # Narration, word timings and the whisper.cpp build, keyed by content
+      # hash inside the folder; restoring any earlier cache is always safe.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: build-${{ hashFiles('episodes/**', 'pronunciations.yaml', 'scripts/build.ts') }}
+          restore-keys: build-
+
+      - name: Render previews
+        run: npm run render -- --preview
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: |
+            out/**/*-preview.mp4
+            out/**/*.srt
+          retention-days: 14
