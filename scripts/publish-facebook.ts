@@ -1,0 +1,88 @@
+// Publishes an episode's rendered video to the Sigma Studio Facebook Page as a
+// Reel, and writes out/<id>/facebook.json.
+//
+// Usage: npm run publish:facebook -- <id> [--dry-run]
+// --dry-run prints the description it would post, without calling Facebook.
+// Needs out/<id>/<id>-portrait.mp4 (npm run render), the episode's
+// <id>.publish.yaml, and FACEBOOK_PAGE: the JSON from `npm run facebook:auth`
+// (the release workflow gets it from the `facebook` environment).
+// Reels take no caption file: the portrait video has its captions burnt in.
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { parse } from "yaml";
+import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+
+const GRAPH = "https://graph.facebook.com/v23.0";
+const UPLOAD = "https://rupload.facebook.com/video-upload/v23.0";
+// Refuse to post anywhere else, e.g. if the wrong Page's token was stored.
+const PAGE_NAME = "Sigma Studio";
+
+const root = path.resolve(import.meta.dirname, "..");
+const id = process.argv[2];
+if (!id) {
+  console.error("Usage: npm run publish:facebook -- <episode id>");
+  process.exit(1);
+}
+
+const find = (name: string) => {
+  const hit = readdirSync(path.join(root, "episodes"), { recursive: true, encoding: "utf8" }).find((f) => path.basename(f) === name);
+  if (!hit) throw new Error(`No episodes/**/${name}`);
+  return path.join(root, "episodes", hit);
+};
+const episode = episodeSchema.parse(parse(readFileSync(find(`${id}.yaml`), "utf8")));
+const publish = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const video = path.join(root, "out", id, `${id}-portrait.mp4`);
+
+// Facebook copy defaults to the YouTube title and description.
+const copy = publish.facebook?.description ?? `${publish.youtube.title}\n\n${publish.youtube.description.trim()}`;
+const description = episode.disclaimer ? `${copy.trim()}\n\n${DISCLAIMER}` : copy.trim();
+if (process.argv.includes("--dry-run")) {
+  console.log(description);
+  console.log(`video: ${video} (${(statSync(video).size / 1e6).toFixed(1)} MB)`);
+  process.exit(0);
+}
+
+const page = JSON.parse(process.env.FACEBOOK_PAGE ?? "null") as { page_id: string; page_token: string } | null;
+if (!page?.page_token) throw new Error("FACEBOOK_PAGE is not set");
+
+const call = async <T>(method: "GET" | "POST", url: string, params: Record<string, string> = {}, init: RequestInit = {}): Promise<T> => {
+  const query = new URLSearchParams({ access_token: page.page_token, ...params });
+  const response = await fetch(`${url}?${query}`, { method, ...init });
+  const body = await response.json();
+  if (!response.ok) throw new Error(`${method} ${url}: ${response.status} ${JSON.stringify(body.error ?? body)}`);
+  return body as T;
+};
+
+const { name } = await call<{ name: string }>("GET", `${GRAPH}/${page.page_id}`, { fields: "name" });
+if (name !== PAGE_NAME) throw new Error(`Token is for the Page ${name}, not ${PAGE_NAME}`);
+
+// Three phases: start (get a video id), upload the bytes, finish (publish).
+const { video_id: videoId } = await call<{ video_id: string }>("POST", `${GRAPH}/${page.page_id}/video_reels`, { upload_phase: "start" });
+const size = statSync(video).size;
+const uploaded = await fetch(`${UPLOAD}/${videoId}`, {
+  method: "POST",
+  headers: { Authorization: `OAuth ${page.page_token}`, offset: "0", file_size: String(size) },
+  body: readFileSync(video),
+});
+if (!uploaded.ok) throw new Error(`Upload: ${uploaded.status} ${await uploaded.text()}`);
+await call("POST", `${GRAPH}/${page.page_id}/video_reels`, {
+  upload_phase: "finish",
+  video_id: videoId,
+  video_state: "PUBLISHED",
+  description,
+});
+
+// Publishing is asynchronous; wait until Facebook has processed it.
+type Status = { status: { video_status: string; publishing_phase?: { status: string; errors?: unknown[] } } };
+for (let i = 0; ; i++) {
+  const { status } = await call<Status>("GET", `${GRAPH}/${videoId}`, { fields: "status" });
+  const phase = status.publishing_phase?.status;
+  if (status.video_status === "error" || phase === "error") throw new Error(`Facebook could not publish ${videoId}: ${JSON.stringify(status)}`);
+  if (phase === "complete") break;
+  if (i === 60) throw new Error(`Still processing after 10 minutes: ${JSON.stringify(status)}`);
+  await new Promise((r) => setTimeout(r, 10_000));
+}
+
+const url = `https://www.facebook.com/reel/${videoId}`;
+console.log(`Published ${url}`);
+writeFileSync(path.join(root, "out", id, "facebook.json"), JSON.stringify({ videoId, url }, null, 2));

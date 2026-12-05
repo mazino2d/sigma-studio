@@ -1,6 +1,6 @@
 # A tag named after an episode (for example ds-s01e01) renders it at 1080p,
-# publishes a GitHub Release with the video and captions, and uploads it to
-# the YouTube channel. See docs/ci.md.
+# publishes a GitHub Release with the video and captions, and posts it to the
+# YouTube channel and the Facebook Page. See docs/ci.md.
 name: Release
 
 on:
@@ -131,3 +131,56 @@ jobs:
 
       - if: steps.done.outputs.skip != 'true'
         run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube.json"
+
+  facebook:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Only episode tags may deploy to this environment, and only it holds the
+    # Page token (everything-as-code: terraform/github).
+    environment:
+      name: facebook
+      url: ${{ steps.publish.outputs.url }}
+    permissions:
+      contents: write # attach facebook.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Posting twice would make a duplicate Reel: a release that already has
+      # facebook.json is done. Delete that asset to post again.
+      - name: Already on Facebook?
+        id: done
+        run: |
+          if gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx facebook.json; then
+            echo "Already posted; skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.done.outputs.skip != 'true'
+        run: npm ci
+
+      - if: steps.done.outputs.skip != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: out/${{ github.ref_name }}
+
+      - if: steps.done.outputs.skip != 'true'
+        id: publish
+        run: |
+          npm run publish:facebook -- "$ID"
+          echo "url=$(jq -r .url "out/$ID/facebook.json")" >> "$GITHUB_OUTPUT"
+        env:
+          FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
+
+      - if: steps.done.outputs.skip != 'true'
+        run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook.json"

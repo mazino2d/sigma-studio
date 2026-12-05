@@ -106,10 +106,12 @@ export const publishSchema = z.object({
     title: z.string().min(1).max(100),
     description: z.string().max(4500),
     tags: z.array(z.string()).default([]),
-    // Uploads from an unverified API project are private whatever is asked,
-    // until YouTube's API audit passes.
+    // An unverified API project can have its uploads locked to private;
+    // see docs/youtube.md.
     privacy: z.enum(["private", "unlisted", "public"]).default("public"),
   }),
+  // Reel description; defaults to the YouTube title and description.
+  facebook: z.object({ description: z.string().max(2200) }).optional(),
 });
 export type Publish = z.infer<typeof publishSchema>;
 
