@@ -4,8 +4,9 @@
 // Usage: npm run publish:tiktok -- <id> [--direct] [--dry-run]
 // By default the video goes to the account's TikTok inbox as a draft: the
 // owner opens TikTok, adds a sound if wanted, and posts it. --direct posts it
-// straight away; until TikTok has audited the app, direct posts can only be
-// private (SELF_ONLY). --dry-run prints the caption, without calling TikTok.
+// straight away; the app is not audited (docs/tiktok.md), so TikTok only
+// accepts private (SELF_ONLY) direct posts. --dry-run prints the caption,
+// without calling TikTok.
 // Needs out/<id>/<id>-portrait.mp4 (npm run render), the episode's
 // <id>.publish.yaml, and TIKTOK_OAUTH: the JSON from `npm run tiktok:auth`
 // (the release workflow gets it from the `tiktok` environment).
@@ -86,13 +87,22 @@ const source_info = { source: "FILE_UPLOAD", video_size: size, chunk_size: size,
 let init: { publish_id: string; upload_url: string };
 if (direct) {
   // TikTok requires querying the creator first; it says which privacy levels
-  // the account may use (only SELF_ONLY until the app is audited).
+  // the account may use. It lists PUBLIC_TO_EVERYONE even for an unaudited
+  // app, then refuses it at init, so fall back to SELF_ONLY then.
   const creator = await api<{ privacy_level_options: string[] }>("/post/publish/creator_info/query/", {});
-  const privacy = creator.privacy_level_options.includes("PUBLIC_TO_EVERYONE") ? "PUBLIC_TO_EVERYONE" : "SELF_ONLY";
-  init = await api("/post/publish/video/init/", {
-    post_info: { title: caption, privacy_level: privacy, disable_comment: false, disable_duet: false, disable_stitch: false },
-    source_info,
-  });
+  const start = (privacy: string) =>
+    api<typeof init>("/post/publish/video/init/", {
+      post_info: { title: caption, privacy_level: privacy, disable_comment: false, disable_duet: false, disable_stitch: false },
+      source_info,
+    });
+  let privacy = creator.privacy_level_options.includes("PUBLIC_TO_EVERYONE") ? "PUBLIC_TO_EVERYONE" : "SELF_ONLY";
+  try {
+    init = await start(privacy);
+  } catch (error) {
+    if (privacy === "SELF_ONLY" || !String(error).includes("unaudited_client_can_only_post_to_private_accounts")) throw error;
+    privacy = "SELF_ONLY";
+    init = await start(privacy);
+  }
   console.log(`Direct post, privacy ${privacy}`);
 } else {
   init = await api("/post/publish/inbox/video/init/", { source_info });

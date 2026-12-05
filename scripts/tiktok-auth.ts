@@ -12,7 +12,7 @@
 import { randomBytes } from "node:crypto";
 import { createInterface } from "node:readline";
 
-const REDIRECT_URI = "https://github.com/mazino2d/sigma-studio";
+const REDIRECT_URI = "https://mazino2d.github.io/sigma-studio/";
 const SCOPES = ["user.info.basic", "video.upload", "video.publish"];
 
 // Reads one line per answer, so the answers can also be piped in.
