@@ -25,7 +25,7 @@ Narration and word timings are cached in `.cache/` by content hash, so only scen
 - [CI](ci.md): render times and how to keep them short
 - [YouTube](youtube.md): publishing to the channel, one-time setup, privacy, API audit
 - [Facebook](facebook.md): publishing to the Page, one-time setup
-- [TikTok](tiktok.md): sending to the account, one-time setup, audit
+- [TikTok](tiktok.md): sending to the account (inbox, from a sandbox), one-time setup
 - [Privacy policy](privacy.md): of the YouTube, Facebook and TikTok integrations
 
 ## Pipeline
@@ -44,7 +44,7 @@ episode YAML → TTS narration → Whisper word timings → Remotion render → 
 | CI | GitHub Actions: preview renders on pull requests, final renders on tags. See [CI](ci.md) for how it stays fast |
 | Storage | GitHub Releases, one tag per episode (for example `ds-s01e01`) |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | YouTube Shorts and Facebook Reels from the release workflow (copy in `episodes/<topic>/<id>.publish.yaml`); TikTok as a draft in the account's inbox, posted from the app, until TikTok audits the app |
+| Publishing | YouTube Shorts and Facebook Reels from the release workflow (copy in `episodes/<topic>/<id>.publish.yaml`); TikTok as a draft in the account's inbox, posted from the app (direct public posting needs an audit TikTok does not grant to own-account tools) |
 
 ## How a script drives the video
 
