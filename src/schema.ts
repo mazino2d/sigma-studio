@@ -108,7 +108,7 @@ export const publishSchema = z.object({
     tags: z.array(z.string()).default([]),
     // Uploads from an unverified API project are private whatever is asked,
     // until YouTube's API audit passes.
-    privacy: z.enum(["private", "unlisted", "public"]).default("private"),
+    privacy: z.enum(["private", "unlisted", "public"]).default("public"),
   }),
 });
 export type Publish = z.infer<typeof publishSchema>;
