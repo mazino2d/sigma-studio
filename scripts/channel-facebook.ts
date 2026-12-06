@@ -20,7 +20,7 @@ const configSchema = z
   .object({
     about: z.string().max(101).optional(),
     description: z.string().max(5000).optional(),
-    // A Page category by its English name, e.g. "Education Website".
+    // A Page category by its English name, e.g. "Education website".
     category: z.string().min(1).optional(),
     website: z.string().url().optional(),
     emails: z.array(z.string().email()).min(1).optional(),
@@ -67,7 +67,8 @@ for (const [key, value] of changes) console.log(`${key}:\n  - ${text(current[key
 
 // The API takes a category's id; look the name up among Facebook's categories.
 const currentCategory = current.category_list?.map((c) => c.name).join(", ") ?? "";
-if (category && currentCategory !== category) {
+// Facebook capitalises category names its own way; compare without case.
+if (category && currentCategory.toLowerCase() !== category.toLowerCase()) {
   const flatten = (list: Category[]): Category[] => list.flatMap((c) => [c, ...flatten(c.fb_page_categories ?? [])]);
   const { data } = await call<{ data: Category[] }>("GET", {}, "fb_page_categories");
   const all = flatten(data);
