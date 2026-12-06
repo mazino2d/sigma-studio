@@ -159,11 +159,16 @@ title: "Máy đúng 99% mà vẫn sai?"
 description: |-
   Hai ba câu kể vấn đề và cú lật.
 keywords: [data science, xác suất, bayes]
-comment: |-
-  Bạn đoán bao nhiêu phần trăm? 👇
+comments:
+  - text: Bạn đoán bao nhiêu phần trăm? 👇        # at go-live
+  - at: +1d                                       # or "2026-12-22 20:00"
+    text: Đáp án là 9%! Ai đoán đúng?
+    platforms: [youtube]                          # default both
 ```
 
-Override a default (`schedule`, a `youtube:` or `facebook:` setting) only when
+`schedule` is the next 19:30 by default; set a date and time
+(`"2026-12-20 19:30"`, at most 29 days ahead) when the user releases videos
+in a batch. Override a default (a `youtube:` or `facebook:` setting) only when
 this episode needs it, e.g. `youtube: { notifySubscribers: false }`. Check the
 result with `npm run publish:<youtube|facebook> -- <id> --dry-run`.
 

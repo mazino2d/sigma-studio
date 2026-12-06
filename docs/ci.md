@@ -27,19 +27,19 @@ git tag bayes-fraud-alert && git push origin bayes-fraud-alert
 | `notes` | Rewrites the release notes: title, description, go-live time, links to the posts | | |
 | `golive` | Runs the go-live workflow on the tag (below), for `schedule: now` | | |
 
-- **Scheduled.** The Short and the Reel are uploaded straight away but go live at `schedule` in `<id>.publish.yaml` (default 19:30 Vietnam time). The first comments follow when they go live (below).
+- **Scheduled.** The Short and the Reel are uploaded straight away but go live at `schedule` in `<id>.publish.yaml` (default 19:30 Vietnam time). `schedule` may also be a date and time (`2026-12-20 19:30`, at most 29 days ahead), so a batch of videos can be tagged at once and go live on their own days. Comments follow when due (below).
 - **Re-runs skip platforms already done.** A platform whose JSON file is already on the release is skipped. To post again, delete the post and that asset, then re-run the workflow.
 - **Who can deploy:** only tags (episode ids) and `main` can deploy to the two environments, and only repo admins can push tags. All of this is managed in everything-as-code (`terraform/github`).
 - **Setup:** [YouTube](youtube.md), [Facebook](facebook.md).
 
 ## Go live: `.github/workflows/golive.yml`
 
-This workflow does what has to wait until the Short and the Reel are public. It runs every evening at 19:33 Vietnam time. On `main`, it finds episodes that went live in the last three days with something still to do, and re-runs itself on their tags, because only episode tags may use the publishing environments. The release workflow also runs it on the tag, which covers `schedule: now`.
+This workflow posts the comments in `comments` of `<id>.publish.yaml`, each when it is due: when the posts go live (`at: live`, the default), some time after (`+30m`, `+2h`, `+3d`) or at a date and time. It runs every hour at :33, so a comment can come up to about an hour late. On `main`, it finds releases with a comment due and re-runs itself on their tags, because only episode tags may use the publishing environments. `<platform>-comments.json` on the release records the comments posted and when the next is due (`next`, null when all are posted), so none is posted twice. The comments come from the tag's code: to change them after tagging, tag again. The release workflow also runs it on the tag, which covers `schedule: now`.
 
 | Job | Does | Environment, secret | Attaches |
 | --- | --- | --- | --- |
-| `youtube-comment` | Posts `comment` from `<id>.publish.yaml` under the Short | `youtube`, `YOUTUBE_OAUTH` | `youtube-comment.json` |
-| `facebook-comment` | The same under the Reel (needs `pages_manage_engagement`, [Facebook](facebook.md)) | `facebook`, `FACEBOOK_PAGE` | `facebook-comment.json` |
+| `youtube-comments` | Posts the comments due under the Short | `youtube`, `YOUTUBE_OAUTH` | `youtube-comments.json` |
+| `facebook-comments` | The same under the Reel (needs `pages_manage_engagement`, [Facebook](facebook.md)) | `facebook`, `FACEBOOK_PAGE` | `facebook-comments.json` |
 
 The APIs cannot pin a comment, so pin it by hand.
 

@@ -1,17 +1,18 @@
-# Go live: what happens when an episode's YouTube Short and Facebook Reel go
-# public (`schedule` in <id>.publish.yaml): the first comments. Nobody can
-# comment before a post is live, so they wait for that moment.
+# Go live: the comments under an episode's YouTube Short and Facebook Reel
+# (`comments` in <id>.publish.yaml), each posted when it is due: when the
+# posts go live (`schedule`), some time after, or at a set date. Nobody can
+# comment before a post is live, so they wait.
 #
-# Every evening, on main, the `dispatch` job finds episodes that went live in
-# the last three days with something still to do, and re-runs this workflow
-# on their tags, because only episode tags may use the publishing
-# environments. The release workflow also runs it on the tag, which covers
-# `schedule: now`.
+# Every hour, on main, the `dispatch` job finds releases with a comment due
+# and re-runs this workflow on their tags, because only episode tags may use
+# the publishing environments. <platform>-comments.json on the release records
+# what was posted and when the next comment is due. The release workflow also
+# runs it on the tag, which covers `schedule: now` and starts that record.
 name: Go live
 
 on:
   schedule:
-    - cron: "33 12 * * *" # 19:33 in Vietnam, just after the default 19:30
+    - cron: "33 * * * *" # every hour; :33 is just after the default 19:30
   workflow_dispatch:
 
 concurrency:
@@ -31,68 +32,52 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Dispatch episodes with something due
+      - name: Dispatch episodes with a comment due
         run: |
           now=$(date -u +%s)
-          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '.[].tagName'); do
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 100 --json tagName -q '.[].tagName'); do
             assets=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')
             has() { grep -qx "$1" <<< "$assets"; }
-            pending=false
-            if has youtube.json && ! has youtube-comment.json; then pending=true; fi
-            if has facebook.json && ! has facebook-comment.json; then pending=true; fi
-            $pending || continue
-            live=""
+            due=false
             for platform in youtube facebook; do
               has "$platform.json" || continue
-              live=$(gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$platform.json" -O - | jq -r '.publishAt // empty')
-              [ -n "$live" ] && break
+              if has "$platform-comments.json"; then
+                # The next comment due, or nothing when all are posted.
+                at=$(gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$platform-comments.json" -O - | jq -r '.next // empty')
+              else
+                at=$(gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$platform.json" -O - | jq -r '.publishAt // empty')
+              fi
+              if [ -n "$at" ] && [ "$(date -u -d "$at" +%s)" -le "$now" ]; then due=true; fi
             done
-            [ -n "$live" ] || continue
-            t=$(date -u -d "$live" +%s)
-            if [ "$t" -le "$now" ] && [ $((now - t)) -lt 259200 ]; then
+            if $due; then
               gh workflow run golive.yml -R "$GITHUB_REPOSITORY" --ref "$tag"
               echo "Dispatched $tag"
             fi
           done
 
-  # Tells the jobs below whether the episode is live yet.
-  live:
+  # Which platforms the episode was posted to.
+  assets:
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
     outputs:
-      live: ${{ steps.check.outputs.live }}
-      assets: ${{ steps.check.outputs.assets }}
+      assets: ${{ steps.list.outputs.assets }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - id: check
-        run: |
-          assets=$(gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '[.assets[].name] | join(",")')
-          echo "assets=$assets" >> "$GITHUB_OUTPUT"
-          live=""
-          for platform in youtube facebook; do
-            grep -q "$platform.json" <<< "$assets" || continue
-            live=$(gh release download "$ID" -R "$GITHUB_REPOSITORY" -p "$platform.json" -O - | jq -r '.publishAt // empty')
-            [ -n "$live" ] && break
-          done
-          if [ -n "$live" ] && [ "$(date -u -d "$live" +%s)" -le "$(date -u +%s)" ]; then
-            echo "live=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Not live yet (${live:-no publish time})"
-            echo "live=false" >> "$GITHUB_OUTPUT"
-          fi
+      - id: list
+        run: echo "assets=$(gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '[.assets[].name] | join(",")')" >> "$GITHUB_OUTPUT"
 
-  youtube-comment:
-    needs: live
-    if: needs.live.outputs.live == 'true' && contains(needs.live.outputs.assets, 'youtube.json') && !contains(needs.live.outputs.assets, 'youtube-comment.json')
+  youtube-comments:
+    needs: assets
+    if: contains(needs.assets.outputs.assets, 'youtube.json')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: youtube
     permissions:
-      contents: write # attach youtube-comment.json to the release
+      contents: write # keep youtube-comments.json on the release
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -103,20 +88,22 @@ jobs:
           cache: npm
       - run: npm ci
       - run: |
-          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p youtube.json -D "out/$ID"
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p youtube.json -p youtube-comments.json -D "out/$ID"
           npm run comment -- "$ID" youtube
-          gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube-comment.json"
         env:
           YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+      # Kept even when posting failed part way, so nothing is posted twice.
+      - if: always()
+        run: '[ ! -f "out/$ID/youtube-comments.json" ] || gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube-comments.json" --clobber'
 
-  facebook-comment:
-    needs: live
-    if: needs.live.outputs.live == 'true' && contains(needs.live.outputs.assets, 'facebook.json') && !contains(needs.live.outputs.assets, 'facebook-comment.json')
+  facebook-comments:
+    needs: assets
+    if: contains(needs.assets.outputs.assets, 'facebook.json')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: facebook
     permissions:
-      contents: write # attach facebook-comment.json to the release
+      contents: write # keep facebook-comments.json on the release
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -127,8 +114,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: |
-          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p facebook.json -D "out/$ID"
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p facebook.json -p facebook-comments.json -D "out/$ID"
           npm run comment -- "$ID" facebook
-          gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook-comment.json"
         env:
           FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
+      # Kept even when posting failed part way, so nothing is posted twice.
+      - if: always()
+        run: '[ ! -f "out/$ID/facebook-comments.json" ] || gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook-comments.json" --clobber'

@@ -209,10 +209,9 @@ jobs:
           npm run -s release-notes -- "$ID" > notes.md
           gh release edit "$ID" -R "$GITHUB_REPOSITORY" --notes-file notes.md
 
-  # The first comments wait until the posts go live: the go-live workflow
-  # posts them (.github/workflows/golive.yml). Run it now, which
-  # covers `schedule: now`; for a scheduled episode it finds nothing due yet,
-  # and its evening run picks the episode up.
+  # Comments wait until they are due: the go-live workflow posts them
+  # (.github/workflows/golive.yml). Run it now, which covers `schedule: now`
+  # and records when the first comment is due; its hourly run does the rest.
   golive:
     needs: [youtube, facebook]
     if: ${{ always() && needs.youtube.result != 'cancelled' }}
