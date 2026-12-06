@@ -23,6 +23,10 @@ The Meta app stays in **Development** mode and needs no app review: its only use
 5. **Store it.** In everything-as-code, `make secrets-edit STACK=terraform/github`, add the printed line, save, and apply `terraform/github`. Then clear the terminal.
 6. **Release.** Push an episode tag. An episode already released reaches Facebook by re-running its release workflow: the YouTube job skips, the Facebook job posts.
 
+## Instagram
+
+The Instagram account [@sigma.mazino2d](https://www.instagram.com/sigma.mazino2d) is linked to the Page. Reels reach it through Meta's cross-posting from the Page, not through the workflow; there is no Instagram job or token. If a Reel posted by the workflow is not shared automatically, share it from *Publish on Instagram* in the Facebook app.
+
 ## Copy
 
 The Reel's description is the YouTube title and description from `<id>.publish.yaml`, plus the disclaimer when the episode has one. Set `facebook.description` there to write it separately. Check it with `npm run publish:facebook -- <id> --dry-run`.
