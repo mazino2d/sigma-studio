@@ -5,7 +5,10 @@ import { z } from "zod";
 const cue = z.string().optional();
 
 // Drawn, animated pictures (src/Icons.tsx).
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer"]);
+// Drawn Sigma Bank characters (src/Characters.tsx).
+const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
+
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -22,7 +25,7 @@ export const shotSchema = z.discriminatedUnion("type", [
     type: z.literal("cards"),
     // `character` draws that Sigma Bank character as the card's avatar.
     items: z
-      .array(z.object({ label: z.string(), text: z.string(), character: z.enum(["binh", "cuong", "sep"]).optional(), at: cue }))
+      .array(z.object({ label: z.string(), text: z.string(), character: character.optional(), at: cue }))
       .min(1),
     weight: z.number().positive().default(1),
     at: cue,
@@ -41,6 +44,24 @@ export const shotSchema = z.discriminatedUnion("type", [
     // A step is its text, or { text, icon, at } to add a drawn icon and pop
     // it in when its phrase is spoken.
     steps: z.array(z.union([z.string(), z.object({ text: z.string(), icon: icon.optional(), at: cue })])).min(2),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // One bar per person, to true scale, with optional steps cued to the
+    // narration: bars level out to the mean and back ("share it out"), a mean
+    // line, sorting from least to most, and the middle person highlighted.
+    type: z.literal("values"),
+    items: z
+      .array(z.object({ label: z.string(), value: z.number().nonnegative(), display: z.string(), character: character.optional(), at: cue }))
+      .min(2),
+    grow: z.boolean().default(true), // bars grow in; false when a scene continues the chart
+    sorted: z.boolean().default(false), // start already sorted
+    even_at: cue, // bars level out to the mean
+    back_at: cue, // and return
+    mean: z.object({ label: z.string(), each: z.string().optional(), at: cue }).optional(),
+    sort_at: cue,
+    median: z.object({ label: z.string(), at: cue }).optional(),
     weight: z.number().positive().default(1),
     at: cue,
   }),

@@ -17,15 +17,14 @@ Episodes marked *(Manim)* need a math animation.
 | Id | Episode |
 | --- | --- |
 | `ds-s01e01` | What does a data scientist at a bank do all day? |
-| `ds-s01e02` | The transactions table: rows, columns, data types |
-| `ds-s01e03` | How "average balance" lies: mean vs median |
-| `ds-s01e04` | Standard deviation: why An and Bình spend so differently |
-| `ds-s01e05` | Skewed distributions: income, balances, loan amounts |
-| `ds-s01e06` | Outliers: VIP customer, system bug, or fraud? |
-| `ds-s01e07` | Correlation vs causation: do card users churn less? |
-| `ds-s01e08` | Simpson's paradox in loan approval rates |
-| `ds-s01e09` | Survivorship bias: looking only at approved loans |
-| `ds-s01e10` | Ask the right question before opening SQL |
+| `ds-s01e02` | How "average balance" lies: mean vs median |
+| `ds-s01e03` | Standard deviation: why An and Bình spend so differently |
+| `ds-s01e04` | Skewed distributions: income, balances, loan amounts |
+| `ds-s01e05` | Outliers: VIP customer, system bug, or fraud? |
+| `ds-s01e06` | Correlation vs causation: do card users churn less? |
+| `ds-s01e07` | Simpson's paradox in loan approval rates |
+| `ds-s01e08` | Survivorship bias: looking only at approved loans |
+| `ds-s01e09` | Ask the right question before opening SQL |
 
 ## Season 2: Probability and statistics
 
