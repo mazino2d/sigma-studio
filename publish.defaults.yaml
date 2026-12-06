@@ -1,0 +1,30 @@
+# Publishing defaults for every episode. episodes/<id>.publish.yaml is merged
+# over this file key by key (a list replaces the default list), so an episode
+# writes only what is its own: title, description, keywords, comment, and any
+# setting it changes. The schema is publishSchema in src/schema.ts.
+
+# When the Short and the Reel go live: "now", or a time of day in Vietnam.
+schedule: "19:30"
+# Search words; YouTube hidden tags as written, hashtags in both descriptions.
+keywords: []
+
+# YouTube-only settings, named as in the YouTube Data API (videos.insert).
+youtube:
+  privacy: public                 # public | unlisted | private; the Reel is always public
+  categoryId: "27"                # Education
+  defaultLanguage: vi             # the title and description
+  defaultAudioLanguage: vi        # the narration; also the caption track
+  selfDeclaredMadeForKids: false
+  containsSyntheticMedia: true    # "altered or synthetic content": TTS narration
+  license: youtube                # youtube | creativeCommon
+  embeddable: true
+  publicStatsViewable: true
+  notifySubscribers: true
+  # Per episode only:
+  # recordingDate: 2026-12-01
+  # localizations:
+  #   en: { title: "...", description: "..." }
+
+# Facebook-only settings, named as in the Graph API (video_reels).
+facebook:
+  place: null                     # Page ID of a place to tag

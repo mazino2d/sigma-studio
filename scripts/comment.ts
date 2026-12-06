@@ -6,27 +6,20 @@
 // Needs out/<id>/<platform>.json (from the release) and YOUTUBE_OAUTH or
 // FACEBOOK_PAGE. The go-live workflow (.github/workflows/golive.yml) runs it
 // after the scheduled time. The APIs cannot pin a comment; pin it by hand.
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
-import { parse } from "yaml";
-import { publishSchema } from "../src/schema";
+import { readPublish, root } from "./lib/publish";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 
-const root = path.resolve(import.meta.dirname, "..");
 const [id, platform] = process.argv.slice(2);
 if (!id || (platform !== "youtube" && platform !== "facebook")) {
   console.error("Usage: npm run comment -- <episode id> youtube|facebook [--dry-run]");
   process.exit(1);
 }
 
-const find = (name: string) => {
-  const hit = readdirSync(path.join(root, "episodes"), { recursive: true, encoding: "utf8" }).find((f) => path.basename(f) === name);
-  if (!hit) throw new Error(`No episodes/**/${name}`);
-  return path.join(root, "episodes", hit);
-};
-const publish = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const publish = readPublish(id);
 const out = (name: string) => path.join(root, "out", id, name);
 const marker = out(`${platform}-comment.json`);
 

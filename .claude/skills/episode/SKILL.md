@@ -15,7 +15,7 @@ and renders belongs to `render`.
 Read these first, every time; they are the source of truth and this skill does
 not repeat them:
 
-- `docs/ideas.md` — the idea pool: hook, twist, category and tags per idea
+- `docs/ideas.md` — the idea pool: hook, twist, category and keywords per idea
 - `docs/cast.md` — ground rules and the drawn characters
 - `docs/pipeline.md` — the pipeline and caption decisions
 - `episodes/` — videos already written, for tone and to avoid repeats
@@ -56,7 +56,8 @@ These come from `docs/cast.md`; a script that breaks one is not done.
    twist and the payoff. Pick the setting that makes the twist land, not a
    fixed one.
 2. The id is a short English slug for the idea (`bayes-fraud-alert`); take
-   `category` and `tags` from the pool.
+   `category` from the pool. The script has no tags: keywords and hashtags
+   are set in `<id>.publish.yaml` (`publish` mode).
 3. Draft the arc. Every video has the same beats:
 
    | Beat | Length | Job |
@@ -103,7 +104,6 @@ sketch.
 id: billionaire-cafe
 title: "Tỷ phú vào quán, cả quán thành triệu phú?"   # Vietnamese, shown on screen
 category: misleading         # CATEGORIES in src/schema.ts
-tags: [thongke, trungbinh]   # hashtags on every post, without "#"
 disclaimer: false
 captions:
   burn_in: [portrait]        # [] | [portrait] | [landscape] | both; a .srt is always produced
@@ -148,19 +148,34 @@ Don't rewrite silently: propose the change, apply it when the user agrees.
 
 ## Mode: publish `<id>`
 
-Write `episodes/<id>.publish.yaml` with Vietnamese copy per platform, in the
-shape of `publishSchema` in `src/schema.ts`. The release workflow uploads the
-`youtube` part as is, and posts the Facebook Reel with the YouTube title and
-description unless a `facebook.description` is set; check them with
-`npm run publish:<youtube|facebook> -- <id> --dry-run`.
+Write `episodes/<id>.publish.yaml` in Vietnamese. It is merged over
+`publish.defaults.yaml` (shape: `publishSchema` in `src/schema.ts`), so write
+only the episode's own fields; the YouTube Short and the Facebook Reel share
+them. The Reel is always public; the Short follows `youtube.privacy`
+(default `public`):
+
+```yaml
+title: "Máy đúng 99% mà vẫn sai?"
+description: |-
+  Hai ba câu kể vấn đề và cú lật.
+keywords: [data science, xác suất, bayes]
+comment: |-
+  Bạn đoán bao nhiêu phần trăm? 👇
+```
+
+Override a default (`schedule`, a `youtube:` or `facebook:` setting) only when
+this episode needs it, e.g. `youtube: { notifySubscribers: false }`. Check the
+result with `npm run publish:<youtube|facebook> -- <id> --dry-run`.
 
 - **Title / caption** — hook-first, no clickbait the video doesn't pay off.
 - **Description** — two or three sentences. Don't write hashtags or the
-  disclaimer: the publish scripts append the script's `tags` as hashtags
-  (plus `#datascience` and `#shorts` / `#reels`), and the disclaimer when the
-  script has `disclaimer: true`.
-- **Tags** — set in the script, from the idea pool: a few specific ones
-  (`bayes`, `nghichly`) over generic ones.
+  disclaimer: the publish scripts append `keywords` as hashtags (without
+  spaces or diacritics, plus `#shorts` / `#reels`), and the disclaimer when
+  the script has `disclaimer: true`.
+- **Keywords** — 3 to 6, starting from the idea pool, written naturally
+  (`xác suất`, `data science`): YouTube gets them as hidden tags as written.
+  Prefer specific ones (`bayes`, `nghịch lý`) over generic ones. Nothing is
+  added automatically, so include `data science` if the video should carry it.
 - **Thumbnail text** — at most five words.
 
 Check each platform's current length limits before writing to them; they

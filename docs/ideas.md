@@ -2,11 +2,11 @@
 
 Ideas for videos, each one a piece of data science with a twist that surprises. Pick any, in any order: videos stand alone and carry no number. When one is made, put its id in the **Video** column.
 
-Each idea has a `category` (the video's header chip and its YouTube playlist, `CATEGORIES` in `src/schema.ts`) and suggested `tags` (the hashtags on every post). The hook and twist are starting points; the story around them is free (docs/cast.md).
+Each idea has a `category` (the video's header chip and its YouTube playlist, `CATEGORIES` in `src/schema.ts`) and suggested keywords for `keywords` in its `<id>.publish.yaml` (YouTube hidden tags and the hashtags on every post). The hook and twist are starting points; the story around them is free (docs/cast.md).
 
 ## Probability that defies intuition (`probability`)
 
-| # | Idea | Hook | Twist | Tags | Video |
+| # | Idea | Hook | Twist | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bayes and base rates | A fraud alarm that is 99% accurate flags you. Are you a fraudster? | Only about 9%: fraud is so rare that most alarms are false | xacsuat, bayes | |
 | 2 | The birthday paradox | How many people before two share a birthday? | Only 23 for better than even odds | xacsuat, nghichly | |
@@ -16,7 +16,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 ## Numbers that mislead (`misleading`)
 
-| # | Idea | Hook | Twist | Tags | Video |
+| # | Idea | Hook | Twist | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
 | 6 | Mean vs median | A billionaire walks into a café: everyone is a millionaire on average | The median, the person in the middle, didn't move | thongke, trungbinh | |
 | 7 | Simpson's paradox | A beats B in every group | Yet B wins overall, because the groups differ in size | thongke, nghichly | |
@@ -26,7 +26,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 ## Cause, effect and experiments (`causality`)
 
-| # | Idea | Hook | Twist | Tags | Video |
+| # | Idea | Hook | Twist | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
 | 11 | Correlation is not causation | Ice-cream sales and drownings rise together | Hot weather drives both | nhanqua, thongke | |
 | 12 | A/B testing | Changing a button's colour moved millions in sales | How a fair test proves it was the button | abtest, thinghiem | |
@@ -35,7 +35,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 ## Machine learning, clever and foolish (`ml`)
 
-| # | Idea | Hook | Twist | Tags | Video |
+| # | Idea | Hook | Twist | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
 | 15 | The accuracy paradox | A fraud model that is 99.9% accurate | It always says "not fraud" and catches no one | machinelearning, ai | |
 | 16 | Overfitting | The model aces the practice test | It memorised the answers and fails the real one | machinelearning, ai | |
@@ -46,7 +46,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 ## Data in the real world (`real-world`)
 
-| # | Idea | Hook | Twist | Tags | Video |
+| # | Idea | Hook | Twist | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
 | 21 | Anomaly detection | Two people send money at 3 a.m.: block whom? | Unusual means unusual for you, not for others | batthuong, luadao | |
 | 22 | Your data knows you | A shop knew a customer was pregnant before her family | Small buying habits add up to a prediction | dulieu, quyenriengtu | |

@@ -157,9 +157,6 @@ export const episodeSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: z.string(),
   category: categorySchema,
-  // Hashtags without "#", added to every post so viewers can find related
-  // videos, e.g. [xacsuat, bayes].
-  tags: z.array(z.string().regex(/^[a-z0-9]+$/)).min(1).max(6),
   // Adds "not financial advice" to the post description (never the video).
   disclaimer: z.boolean().default(false),
   captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),
@@ -207,30 +204,55 @@ export type Timeline = {
   scenes: TimelineScene[];
 };
 
-// Publishing copy for one episode, per platform: episodes/<id>.publish.yaml.
-// Hashtags come from the episode's `tags` (scripts/lib/hashtags.ts); don't
-// write them into the descriptions.
-export const publishSchema = z.object({
-  youtube: z.object({
+// Publishing settings for one episode: publish.defaults.yaml with
+// episodes/<id>.publish.yaml merged over it (scripts/lib/publish.ts). Shared
+// fields apply to both the YouTube Short and the Facebook Reel; the `youtube`
+// and `facebook` blocks hold what only one platform has, named as in its API.
+// The Facebook Reel is always public.
+export const publishSchema = z
+  .object({
     title: z.string().min(1).max(100),
-    description: z.string().max(4500),
-    tags: z.array(z.string()).default([]),
-    // An unverified API project can have its uploads locked to private;
-    // see docs/youtube.md.
-    privacy: z.enum(["private", "unlisted", "public"]).default("public"),
-  }),
-  // Reel description; defaults to the YouTube title and description.
-  facebook: z.object({ description: z.string().max(2200) }).optional(),
-  // When the YouTube Short and Facebook Reel go live: "now", or a time of day
-  // in Vietnam (scripts/lib/schedule.ts).
-  schedule: z
-    .string()
-    .regex(/^(now|([01]\d|2[0-3]):[0-5]\d)$/)
-    .default("19:30"),
-  // First comment under the Short and the Reel, posted once they are live
-  // (.github/workflows/golive.yml). Pin it by hand.
-  comment: z.string().max(1000).optional(),
-});
+    // Facebook's limit, the stricter one. Don't write hashtags or the
+    // disclaimer: the publish scripts append them.
+    description: z.string().min(1).max(2200),
+    // Search words, e.g. [data science, xác suất]. YouTube gets them as
+    // hidden tags as written; both descriptions end with them as hashtags,
+    // without spaces or diacritics (#datascience #xacsuat).
+    keywords: z.array(z.string().min(1)).max(15),
+    // When both posts go live: "now", or a time of day in Vietnam
+    // (scripts/lib/schedule.ts).
+    schedule: z.string().regex(/^(now|([01]\d|2[0-3]):[0-5]\d)$/),
+    // First comment under the Short and the Reel, posted once they are live
+    // (.github/workflows/golive.yml). Pin it by hand.
+    comment: z.string().max(1000).optional(),
+    youtube: z
+      .object({
+        // A public Short goes public at `schedule`; unlisted and private ones
+        // are uploaded as such right away.
+        privacy: z.enum(["public", "unlisted", "private"]),
+        categoryId: z.string().regex(/^\d+$/),
+        defaultLanguage: z.string().min(2),
+        defaultAudioLanguage: z.string().min(2),
+        selfDeclaredMadeForKids: z.boolean(),
+        // The "altered or synthetic content" label (the narration is TTS).
+        containsSyntheticMedia: z.boolean(),
+        license: z.enum(["youtube", "creativeCommon"]),
+        embeddable: z.boolean(),
+        publicStatsViewable: z.boolean(),
+        notifySubscribers: z.boolean(),
+        recordingDate: z.iso.date().optional(),
+        // Title and description in other languages, e.g. { en: { title, description } }.
+        localizations: z.record(z.string().min(2), z.object({ title: z.string().min(1).max(100), description: z.string().max(4500) })).optional(),
+      })
+      .strict(),
+    facebook: z
+      .object({
+        // The Page ID of a place to tag the Reel with.
+        place: z.string().regex(/^\d+$/).nullable(),
+      })
+      .strict(),
+  })
+  .strict();
 export type Publish = z.infer<typeof publishSchema>;
 
 // Added to every post of an episode with `disclaimer: true`. Never in the video.

@@ -45,7 +45,7 @@ Every video tells one surprising piece of data science as a standalone story, pi
 
 - [Pipeline](docs/pipeline.md): running it locally, and how a script becomes a video
 - [CI](docs/ci.md): the workflows and render times
-- [Idea pool](docs/ideas.md): ideas waiting to become videos, with their tags
+- [Idea pool](docs/ideas.md): ideas waiting to become videos, with their keywords
 - [Cast](docs/cast.md): ground rules and the drawn characters
 - Publishing setup: [YouTube](docs/youtube.md), [Facebook](docs/facebook.md)
 - [Privacy policy](docs/privacy.md) and [terms of service](docs/terms.md)

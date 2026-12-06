@@ -1,10 +1,18 @@
 # The Sigma Studio Facebook Page's own settings, applied by
 # .github/workflows/channel.yml when this file changes on main
 # (npm run channel:facebook -- --dry-run shows the difference).
-# Only the fields set here are changed. The social links (YouTube) cannot be set through the API; edit them on Facebook.
+# Only the fields set here are changed. The cover is brand/facebook-cover.png
+# and the profile picture brand/avatar.png (npm run brand), set when they
+# change. The social links (YouTube) cannot be set through the API; edit them
+# on Facebook.
 
 # The bio (Intro), at most 101 characters.
 about: "Data science thú vị, kể bằng chuyện ngắn."
+# The longer description.
+description: |-
+  Sigma Studio kể data science bằng những video ngắn: mỗi video một câu chuyện, một điều bất ngờ về xác suất, số liệu, nhân quả và máy học. Nhân vật và số liệu trong video đều là hư cấu, kiến thức là thật.
+# The Page category, by its English name on Facebook.
+category: Education Website
 # The website link.
 website: "https://github.com/mazino2d/sigma-studio"
 # Contact email(s).

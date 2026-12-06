@@ -7,11 +7,11 @@
 // <id>.publish.yaml, and FACEBOOK_PAGE: the JSON from `npm run facebook:auth`
 // (the release workflow gets it from the `facebook` environment).
 // Reels take no caption file: the portrait video has its captions burnt in.
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { parse } from "yaml";
-import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { DISCLAIMER } from "../src/schema";
 import { hashtags } from "./lib/hashtags";
+import { readEpisode, readPublish, root } from "./lib/publish";
 import { publishTime, vietnamTime } from "./lib/schedule";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
@@ -19,28 +19,21 @@ const UPLOAD = "https://rupload.facebook.com/video-upload/v23.0";
 // Refuse to post anywhere else, e.g. if the wrong Page's token was stored.
 const PAGE_NAME = "Sigma Studio";
 
-const root = path.resolve(import.meta.dirname, "..");
 const id = process.argv[2];
 if (!id) {
   console.error("Usage: npm run publish:facebook -- <episode id>");
   process.exit(1);
 }
 
-const find = (name: string) => {
-  const hit = readdirSync(path.join(root, "episodes"), { recursive: true, encoding: "utf8" }).find((f) => path.basename(f) === name);
-  if (!hit) throw new Error(`No episodes/**/${name}`);
-  return path.join(root, "episodes", hit);
-};
-const episode = episodeSchema.parse(parse(readFileSync(find(`${id}.yaml`), "utf8")));
-const publish = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const episode = readEpisode(id);
+const publish = readPublish(id);
 const video = path.join(root, "out", id, `${id}-portrait.mp4`);
 
-// Facebook copy defaults to the YouTube title and description.
-const copy = publish.facebook?.description ?? `${publish.youtube.title}\n\n${publish.youtube.description.trim()}`;
-const description = [copy.trim(), ...(episode.disclaimer ? [DISCLAIMER] : []), hashtags(episode, "facebook")].join("\n\n");
+const description = [publish.description.trim(), ...(episode.disclaimer ? [DISCLAIMER] : []), hashtags(publish, "facebook")].join("\n\n");
 const publishAt = publishTime(publish.schedule);
 if (process.argv.includes("--dry-run")) {
-  console.log(description);
+  console.log(`title: ${publish.title}\n${description}`);
+  if (publish.facebook.place) console.log(`place: ${publish.facebook.place}`);
   console.log(`live: ${publishAt ? vietnamTime(publishAt) : "now"}`);
   console.log(`video: ${video} (${(statSync(video).size / 1e6).toFixed(1)} MB)`);
   process.exit(0);
@@ -78,7 +71,9 @@ if (!uploaded.ok) throw new Error(`Upload: ${uploaded.status} ${await uploaded.t
 await call("POST", `${GRAPH}/${page.page_id}/video_reels`, {
   upload_phase: "finish",
   video_id: videoId,
+  title: publish.title,
   description,
+  ...(publish.facebook.place ? { place: publish.facebook.place } : {}),
   ...(publishAt ? { video_state: "SCHEDULED", scheduled_publish_time: String(Math.floor(publishAt.getTime() / 1000)) } : { video_state: "PUBLISHED" }),
 });
 

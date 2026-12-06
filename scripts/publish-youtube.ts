@@ -6,32 +6,25 @@
 // Needs out/<id>/<id>-portrait.mp4 and .srt (npm run render), the episode's
 // <id>.publish.yaml, and YOUTUBE_OAUTH: the JSON from `npm run youtube:auth`
 // (the release workflow gets it from the `youtube` environment).
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
-import { parse } from "yaml";
-import { CATEGORIES, DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { CATEGORIES, DISCLAIMER } from "../src/schema";
 import { hashtags } from "./lib/hashtags";
+import { readEpisode, readPublish, root } from "./lib/publish";
 import { publishTime, vietnamTime } from "./lib/schedule";
 
 // Refuse to upload anywhere else, e.g. if the wrong account was signed in.
 const CHANNEL_HANDLE = "@sigma.mazino2d";
-const EDUCATION = "27";
 
-const root = path.resolve(import.meta.dirname, "..");
 const id = process.argv[2];
 if (!id) {
   console.error("Usage: npm run publish:youtube -- <episode id>");
   process.exit(1);
 }
 
-const find = (name: string) => {
-  const hit = readdirSync(path.join(root, "episodes"), { recursive: true, encoding: "utf8" }).find((f) => path.basename(f) === name);
-  if (!hit) throw new Error(`No episodes/**/${name}`);
-  return path.join(root, "episodes", hit);
-};
-const episode = episodeSchema.parse(parse(readFileSync(find(`${id}.yaml`), "utf8")));
-const publish = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const episode = readEpisode(id);
+const publish = readPublish(id);
 const { youtube } = publish;
 // A public Short is uploaded private and goes public at the scheduled time.
 const publishAt = youtube.privacy === "public" ? publishTime(publish.schedule) : null;
@@ -48,22 +41,32 @@ const api = async <T>(url: string, init: RequestInit = {}): Promise<{ data: T; r
   return { data: (text ? JSON.parse(text) : {}) as T, response };
 };
 
-const description = [youtube.description.trim(), ...(episode.disclaimer ? [DISCLAIMER] : []), hashtags(episode, "youtube")].join("\n\n");
+const description = [publish.description.trim(), ...(episode.disclaimer ? [DISCLAIMER] : []), hashtags(publish, "youtube")].join("\n\n");
 const metadata = {
   snippet: {
-    title: youtube.title,
+    title: publish.title,
     description,
-    tags: [...new Set([...youtube.tags, ...episode.tags, "data science"])],
-    categoryId: EDUCATION,
-    defaultLanguage: "vi",
-    defaultAudioLanguage: "vi",
+    tags: [...new Set(publish.keywords)],
+    categoryId: youtube.categoryId,
+    defaultLanguage: youtube.defaultLanguage,
+    defaultAudioLanguage: youtube.defaultAudioLanguage,
   },
-  status: publishAt
-    ? { privacyStatus: "private", publishAt: publishAt.toISOString(), selfDeclaredMadeForKids: false }
-    : { privacyStatus: youtube.privacy, selfDeclaredMadeForKids: false },
+  status: {
+    privacyStatus: publishAt ? "private" : youtube.privacy,
+    ...(publishAt ? { publishAt: publishAt.toISOString() } : {}),
+    selfDeclaredMadeForKids: youtube.selfDeclaredMadeForKids,
+    containsSyntheticMedia: youtube.containsSyntheticMedia,
+    license: youtube.license,
+    embeddable: youtube.embeddable,
+    publicStatsViewable: youtube.publicStatsViewable,
+  },
+  ...(youtube.recordingDate ? { recordingDetails: { recordingDate: `${youtube.recordingDate}T00:00:00Z` } } : {}),
+  ...(youtube.localizations ? { localizations: youtube.localizations } : {}),
 };
+const parts = Object.keys(metadata).join(",");
 if (process.argv.includes("--dry-run")) {
   console.log(JSON.stringify(metadata, null, 2));
+  console.log(`notifySubscribers: ${youtube.notifySubscribers}`);
   console.log(`video: ${video} (${(statSync(video).size / 1e6).toFixed(1)} MB), captions: ${captions}`);
   process.exit(0);
 }
@@ -82,7 +85,7 @@ if (handle?.toLowerCase() !== CHANNEL_HANDLE) throw new Error(`Signed in to ${ha
 // Resumable upload: create the session, then send the file in one request.
 const size = statSync(video).size;
 const { response: session } = await api(
-  "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+  `https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=${parts}&notifySubscribers=${youtube.notifySubscribers}`,
   {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": String(size) },
@@ -98,12 +101,13 @@ const { data: uploaded } = await api<{ id: string; status: { privacyStatus: stri
 });
 console.log(`Uploaded https://youtube.com/shorts/${uploaded.id} (${publishAt ? `goes public at ${vietnamTime(publishAt)}` : uploaded.status.privacyStatus})`);
 
-// Captions, as a Vietnamese track.
+// Captions, a track in the narration's language.
+const trackName = new Intl.DisplayNames([youtube.defaultAudioLanguage], { type: "language" }).of(youtube.defaultAudioLanguage) ?? youtube.defaultAudioLanguage;
 const boundary = `sigma${Date.now()}`;
 const body = Buffer.concat([
   Buffer.from(
     `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
-      JSON.stringify({ snippet: { videoId: uploaded.id, language: "vi", name: "Tiếng Việt", isDraft: false } }) +
+      JSON.stringify({ snippet: { videoId: uploaded.id, language: youtube.defaultAudioLanguage, name: trackName, isDraft: false } }) +
       `\r\n--${boundary}\r\nContent-Type: application/octet-stream\r\n\r\n`,
   ),
   readFileSync(captions),
@@ -145,7 +149,7 @@ if (existsSync(cover)) {
       const { data: created } = await api<{ id: string }>("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ snippet: { title, defaultLanguage: "vi" }, status: { privacyStatus: "public" } }),
+        body: JSON.stringify({ snippet: { title, defaultLanguage: youtube.defaultLanguage }, status: { privacyStatus: "public" } }),
       });
       playlistId = created.id;
       console.log(`Created playlist ${title}`);

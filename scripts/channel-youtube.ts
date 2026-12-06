@@ -18,14 +18,19 @@ const CHANNEL_HANDLE = "@sigma.mazino2d";
 const configSchema = z
   .object({
     description: z.string().max(1000).optional(),
-    keywords: z.string().max(500).optional(),
+    // Search words; multi-word ones are quoted for YouTube ("data science").
+    keywords: z.array(z.string().min(1)).optional(),
     country: z.string().length(2).optional(),
     defaultLanguage: z.string().min(2).optional(),
   })
   .strict();
 
 const root = path.resolve(import.meta.dirname, "..");
-const config = configSchema.parse(parse(readFileSync(path.join(root, "channels", "youtube.yaml"), "utf8")) ?? {});
+const file = configSchema.parse(parse(readFileSync(path.join(root, "channels", "youtube.yaml"), "utf8")) ?? {});
+// YouTube keeps keywords as one space-separated string, at most 500 characters.
+const { keywords, ...rest } = file;
+const config: Record<string, string> = { ...rest, ...(keywords ? { keywords: keywords.map((k) => (/\s/.test(k) ? `"${k}"` : k)).join(" ") } : {}) };
+if ((config.keywords?.length ?? 0) > 500) throw new Error(`channels/youtube.yaml keywords: ${config.keywords!.length} characters, over 500`);
 const dryRun = process.argv.includes("--dry-run");
 const banner = process.argv.includes("--banner");
 
