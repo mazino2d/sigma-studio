@@ -64,10 +64,10 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
 | File | Size |
 | --- | --- |
 | `brand/avatar.png` | 800×800 |
-| `brand/banner.png` | 2560×1440 |
+| `brand/youtube-cover.png` | 2560×1440 |
 | `brand/facebook-cover.png` | 1640×624 |
 
-Platforms crop the avatar to a circle and show only the middle of the banner and cover on phones. The channel workflow uploads the YouTube banner when `brand/banner.png` changes ([YouTube](youtube.md)) and sets the Facebook cover when `brand/facebook-cover.png` changes ([Facebook](facebook.md)); upload the avatars by hand.
+Platforms crop the avatar to a circle and show only the middle of the two covers on phones. The channel workflow uploads the YouTube banner when `brand/youtube-cover.png` changes ([YouTube](youtube.md)) and sets the Facebook cover when `brand/facebook-cover.png` changes ([Facebook](facebook.md)); upload the avatars by hand.
 
 ## Episode ids
 

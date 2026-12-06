@@ -22,10 +22,10 @@ export const BrandAvatar = () => (
   </AbsoluteFill>
 );
 
-// Channel banner, 2560×1440. Everything that must be read sits in the
+// YouTube channel cover (the banner), 2560×1440. Everything that must be read sits in the
 // 1546×423 safe area in the middle (all devices); the icons around it only
 // show on wide screens.
-export const BrandBanner = ({ handle }: { handle: string }) => {
+export const BrandYoutubeCover = ({ handle }: { handle: string }) => {
   const decorations: { icon: Icon; x: number; y: number; r: number }[] = [
     { icon: "credit-score", x: 290, y: 400, r: -8 },
     { icon: "ab-test", x: 250, y: 1030, r: 6 },
@@ -77,7 +77,7 @@ export const BrandBanner = ({ handle }: { handle: string }) => {
 
 // Facebook Page cover, 1640×624. Phones show only the middle ~1110 px, so the
 // text stays there; the icons only show on desktop.
-export const BrandCover = ({ handle }: { handle: string }) => {
+export const BrandFacebookCover = ({ handle }: { handle: string }) => {
   const decorations: { icon: Icon; x: number; y: number; r: number }[] = [
     { icon: "credit-score", x: 150, y: 190, r: -8 },
     { icon: "ab-test", x: 140, y: 450, r: 6 },

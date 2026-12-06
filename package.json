@@ -14,7 +14,7 @@
     "channel:youtube": "tsx scripts/channel-youtube.ts",
     "comment": "tsx scripts/comment.ts",
     "release-notes": "tsx scripts/release-notes.ts",
-    "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-banner brand/banner.png --image-format=png && remotion still brand-cover brand/facebook-cover.png --image-format=png",
+    "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-youtube-cover brand/youtube-cover.png --image-format=png && remotion still brand-facebook-cover brand/facebook-cover.png --image-format=png",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
