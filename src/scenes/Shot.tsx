@@ -37,9 +37,9 @@ const Sfx = ({ name, delay, volume = 0.3 }: { name: string; delay: number; volum
 const when = (cue: Cue, at: string | undefined, index: number, count: number, durationInFrames: number) =>
   Math.max(0, cue(at) ?? Math.round((durationInFrames * 0.7 * index) / Math.max(count, 1)));
 
-const Centre = ({ children, unit }: { children: ReactNode; unit: number }) => (
+const Centre = ({ children, unit, gap = 28 }: { children: ReactNode; unit: number; gap?: number }) => (
   <AbsoluteFill
-    style={{ alignItems: "center", justifyContent: "center", padding: `0 ${80 * unit}px`, gap: 28 * unit, flexDirection: "column" }}
+    style={{ alignItems: "center", justifyContent: "center", padding: `0 ${80 * unit}px`, gap: gap * unit, flexDirection: "column" }}
   >
     {children}
   </AbsoluteFill>
@@ -176,7 +176,7 @@ const Box = ({ text, icon, delay, unit }: { text: string; icon?: Icon; delay: nu
         fontWeight: 900,
       }}
     >
-      {icon && <IconTile icon={icon} size={150 * unit} unit={unit} delay={delay} />}
+      {icon && <IconTile icon={icon} size={130 * unit} unit={unit} delay={delay} />}
       <div style={{ flex: 1, textAlign: icon ? "left" : "center" }}>{text}</div>
       <Sfx name="pop" delay={delay} volume={0.35} />
     </div>
@@ -192,15 +192,15 @@ const Boxes = ({ shot, durationInFrames, unit, cue }: Props<"boxes">) => (
 );
 
 // Steps pop in; the arrow between them grows downwards first.
-const Step = ({ text, arrow, delay, unit }: { text: string; arrow: boolean; delay: number; unit: number }) => {
+const Step = ({ text, icon, arrow, delay, unit }: { text: string; icon?: Icon; arrow: boolean; delay: number; unit: number }) => {
   const frame = useCurrentFrame();
   const style = usePop(delay + (arrow ? 6 : 0));
   const grow = interpolate(frame, [delay, delay + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 * unit, width: "100%" }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: (icon ? 6 : 10) * unit, width: "100%" }}>
       {arrow && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", opacity: grow > 0 ? 1 : 0 }}>
-          <div style={{ width: 10 * unit, height: 44 * unit * grow, background: colors.ink }} />
+          <div style={{ width: 10 * unit, height: (icon ? 22 : 44) * unit * grow, background: colors.ink }} />
           <div style={{ width: 0, height: 0, borderLeft: `${18 * unit}px solid transparent`, borderRight: `${18 * unit}px solid transparent`, borderTop: `${22 * unit}px solid ${colors.ink}` }} />
         </div>
       )}
@@ -208,26 +208,37 @@ const Step = ({ text, arrow, delay, unit }: { text: string; arrow: boolean; dela
         style={{
           ...style,
           width: "100%",
-          textAlign: "center",
+          textAlign: icon ? "left" : "center",
           ...box(unit, 10),
-          fontSize: 52 * unit,
+          fontSize: (icon ? 46 : 52) * unit,
           fontWeight: 900,
-          padding: `${26 * unit}px`,
+          padding: icon ? `${12 * unit}px ${22 * unit}px` : `${26 * unit}px`,
           background: colors.white,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: icon ? "flex-start" : "center",
+          gap: 26 * unit,
         }}
       >
-        {text}
+        {icon && <IconTile icon={icon} size={104 * unit} unit={unit} delay={delay + (arrow ? 6 : 0)} />}
+        <div style={{ flex: icon ? 1 : undefined }}>{text}</div>
       </div>
       <Sfx name="pop" delay={delay + (arrow ? 6 : 0)} volume={0.25} />
     </div>
   );
 };
 
+// Steps with icons are taller, so they sit closer together to stay inside the
+// stage (below the header and mascot, above the captions).
 const Flow = ({ shot, durationInFrames, unit, cue }: Props<"flow">) => (
-  <Centre unit={unit}>
-    {shot.steps.map((step, i) => (
-      <Step key={i} text={step} arrow={i > 0} delay={when(cue, undefined, i, shot.steps.length, durationInFrames * 0.6)} unit={unit} />
-    ))}
+  <Centre unit={unit} gap={shot.steps.some((step) => typeof step !== "string" && step.icon) ? 8 : 28}>
+    {shot.steps.map((step, i) => {
+      const { text, icon, at } = typeof step === "string" ? { text: step, icon: undefined, at: undefined } : step;
+      // Cued steps start their arrow just before the phrase, so the box lands on it.
+      const cued = cue(at);
+      const delay = cued === undefined ? when(cue, undefined, i, shot.steps.length, durationInFrames * 0.6) : Math.max(0, cued - (i > 0 ? 6 : 0));
+      return <Step key={i} text={text} icon={icon} arrow={i > 0} delay={delay} unit={unit} />;
+    })}
   </Centre>
 );
 

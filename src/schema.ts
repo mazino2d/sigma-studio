@@ -5,7 +5,7 @@ import { z } from "zod";
 const cue = z.string().optional();
 
 // Drawn, animated pictures (src/Icons.tsx).
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -38,7 +38,9 @@ export const shotSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("flow"),
-    steps: z.array(z.string()).min(2),
+    // A step is its text, or { text, icon, at } to add a drawn icon and pop
+    // it in when its phrase is spoken.
+    steps: z.array(z.union([z.string(), z.object({ text: z.string(), icon: icon.optional(), at: cue })])).min(2),
     weight: z.number().positive().default(1),
     at: cue,
   }),
