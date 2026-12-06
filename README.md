@@ -46,6 +46,5 @@ Every episode is set at **Sigma Bank**, a fictional digital bank. Its customers,
 - [Pipeline](docs/pipeline.md): running it locally, and how a script becomes a video
 - [CI](docs/ci.md): the workflows and render times
 - [Universe](docs/universe.md): Sigma Bank, its rules and its characters
-- [Data science roadmap](docs/roadmap/ds.md): every planned episode, in order
 - Publishing setup: [YouTube](docs/youtube.md), [Facebook](docs/facebook.md)
 - [Privacy policy](docs/privacy.md) and [terms of service](docs/terms.md)
