@@ -7,7 +7,8 @@ argument-hint: "[write <id>|review <id>|publish <id>]"
 # Sigma Studio episode writer
 
 Sigma Studio makes 20–60 second vertical videos, narrated in Vietnamese, each
-telling one surprising piece of data science as a standalone story. There is
+each giving one insight from data science, understood in about a minute, as a
+standalone story. There is
 no shared setting, no season and no episode number: videos are posted and
 taken down in any order. This skill owns what a video *says*. How it looks
 and renders belongs to `render`.
@@ -15,7 +16,7 @@ and renders belongs to `render`.
 Read these first, every time; they are the source of truth and this skill does
 not repeat them:
 
-- `docs/ideas.md` — the idea pool: hook, twist, category and keywords per idea
+- `docs/ideas.md` — the idea pool: the insight, formats that fit, category and keywords per idea
 - `docs/cast.md` — ground rules and the drawn characters
 - `docs/pipeline.md` — the pipeline and caption decisions
 - `episodes/` — videos already written, for tone and to avoid repeats
@@ -59,8 +60,10 @@ that makes this idea land; don't pour every idea into the same mould.
 - The first 3 seconds give a reason to stay: stakes, a surprising claim, a
   question. No greeting, no "hôm nay chúng ta".
 - One idea. If a second one sneaks in, it is another video.
-- A turn: the moment the viewer's guess turns out wrong, or the thing they
-  didn't see coming.
+- One insight that lands: the moment the viewer gets it ("à, ra vậy"). It is
+  a surprise (they expected A, it is B), an explanation (how something
+  familiar works), a tip (something to use right away) or a real story (a
+  famous case retold). Don't force a twist onto an idea that isn't a surprise.
 - Standalone: makes sense to someone who saw no other video. No numbers, no
   "video trước / sau".
 - The hard rules above.
@@ -76,6 +79,8 @@ that makes this idea land; don't pour every idea into the same mould.
 | Two sides | Two characters argue; the data settles it | Correlation vs causation, A/B tests, metric choice |
 | Rewind | Open on the shocking result, then go back to how it happened | Survivorship bias, overfitting disasters |
 | Classic mistake | A bad decision, then where it went wrong | Base rates, Simpson's paradox, leakage |
+| Behind the scenes | Something everyday, then how the data makes it work | Explanations: recommendations, spam filters, forecasts |
+| Quick tip | A trap people fall into, and how to spot it next time | Tips: reading charts, surveys, percentages |
 
 **Tone.** Pick one for the video (curious, funny, dramatic) and keep it.
 Talk like telling a friend a story, not like a lecture.
@@ -100,7 +105,7 @@ Steps:
 
 1. Start from an idea in `docs/ideas.md` (or one the user brings). Pitch 2–3
    options that differ in format or story (format, setting, characters, hook,
-   turn, ending, length, tone, each in a line or two), and let the user pick
+   insight, ending, length, tone, each in a line or two), and let the user pick
    or mix before writing.
 2. The id is a short English slug for the idea (`bayes-fraud-alert`); take
    `category` from the pool. The script has no tags: keywords and hashtags
@@ -175,7 +180,7 @@ id and a concrete fix:
   and with the dataset; sources for anything non-obvious.
 - **Hard rules** — all five, above.
 - **Retention** — the first 3 seconds work without context; no slow intro, no
-  "xin chào các bạn"; one idea only; the turn lands; the picture changes
+  "xin chào các bạn"; one idea only; the insight lands; the picture changes
   every 2–4 seconds.
 - **Shape** — the format chosen suits the idea; the tone holds throughout; the
   ending is not a stock phrase repeated from other videos.

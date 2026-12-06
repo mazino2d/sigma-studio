@@ -25,7 +25,7 @@ Each step is cached by content hash, so changing one line rebuilds only what dep
 
 Each episode is a vertical video of about a minute, narrated in Vietnamese and covering one idea.
 
-Every video tells one surprising piece of data science as a standalone story, picked from the [idea pool](docs/ideas.md). Videos carry no number, so they can be posted and taken down in any order.
+Every video gives one insight from data science, understood in about a minute, as a standalone story, picked from the [idea pool](docs/ideas.md). Videos carry no number, so they can be posted and taken down in any order.
 
 | Series | |
 | --- | --- |

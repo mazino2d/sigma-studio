@@ -65,7 +65,7 @@ export const BrandBanner = ({ handle }: { handle: string }) => {
           <div style={{ fontSize: 46, fontWeight: 800, whiteSpace: "nowrap" }}>Data science thú vị, kể bằng chuyện ngắn</div>
           <div style={{ display: "flex", gap: 20 }}>
             <span style={{ ...box(1, 8), background: colors.orange, fontSize: 36, fontWeight: 900, padding: "6px 22px", transform: "rotate(-2deg)" }}>
-              Mỗi video, một điều bất ngờ
+              Hiểu trong 1 phút
             </span>
             <span style={{ ...box(1, 8), background: colors.white, fontSize: 36, fontWeight: 900, padding: "6px 22px" }}>{handle}</span>
           </div>
@@ -104,7 +104,7 @@ export const BrandCover = () => {
           <div style={{ fontSize: 46 * s, fontWeight: 800, whiteSpace: "nowrap" }}>Data science thú vị, kể bằng chuyện ngắn</div>
           <div style={{ display: "flex" }}>
             <span style={{ ...box(s, 8 * s), background: colors.orange, fontSize: 36 * s, fontWeight: 900, padding: `${6 * s}px ${22 * s}px`, transform: "rotate(-2deg)" }}>
-              Mỗi video, một điều bất ngờ
+              Hiểu trong 1 phút
             </span>
           </div>
         </div>
