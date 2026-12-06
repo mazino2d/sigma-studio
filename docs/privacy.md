@@ -5,8 +5,7 @@
 [Sigma Studio](https://github.com/mazino2d/sigma-studio) is an open-source project. It turns scripts into short educational videos and publishes them to its own accounts, all named **Sigma Studio**:
 
 - the YouTube channel [@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d),
-- the Facebook Page [sigma.mazino2d](https://www.facebook.com/sigma.mazino2d),
-- the TikTok account [@sigma.mazino2d](https://www.tiktok.com/@sigma.mazino2d).
+- the Facebook Page [sigma.mazino2d](https://www.facebook.com/sigma.mazino2d).
 
 Its publishing integration, *Sigma Studio Publisher*, has one user: the owner of these accounts.
 
@@ -20,8 +19,6 @@ Everything below is done with the owner's consent and on the owner's own account
 | | `videos.insert`, `captions.insert` | Uploads an episode with its title, description, tags and Vietnamese captions |
 | Facebook | Page name | Checks that it is posting to the Sigma Studio Page |
 | | Reels publishing | Posts an episode as a Reel |
-| TikTok | `user.info.basic` | Checks that it is the Sigma Studio account |
-| | `video.upload`, `video.publish` | Sends an episode to the account |
 
 It does not read, collect or analyse anyone else's data. That includes viewers, comments, followers, analytics and other accounts.
 
@@ -46,7 +43,6 @@ The owner can revoke access at any time:
 | --- | --- |
 | YouTube | [Google Account permissions](https://myaccount.google.com/permissions) |
 | Facebook | Page *Settings* → *Business integrations*: remove the app |
-| TikTok | *Settings* → *Security* → *Manage app permissions* |
 
 After access is revoked, the stored credentials stop working and the owner deletes the secrets. Published videos stay up until the owner deletes them on each platform.
 

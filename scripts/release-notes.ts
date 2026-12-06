@@ -13,8 +13,6 @@ import { vietnamTime } from "./lib/schedule";
 const CHANNELS = {
   YouTube: "https://www.youtube.com/@sigma.mazino2d",
   Facebook: "https://www.facebook.com/sigma.mazino2d",
-  Instagram: "https://www.instagram.com/sigma.mazino2d",
-  TikTok: "https://www.tiktok.com/@sigma.mazino2d",
 };
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -41,8 +39,6 @@ const fb = posted("facebook");
 const links = {
   YouTube: yt?.url ?? CHANNELS.YouTube,
   Facebook: fb?.url ?? CHANNELS.Facebook,
-  Instagram: CHANNELS.Instagram,
-  TikTok: CHANNELS.TikTok,
 };
 const live = yt?.publishAt ?? fb?.publishAt;
 

@@ -15,7 +15,7 @@ npm run render -- ds-s01e01            # → out/ds-s01e01/ds-s01e01-portrait.mp
 npm run render -- ds-s01e01 --preview  # half resolution
 npm run studio                         # Remotion Studio, after a build
 npm run brand                          # channel artwork → brand/
-npm run publish:youtube -- ds-s01e01 --dry-run   # what a release would post (also publish:facebook, publish:tiktok)
+npm run publish:youtube -- ds-s01e01 --dry-run   # what a release would post (also publish:facebook)
 ```
 
 Narration and word timings are cached in `.cache/` by content hash. Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
@@ -30,7 +30,7 @@ Narration and word timings are cached in `.cache/` by content hash. Only scenes 
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | Copy comes from `<id>.publish.yaml`. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its season's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. On TikTok it leaves a draft in the account's inbox, which the owner posts from the app ([why](tiktok.md)) |
+| Publishing | Copy comes from `<id>.publish.yaml`. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its season's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. |
 
 ## How a script drives the video
 
@@ -52,7 +52,7 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
   - `cards`, `values`, `versus`, `days`, `dots` and `meter` items take a `character`, a drawn portrait of a [universe](universe.md) character (`src/Characters.tsx`).
   - `boxes`, `flow` steps and `headline` take an `icon`, an animated drawing from `src/Icons.tsx`.
 - **Cover:** `cover:` in the script sets the thumbnail, `out/<id>/<id>-cover.jpg` (`src/Cover.tsx`): a big question with `*highlights*` and ` | ` line breaks, an icon, a sub-line and up to five characters. Without it, the cover shows the title. The release sets it on YouTube and Facebook.
-- **Safe zones:** TikTok, Reels and Shorts draw their own buttons on the right and their caption at the bottom. The stage keeps a wider right margin, and captions grow upwards from three quarters of the way down.
+- **Safe zones:** Shorts and Reels draw their own buttons on the right and their caption at the bottom. The stage keeps a wider right margin, and captions grow upwards from three quarters of the way down.
 - **Sound and picture:** every render is normalised to -14 LUFS, the level the apps play at, and releases are encoded at 8 Mbps so they stay sharp after the platforms re-encode them.
 - **Look:** neo-brutalism on warm paper, with yellow as the main colour (`src/theme.ts`). Sigma, the narrator, is a living Σ that talks along with the narration and changes mood with each beat.
 - **Glitch check:** the voice sometimes babbles mid-sentence. The build detects a single word lasting over 1.5 s and synthesises the sentence again. After three failed tries it stops and asks for the sentence to be reworded.
@@ -67,7 +67,7 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
 | `brand/banner.png` | 2560×1440 |
 | `brand/facebook-cover.png` | 1640×624 |
 
-Platforms crop the avatar to a circle and show only the middle of the banner and cover on phones. The YouTube banner is uploaded by the channel workflow when `brand/banner.png` changes ([YouTube](youtube.md)); upload the rest by hand in YouTube Studio, on Facebook and in the TikTok app.
+Platforms crop the avatar to a circle and show only the middle of the banner and cover on phones. The YouTube banner is uploaded by the channel workflow when `brand/banner.png` changes ([YouTube](youtube.md)); upload the rest by hand in YouTube Studio and on Facebook.
 
 ## Episode ids
 

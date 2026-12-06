@@ -201,8 +201,6 @@ export const publishSchema = z.object({
   }),
   // Reel description; defaults to the YouTube title and description.
   facebook: z.object({ description: z.string().max(2200) }).optional(),
-  // TikTok caption; defaults to the Facebook description, then to YouTube's.
-  tiktok: z.object({ caption: z.string().max(2200) }).optional(),
   // When the YouTube Short and Facebook Reel go live: "now", or a time of day
   // in Vietnam (scripts/lib/schedule.ts).
   schedule: z

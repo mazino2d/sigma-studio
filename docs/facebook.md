@@ -23,13 +23,9 @@ The Meta app stays in **Development** mode and needs no app review: its only use
 5. **Store it.** In everything-as-code, `make secrets-edit STACK=terraform/github`, add the printed line, save, and apply `terraform/github`. Then clear the terminal.
 6. **Release.** Push an episode tag. An episode already released reaches Facebook by re-running its release workflow: the YouTube job skips, the Facebook job posts.
 
-## Instagram
-
-The Instagram account [@sigma.mazino2d](https://www.instagram.com/sigma.mazino2d) is linked to the Page. Reels reach it through Meta's cross-posting from the Page, not through the workflow; there is no Instagram job or token. If a Reel posted by the workflow is not shared automatically, share it from *Publish on Instagram* in the Facebook app.
-
 ## Page settings as code
 
-The Page's bio (`about`, at most 101 characters), link (`website`) and contact email (`emails`) live in `channels/facebook.yaml`. The social links (Instagram, TikTok, YouTube) have no API; edit them on Facebook. When the file changes on `main`, `.github/workflows/channel.yml` applies it, changing only the fields that differ. Preview the change with `npm run channel:facebook -- --dry-run`. For this, the `facebook` environment also allows `main` (everything-as-code, `terraform/github`). A Meta app in the new dashboard lists only the permissions added to its use case, so add `pages_manage_engagement` and `pages_manage_metadata` under *Use cases* → *Manage everything on your Page* → *Customize* first.
+The Page's bio (`about`, at most 101 characters), link (`website`) and contact email (`emails`) live in `channels/facebook.yaml`. The social links have no API; edit them on Facebook. When the file changes on `main`, `.github/workflows/channel.yml` applies it, changing only the fields that differ. Preview the change with `npm run channel:facebook -- --dry-run`. For this, the `facebook` environment also allows `main` (everything-as-code, `terraform/github`). A Meta app in the new dashboard lists only the permissions added to its use case, so add `pages_manage_engagement` and `pages_manage_metadata` under *Use cases* → *Manage everything on your Page* → *Customize* first.
 
 ## Copy
 

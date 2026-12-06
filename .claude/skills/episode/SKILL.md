@@ -1,6 +1,6 @@
 ---
 name: episode
-description: Everything about what a Sigma Studio episode says — write the script for a roadmap episode (Vietnamese narration, scenes, captions settings), review a script for accuracy, universe rules and short-form retention, prepare the publishing kit (titles, descriptions, hashtags for TikTok, YouTube Shorts and Reels), and plan the roadmap of a new topic. Four modes: `write <id>`, `review <id>`, `publish <id>`, `roadmap <topic>`. Use when the user says "viết tập", "viết kịch bản", "kịch bản ds-s01e03", "review kịch bản", "check nội dung", "caption đăng TikTok", "hashtag", "tiêu đề video", "lên roadmap topic mới", "plan series", names an episode id, or invokes /episode. Not for how an episode looks or renders (scenes, Remotion, Manim, dataset, render checks: render) or for opening the PR (pr-open).
+description: Everything about what a Sigma Studio episode says — write the script for a roadmap episode (Vietnamese narration, scenes, captions settings), review a script for accuracy, universe rules and short-form retention, prepare the publishing kit (titles, descriptions, hashtags for YouTube Shorts and Facebook Reels), and plan the roadmap of a new topic. Four modes: `write <id>`, `review <id>`, `publish <id>`, `roadmap <topic>`. Use when the user says "viết tập", "viết kịch bản", "kịch bản ds-s01e03", "review kịch bản", "check nội dung", "caption đăng Facebook", "hashtag", "tiêu đề video", "lên roadmap topic mới", "plan series", names an episode id, or invokes /episode. Not for how an episode looks or renders (scenes, Remotion, Manim, dataset, render checks: render) or for opening the PR (pr-open).
 argument-hint: "[write <id>|review <id>|publish <id>|roadmap <topic>]"
 ---
 
@@ -146,9 +146,8 @@ Write `episodes/<topic>/<id>.publish.yaml` with Vietnamese copy per platform,
 in the shape of `publishSchema` in `src/schema.ts` (see
 `episodes/ds/ds-s01e01.publish.yaml`). The release workflow uploads the
 `youtube` part as is, and posts the Facebook Reel with the YouTube title and
-description unless a `facebook.description` is set, and sends TikTok the
-`tiktok.caption` (else the Facebook copy); check them with
-`npm run publish:<youtube|facebook|tiktok> -- <id> --dry-run`.
+description unless a `facebook.description` is set; check them with
+`npm run publish:<youtube|facebook> -- <id> --dry-run`.
 
 - **Title / caption** — hook-first, no clickbait the video doesn't pay off.
 - **Description** — two or three sentences, then the series line and the

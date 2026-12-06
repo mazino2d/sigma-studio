@@ -4,12 +4,12 @@ Short explainer videos, written as code.
 
 An episode is a YAML script in Git. A pull request is an edit, and a tag is a release. There is no timeline editor.
 
-Watch: [YouTube](https://www.youtube.com/@sigma.mazino2d) · [Facebook](https://www.facebook.com/sigma.mazino2d) · [TikTok](https://www.tiktok.com/@sigma.mazino2d) · [Instagram](https://www.instagram.com/sigma.mazino2d)
+Watch: [YouTube](https://www.youtube.com/@sigma.mazino2d) · [Facebook](https://www.facebook.com/sigma.mazino2d)
 
 ## How it works
 
 ```text
-script.yaml → voice → captions → render → release → YouTube, Facebook, TikTok
+script.yaml → voice → captions → render → release → YouTube, Facebook
 ```
 
 You write the scenes, visuals and narration. CI does the rest:
@@ -47,5 +47,5 @@ Every episode is set at **Sigma Bank**, a fictional digital bank. Its customers,
 - [CI](docs/ci.md): the workflows and render times
 - [Universe](docs/universe.md): Sigma Bank, its rules and its characters
 - [Data science roadmap](docs/roadmap/ds.md): every planned episode, in order
-- Publishing setup: [YouTube](docs/youtube.md), [Facebook](docs/facebook.md), [TikTok](docs/tiktok.md)
+- Publishing setup: [YouTube](docs/youtube.md), [Facebook](docs/facebook.md)
 - [Privacy policy](docs/privacy.md) and [terms of service](docs/terms.md)

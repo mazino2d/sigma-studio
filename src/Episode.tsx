@@ -8,7 +8,7 @@ import { box, colors, fontFamily } from "./theme";
 
 export type EpisodeProps = { id: string; format: Format; timeline: Timeline | null };
 
-// Layout, as fractions of the frame. Short-form apps (TikTok, Reels, Shorts)
+// Layout, as fractions of the frame. Short-form apps (Shorts, Reels)
 // cover the top ~8 %, the bottom ~25 % and a column of buttons on the right
 // with their own interface, so the stage and captions stay clear of them:
 // captions grow upwards from captionsBottom, and the right inset is wider.
