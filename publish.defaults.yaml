@@ -1,12 +1,17 @@
 # Publishing defaults for every episode. episodes/<id>.publish.yaml is merged
 # over this file key by key (a list replaces the default list), so an episode
-# writes only what is its own: title, description, keywords, comment, and any
+# writes only what is its own: title, description, keywords, comments, and any
 # setting it changes. The schema is publishSchema in src/schema.ts.
 
-# When the Short and the Reel go live: "now", or a time of day in Vietnam.
+# When the Short and the Reel go live, in Vietnam time: "now", a time of day
+# (the next one), or a date and time such as "2026-12-20 19:30" (at most 29
+# days ahead), to release videos in a batch.
 schedule: "19:30"
 # Search words; YouTube hidden tags as written, hashtags in both descriptions.
 keywords: []
+# Comments, each posted when due: { text, at: live | +2h | "2026-12-22 20:00",
+# platforms: [youtube, facebook] }.
+comments: []
 
 # YouTube-only settings, named as in the YouTube Data API (videos.insert).
 youtube:

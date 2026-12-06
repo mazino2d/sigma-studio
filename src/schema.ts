@@ -219,12 +219,26 @@ export const publishSchema = z
     // hidden tags as written; both descriptions end with them as hashtags,
     // without spaces or diacritics (#datascience #xacsuat).
     keywords: z.array(z.string().min(1)).max(15),
-    // When both posts go live: "now", or a time of day in Vietnam
+    // When both posts go live: "now", a time of day ("19:30", the next one)
+    // or a date and time ("2026-12-20 19:30"), in Vietnam time
     // (scripts/lib/schedule.ts).
-    schedule: z.string().regex(/^(now|([01]\d|2[0-3]):[0-5]\d)$/),
-    // First comment under the Short and the Reel, posted once they are live
-    // (.github/workflows/golive.yml). Pin it by hand.
-    comment: z.string().max(1000).optional(),
+    schedule: z.string().regex(/^(now|(\d{4}-\d{2}-\d{2} )?([01]\d|2[0-3]):[0-5]\d)$/),
+    // Comments under the Short and the Reel, each posted when it is due
+    // (.github/workflows/golive.yml checks every hour). Pin one by hand.
+    comments: z.array(
+      z
+        .object({
+          text: z.string().min(1).max(1000),
+          // "live" (when the posts go live), "+30m" / "+2h" / "+3d" after that,
+          // or a date and time in Vietnam ("2026-12-22 20:00").
+          at: z
+            .string()
+            .regex(/^(live|\+\d+[mhd]|\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d)$/)
+            .default("live"),
+          platforms: z.array(z.enum(["youtube", "facebook"])).min(1).default(["youtube", "facebook"]),
+        })
+        .strict(),
+    ),
     youtube: z
       .object({
         // A public Short goes public at `schedule`; unlisted and private ones

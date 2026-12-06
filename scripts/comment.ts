@@ -1,15 +1,19 @@
-// Posts an episode's first comment (`comment` in <id>.publish.yaml) under its
-// YouTube Short or Facebook Reel, once the post is live, and writes
-// out/<id>/<platform>-comment.json so it is posted only once.
+// Posts an episode's comments (`comments` in <id>.publish.yaml) under its
+// YouTube Short or Facebook Reel, each once it is due, and keeps track in
+// out/<id>/<platform>-comments.json: what was posted, and `next`, when the
+// next one is due (null when all are posted). The go-live workflow
+// (.github/workflows/golive.yml) runs it every hour and keeps that file on the
+// release.
 //
 // Usage: npm run comment -- <id> youtube|facebook [--dry-run]
 // Needs out/<id>/<platform>.json (from the release) and YOUTUBE_OAUTH or
-// FACEBOOK_PAGE. The go-live workflow (.github/workflows/golive.yml) runs it
-// after the scheduled time. The APIs cannot pin a comment; pin it by hand.
+// FACEBOOK_PAGE. --dry-run lists the comments and when each is due.
+// The APIs cannot pin a comment; pin it by hand.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
 import { readPublish, root } from "./lib/publish";
+import { commentTime, publishTime, vietnamTime } from "./lib/schedule";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 
@@ -21,28 +25,37 @@ if (!id || (platform !== "youtube" && platform !== "facebook")) {
 
 const publish = readPublish(id);
 const out = (name: string) => path.join(root, "out", id, name);
-const marker = out(`${platform}-comment.json`);
+const postFile = out(`${platform}.json`);
+const dryRun = process.argv.includes("--dry-run");
+// The live time from the release; in a dry run before it, from `schedule`.
+const live = existsSync(postFile)
+  ? new Date((JSON.parse(readFileSync(postFile, "utf8")) as { publishAt: string }).publishAt)
+  : dryRun
+    ? (publishTime(publish.schedule) ?? new Date())
+    : (() => {
+        throw new Error(`No ${postFile}`);
+      })();
 
-const text = publish.comment?.trim();
-if (!text) {
-  console.log(`${id} has no comment; nothing to post`);
-  writeFileSync(marker, JSON.stringify({ skipped: true }, null, 2));
+// Index in `comments` → when it is due. Comments come from the tag's code, so
+// the indexes stay stable for the release.
+const due = publish.comments
+  .map((comment, index) => ({ ...comment, index, time: commentTime(comment.at, live) }))
+  .filter((c) => c.platforms.includes(platform));
+
+if (dryRun) {
+  if (!due.length) console.log(`No comments for ${platform}`);
+  for (const c of due) console.log(`${vietnamTime(c.time)}  ${c.text}`);
   process.exit(0);
 }
-if (process.argv.includes("--dry-run")) {
-  console.log(text);
-  process.exit(0);
-}
 
-const post = JSON.parse(readFileSync(out(`${platform}.json`), "utf8")) as { videoId: string; publishAt?: string };
-if (post.publishAt && new Date(post.publishAt).getTime() > Date.now()) throw new Error(`${id} goes live at ${post.publishAt}; too early to comment`);
-if (existsSync(marker)) {
-  console.log(`Already commented on ${platform}`);
-  process.exit(0);
-}
+type Marker = { posted: Record<string, string>; next: string | null };
+const markerFile = out(`${platform}-comments.json`);
+const marker: Marker = existsSync(markerFile) ? JSON.parse(readFileSync(markerFile, "utf8")) : { posted: {}, next: null };
 
-let commentId: string;
-if (platform === "youtube") {
+const now = Date.now();
+const toPost = due.filter((c) => !(c.index in marker.posted) && c.time.getTime() <= now);
+
+const postYoutube = async (text: string, videoId: string) => {
   const oauth = JSON.parse(process.env.YOUTUBE_OAUTH ?? "null");
   if (!oauth?.refresh_token) throw new Error("YOUTUBE_OAUTH is not set");
   const client = new OAuth2Client({ clientId: oauth.client_id, clientSecret: oauth.client_secret });
@@ -51,21 +64,38 @@ if (platform === "youtube") {
   const response = await fetch("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ snippet: { videoId: post.videoId, topLevelComment: { snippet: { textOriginal: text } } } }),
+    body: JSON.stringify({ snippet: { videoId, topLevelComment: { snippet: { textOriginal: text } } } }),
   });
   if (!response.ok) throw new Error(`YouTube comment: ${response.status} ${await response.text()}`);
-  commentId = ((await response.json()) as { id: string }).id;
-} else {
+  return ((await response.json()) as { id: string }).id;
+};
+
+const postFacebook = async (text: string, videoId: string) => {
   const page = JSON.parse(process.env.FACEBOOK_PAGE ?? "null") as { page_token: string } | null;
   if (!page?.page_token) throw new Error("FACEBOOK_PAGE is not set");
   // Commenting as the Page needs pages_manage_engagement (docs/facebook.md).
-  const response = await fetch(`${GRAPH}/${post.videoId}/comments`, {
+  const response = await fetch(`${GRAPH}/${videoId}/comments`, {
     method: "POST",
     body: new URLSearchParams({ access_token: page.page_token, message: text }),
   });
   if (!response.ok) throw new Error(`Facebook comment: ${response.status} ${await response.text()}`);
-  commentId = ((await response.json()) as { id: string }).id;
-}
+  return ((await response.json()) as { id: string }).id;
+};
 
-console.log(`Commented on ${platform}: ${commentId}`);
-writeFileSync(marker, JSON.stringify({ commentId }, null, 2));
+const save = () => {
+  const pending = due.filter((c) => !(c.index in marker.posted)).map((c) => c.time.getTime());
+  marker.next = pending.length ? new Date(Math.min(...pending)).toISOString() : null;
+  writeFileSync(markerFile, JSON.stringify(marker, null, 2));
+};
+
+const { videoId } = JSON.parse(readFileSync(postFile, "utf8")) as { videoId: string };
+try {
+  for (const c of toPost) {
+    marker.posted[c.index] = await (platform === "youtube" ? postYoutube : postFacebook)(c.text, videoId);
+    console.log(`Commented on ${platform} (#${c.index}, due ${vietnamTime(c.time)}): ${marker.posted[c.index]}`);
+  }
+} finally {
+  // Record what was posted even if a later one failed, so nothing is posted twice.
+  save();
+}
+console.log(marker.next ? `Next ${platform} comment due ${vietnamTime(new Date(marker.next))}` : `All ${platform} comments posted`);
