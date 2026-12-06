@@ -1,33 +1,48 @@
 # CI
 
-Rendering runs on GitHub Actions. The repository is public, so standard runners cost nothing; the goal is fast feedback, not saving money.
+Everything runs on GitHub Actions. The repository is public, so standard runners cost nothing.
 
-## Workflows
+Both workflows authenticate to GCP with Workload Identity Federation, using the repository variables `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`.
 
-- **CI** (`.github/workflows/preview.yml`): on pull requests that touch episodes or the pipeline, renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact. Authenticates to GCP with Workload Identity Federation (repository variables `GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`).
-- **Required check**: `gate` passes when every job passed or was skipped (docs-only PRs skip rendering). Branch protection on `main` requires it; it is set in everything-as-code.
-- **Release** (`.github/workflows/release.yml`): pushing a tag named after an episode (`git tag ds-s01e01 && git push origin ds-s01e01`) renders it at 1080p, creates a GitHub Release with the video and `.srt`, then uploads it to YouTube as a Short with Vietnamese captions and attaches `youtube.json` (video id and link) to the release. A release that already has `youtube.json` is not uploaded again; delete that asset to re-upload. The YouTube job runs in the `youtube` environment, which only episode tags may deploy to and which alone holds the channel's credentials (`YOUTUBE_OAUTH`); only repo admins may push episode tags. Both are managed in everything-as-code (`terraform/github`). A `facebook` job does the same for the Facebook Page: it posts the portrait video as a Reel and attaches `facebook.json`, in the `facebook` environment with the `FACEBOOK_PAGE` secret. A `tiktok` job sends it to the TikTok account's inbox as a draft, which the owner posts from the app, and attaches `tiktok.json` (environment `tiktok`, secret `TIKTOK_OAUTH`). Setup: [YouTube](youtube.md), [Facebook](facebook.md), [TikTok](tiktok.md).
+## Preview: `.github/workflows/preview.yml`
 
-## Measured locally
+This workflow runs on pull requests that touch episodes or the pipeline. It renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact.
 
-`ds-s01e01` (71 s, 9:16) on an Apple Silicon laptop: build with warm caches ~2 s, 1080p render ~50 s, half-resolution preview ~35 s.
+The `gate` job passes when every other job passed or was skipped; docs-only pull requests skip rendering. Branch protection on `main` requires `gate`.
 
-## Estimated time per short episode on CI
+## Release: `.github/workflows/release.yml`
 
-| Step | Estimate | Notes |
-| --- | --- | --- |
-| Dependencies (Node, headless Chrome) | ~1 min | ~20 s with a cache |
-| TTS (Google Cloud) | seconds | Only when narration changes |
-| Whisper word timings | 30 s–1 min | Small model, cached |
-| Manim scene (when present) | 1–3 min each | Plus 3–5 min to install LaTeX without a prebuilt image |
-| Remotion render, 9:16 1080p | 1–3 min | 90 s at 30 fps is 2,700 frames on a 4 vCPU runner |
-| Upload to the release | seconds | |
+To release, push a tag named after an episode:
 
-About 3–6 minutes per episode with caches, 8–12 minutes cold.
+```bash
+git tag ds-s01e02 && git push origin ds-s01e02
+```
 
-## Keeping it fast
+| Job | Does | Environment, secret | Attaches |
+| --- | --- | --- | --- |
+| `render` | Renders the episode at 1080p | | |
+| `release` | Creates the GitHub Release with the video and `.srt` | | |
+| `youtube` | Uploads it as a Short with Vietnamese captions | `youtube`, `YOUTUBE_OAUTH` | `youtube.json` |
+| `facebook` | Posts it as a Reel on the Page | `facebook`, `FACEBOOK_PAGE` | `facebook.json` |
+| `tiktok` | Sends it to the account's inbox as a draft; the caption goes in the job summary | `tiktok`, `TIKTOK_OAUTH` | `tiktok.json` |
 
-- **Cache by content hash.** TTS audio, Whisper timings and Manim clips are keyed by a hash of their inputs (text, voice, pronunciation dictionary, scene source). Editing one scene redoes only that scene.
-- **Cheap previews on pull requests.** Render 540p, one format, and attach it to the pull request (1–2 minutes). Full 1080p renders run only on a release tag.
-- **Prebuilt image.** One container image with Node, Chrome, whisper.cpp, Manim and LaTeX, built by the `docker/` pipeline in [everything-as-code](https://github.com/mazino2d/everything-as-code) and pushed to `ghcr.io`. Jobs skip installation entirely.
-- **Parallel jobs.** A matrix job per format and per episode.
+- **Re-runs skip platforms already done.** A platform whose JSON file is already on the release is skipped. To post again, delete the post and that asset, then re-run the workflow.
+- **Who can deploy:** only episode tags can deploy to the three environments, and only repo admins can push episode tags. All of this is managed in everything-as-code (`terraform/github`).
+- **Setup:** [YouTube](youtube.md), [Facebook](facebook.md), [TikTok](tiktok.md).
+
+## Render times
+
+For `ds-s01e01` (59 s, 9:16) on an Apple Silicon laptop with warm caches:
+
+| Render | Time |
+| --- | --- |
+| Full 1080p | about 40 s |
+| Half-resolution preview | about 35 s |
+
+A whole release run, from the tag to the three posts, takes a few minutes on CI.
+
+## What keeps it fast
+
+- **Content-hash caches.** TTS audio and Whisper timings are keyed by their inputs: text, voice and pronunciation dictionary. Editing one scene redoes only that scene. `.cache/` is kept between runs with `actions/cache`.
+- **Cheap previews.** Pull requests render at half resolution; the full 1080p render runs only on a tag.
+- **Skipping.** Docs-only pull requests render nothing.

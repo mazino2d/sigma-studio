@@ -1,8 +1,8 @@
 # Terms of service
 
-*Last updated: 5 December 2026*
+*Last updated: 6 December 2026*
 
-These terms cover **Sigma Studio Publisher**, the publishing integration of [Sigma Studio](https://github.com/mazino2d/sigma-studio). It posts Sigma Studio's own episodes to its own accounts, all named **Sigma Studio**: the YouTube channel [@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d), the Facebook Page and the TikTok account.
+These terms cover **Sigma Studio Publisher**, the publishing integration of [Sigma Studio](https://github.com/mazino2d/sigma-studio). It posts Sigma Studio's own episodes to its own accounts, all named **Sigma Studio**: the YouTube channel [@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d), the Facebook Page [sigma.mazino2d](https://www.facebook.com/sigma.mazino2d) and the TikTok account [@sigma.mazino2d](https://www.tiktok.com/@sigma.mazino2d).
 
 ## Who can use it
 

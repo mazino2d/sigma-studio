@@ -34,7 +34,7 @@ Uploads are public by default (`privacy` in the episode's `publish.yaml`: `publi
 - **Channel**: <https://www.youtube.com/@sigma.mazino2d>
 - **Links**: repository <https://github.com/mazino2d/sigma-studio>, this page, privacy policy <https://github.com/mazino2d/sigma-studio/blob/main/docs/privacy.md>, upload code `scripts/publish-youtube.ts`.
 - **Quota**: the default is enough (a few uploads a week); no increase.
-- **Evidence**: architecture and user-flow diagrams, an upload-process document (the release run, the command, the API calls), and screenshots of the README's *Policies* section, [privacy.md](privacy.md) and [terms.md](terms.md), each with the address bar.
+- **Evidence**: architecture and user-flow diagrams, an upload-process document (the release run, the command, the API calls), and screenshots of the README's *Docs* section, [privacy.md](privacy.md) and [terms.md](terms.md), each with the address bar.
 
 ## Rotating the token
 

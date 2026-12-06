@@ -1,8 +1,16 @@
 # Roadmap: Data science (`ds`)
 
-One concept per episode, made for short-form first: 60–90 seconds in 9:16 for TikTok, YouTube Shorts and Reels. Longer 16:9 compilations for YouTube can come later. Episodes are produced in order.
+Each episode covers one idea in about a minute of 9:16 video, for TikTok, YouTube Shorts and Reels. Episodes are produced in order.
 
-Each episode follows the same arc: a hook question, a situation at [Sigma Bank](../universe.md), the concept with a visual, a common trap, and a one-line takeaway, then the series outro.
+Each episode follows the same arc:
+
+1. A hook question.
+2. One situation at [Sigma Bank](../universe.md), with one character.
+3. The idea, shown with a visual.
+4. A one-line takeaway.
+5. The series outro.
+
+The tone is gentle sharing for people who do not work with data. Use few terms and keep the pace slow. Add a "common trap" beat only when the episode needs one.
 
 The takeaway sums up this episode only; it does not tease the next one. Short-form viewers watch episodes alone and out of order, and a teaser for a specific episode reads as a jump. Every episode ends with the same outro:
 
@@ -10,7 +18,7 @@ The takeaway sums up this episode only; it does not tease the next one. Short-fo
 
 On screen: an outro card, "Data Science ở Sigma Bank" with "Theo dõi để xem tiếp", and Sigma waving.
 
-Episodes marked *(Manim)* need a math animation.
+Episodes marked *(Manim)* need a math animation. Manim is not wired into the pipeline yet.
 
 ## Season 1: Thinking with data
 
