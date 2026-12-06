@@ -6,7 +6,7 @@ argument-hint: "[write <id>|review <id>|publish <id>]"
 
 # Sigma Studio episode writer
 
-Sigma Studio makes 40–60 second vertical videos, narrated in Vietnamese, each
+Sigma Studio makes 20–60 second vertical videos, narrated in Vietnamese, each
 telling one surprising piece of data science as a standalone story. There is
 no shared setting, no season and no episode number: videos are posted and
 taken down in any order. This skill owns what a video *says*. How it looks
@@ -51,27 +51,66 @@ These come from `docs/cast.md`; a script that breaks one is not done.
 
 ## Mode: write `<id>`
 
-1. Start from an idea in `docs/ideas.md` (or one the user brings). Agree the
-   story with the user first: where it happens, who is in it, the hook, the
-   twist and the payoff. Pick the setting that makes the twist land, not a
-   fixed one.
+Every video keeps a few rules and is free in everything else. Pick the shape
+that makes this idea land; don't pour every idea into the same mould.
+
+**Always**
+
+- The first 3 seconds give a reason to stay: stakes, a surprising claim, a
+  question. No greeting, no "hôm nay chúng ta".
+- One idea. If a second one sneaks in, it is another video.
+- A turn: the moment the viewer's guess turns out wrong, or the thing they
+  didn't see coming.
+- Standalone: makes sense to someone who saw no other video. No numbers, no
+  "video trước / sau".
+- The hard rules above.
+
+**Formats.** Choose one per video, or mix two when it helps:
+
+| Format | Shape | Fits |
+| --- | --- | --- |
+| Đố bạn | Ask, give ~3 s to guess ("bạn chọn A hay B?"), reveal, explain | Counter-intuitive probability, paradoxes |
+| Story with a twist | A small story that ends somewhere unexpected; the data science behind it comes after | Bias, misleading numbers, real-world cases |
+| Myth-buster | "Ai cũng nghĩ X", evidence, what is actually true | Common misconceptions |
+| Live experiment | A simulation runs on screen; the result builds up in front of the viewer | Law of large numbers, randomness, sampling |
+| Two sides | Two characters argue; the data settles it | Correlation vs causation, A/B tests, metric choice |
+| Rewind | Open on the shocking result, then go back to how it happened | Survivorship bias, overfitting disasters |
+| Classic mistake | A bad decision, then where it went wrong | Base rates, Simpson's paradox, leakage |
+
+**Tone.** Pick one for the video (curious, funny, dramatic) and keep it.
+Talk like telling a friend a story, not like a lecture.
+
+**Ending.** Vary it; choose what suits the video:
+
+- a question for the comments (pairs with `comments` in `publish`);
+- a line that leads back into the opening, so the loop feels seamless;
+- one sentence worth retelling, with the term named as a reward if the video
+  needs the term at all.
+
+A follow call ("Theo dõi Sigma...") is optional, never the default, and never
+the same words twice in a row.
+
+**Length.** 20 to 60 seconds, whatever the idea needs: a sharp quiz can be
+25 s and loop; a story with a setup needs 50. Say why you chose the length.
+
+**Visual rhythm.** Change the shot or add an element every 2–4 seconds; a
+single picture held for 20 seconds loses people.
+
+Steps:
+
+1. Start from an idea in `docs/ideas.md` (or one the user brings). Pitch 2–3
+   options that differ in format or story (format, setting, characters, hook,
+   turn, ending, length, tone, each in a line or two), and let the user pick
+   or mix before writing.
 2. The id is a short English slug for the idea (`bayes-fraud-alert`); take
    `category` from the pool. The script has no tags: keywords and hashtags
    are set in `<id>.publish.yaml` (`publish` mode).
-3. Draft the arc. Every video has the same beats:
-
-   | Beat | Length | Job |
-   | --- | --- | --- |
-   | Hook | ≤ 3 s | A situation with stakes or a surprising claim. The viewer decides to stay here |
-   | Situation | ~8 s | The story, and a question the viewer answers in their head ("bạn chọn A hay B?") |
-   | Concept | ~25 s | The twist, then why, carried by one visual |
-   | Takeaway | ~6 s | One sentence worth retelling, the term named here as a reward, then the outro: "Theo dõi Sigma để xem thêm nhé." |
-
-   No episode numbers, no "tập trước / tập sau", no teaser for another video.
-
+3. Split the chosen shape into scenes. `beat` labels each scene's job (see
+   `src/schema.ts` for the values); a format may use them in any order, skip
+   some or repeat one.
 4. Write the narration to length. The voice (`vi-VN-Chirp3-HD-Orus`) runs at
-   about **3.5 syllables per second** including pauses, so 40–60 s is
-   **140–210 syllables** (count
+   about **3.5 syllables per second** including pauses, so 20–60 s is
+   **70–210 syllables** (count
    space-separated words, without the `|` marks). Count, don't guess, and
    report the count.
 5. Write for the ear: short sentences, one idea each, numbers rounded and said
@@ -86,8 +125,9 @@ These come from `docs/cast.md`; a script that breaks one is not done.
      three per scene at most.
    - ` | ` where a caption should end, so each caption is one idea a viewer
      reads at a glance (up to ~20 words, about three lines).
-8. Pick one visual per beat, describe it in English in `visual`, and write its
-   `shots` with the types in `src/schema.ts`. Start a shot or an item when its
+8. Plan the pictures to the rhythm above: describe each scene's visuals in
+   English in `visual`, and write its `shots` with the types in
+   `src/schema.ts`. Start a shot or an item when its
    phrase is spoken with `at`; draw characters with `character` and concepts
    with `icon`. If a beat needs a shot type or icon that doesn't exist, say
    that `render` must build it first.
@@ -134,10 +174,13 @@ id and a concrete fix:
 - **Accuracy** — every claim true as stated; numbers consistent with each other
   and with the dataset; sources for anything non-obvious.
 - **Hard rules** — all five, above.
-- **Retention** — the hook works in the first 3 seconds without context; no
-  slow intro, no "xin chào các bạn"; one concept only; the takeaway is one
-  sentence.
-- **Length** — 140–210 syllables; flag scenes that run long.
+- **Retention** — the first 3 seconds work without context; no slow intro, no
+  "xin chào các bạn"; one idea only; the turn lands; the picture changes
+  every 2–4 seconds.
+- **Shape** — the format chosen suits the idea; the tone holds throughout; the
+  ending is not a stock phrase repeated from other videos.
+- **Length** — 70–210 syllables, matching the length chosen and its reason;
+  flag scenes that run long.
 - **Ear** — sentences a listener can follow once; terms explained on first use;
   nothing the voice will stumble on; pronunciations added; emphasis on the
   point of each sentence, not on every term; captions break between ideas.
