@@ -1,0 +1,129 @@
+id: ds-s01e03
+title: "Cùng tiêu 200 nghìn một ngày, sao lại khác nhau?"
+topic: ds
+# About everyday spending, not loans or investing: no disclaimer needed.
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources: []
+# A week of invented daily spending, in thousands of đồng. Both add up to
+# 1,400, so both average 200 a day. Standard deviation (population):
+#   An:   190 210 195 205 185 215 200 -> 10
+#   Bình:  30 400  50 330  40 380 170 -> about 155, said as "khoảng 150"
+cover:
+  text: "Cùng tiêu *200k* | mà khác hẳn?"
+  sub: "Độ lệch chuẩn"
+  icon: target
+  characters: [an, binh]
+scenes:
+  - id: hook
+    beat: hook
+    visual: >-
+      An and Bình side by side, each number counting up to 200 nghìn; a big
+      "=?" drops between them.
+    shots:
+      - type: versus
+        sign: "=?"
+        sign_at: "giống nhau"
+        items:
+          - { label: "An", character: an, count: 200, suffix: " nghìn", sub: "mỗi ngày" }
+          - { label: "Chị Bình", character: binh, count: 200, suffix: " nghìn", sub: "mỗi ngày" }
+    narration: >-
+      An và chị Bình đều tiêu *trung bình hai trăm nghìn* một ngày. | Vậy là
+      hai người tiêu *giống nhau?*
+
+  - id: week
+    beat: situation
+    visual: >-
+      A week of tiles per person flips over day by day. An's tiles are all the
+      same height and colour; Bình's jump between tall orange days and tiny
+      pale ones.
+    shots:
+      - type: days
+        suffix: "k"
+        rows:
+          - { label: "An", character: an, values: [190, 210, 195, 205, 185, 215, 200], at: "An ngày nào" }
+          - { label: "Chị Bình", character: binh, values: [30, 400, 50, 330, 40, 380, 170], at: "chị Bình bán" }
+    narration: >-
+      Mở sổ chi tiêu một tuần ra xem nha. | An ngày nào cũng *quanh hai trăm.*
+      | Còn chị Bình bán hàng online: | hôm nhập hàng tiêu *gần bốn trăm,* |
+      hôm khác chỉ *vài chục nghìn.*
+
+  - id: dots
+    beat: concept
+    visual: >-
+      Each day drops as a dot onto a ruler, one ruler per person. An's dots
+      land in a tight cluster; Bình's scatter to both ends. A dashed line then
+      marks the same average, 200, on both rulers.
+    shots:
+      - type: dots
+        min: 0
+        max: 420
+        ticks: [{ value: 0, label: "0" }, { value: 100, label: "100k" }, { value: 200, label: "200k" }, { value: 300, label: "300k" }, { value: 400, label: "400k" }]
+        mean: { label: "Trung bình: 200k", at: "cùng trung bình" }
+        rows:
+          - { label: "An", character: an, values: [190, 210, 195, 205, 185, 215, 200], at: "một chấm" }
+          - { label: "Chị Bình", character: binh, values: [30, 400, 50, 330, 40, 380, 170], at: "chị Bình văng" }
+    narration: >-
+      Giờ đặt mỗi ngày thành *một chấm* trên thước. | Chấm của An *túm tụm*
+      một chỗ. | Chấm của chị Bình *văng xa* hai phía. | Vậy mà cả hai *cùng
+      trung bình* ở đây.
+
+  - id: spread
+    beat: concept
+    visual: >-
+      Sticks shoot from every dot to the average line: short for An, long for
+      Bình. Then a shaded band opens around the average, narrow for An, wide
+      for Bình, with tags "± 10k" and "± 150k".
+    shots:
+      - type: dots
+        drop: false
+        min: 0
+        max: 420
+        ticks: [{ value: 0, label: "0" }, { value: 100, label: "100k" }, { value: 200, label: "200k" }, { value: 300, label: "300k" }, { value: 400, label: "400k" }]
+        mean: { label: "Trung bình: 200k" }
+        sticks_at: "cách trung bình"
+        band_at: "độ lệch chuẩn"
+        rows:
+          - { label: "An", character: an, values: [190, 210, 195, 205, 185, 215, 200], spread: "± 10k" }
+          - { label: "Chị Bình", character: binh, values: [30, 400, 50, 330, 40, 380, 170], spread: "± 150k" }
+    narration: >-
+      Đo xem mỗi chấm *cách trung bình* bao xa, | rồi gộp lại thành một con
+      số. | Đó là *độ lệch chuẩn.* | Của An chỉ khoảng *mười nghìn.* | Của
+      chị Bình tới *một trăm năm mươi nghìn.*
+
+  - id: meaning
+    beat: concept
+    visual: >-
+      Two dials. An's needle swings gently into the calm blue end; Bình's
+      swings hard into the orange end and keeps trembling.
+    shots:
+      - type: meter
+        left: "Ít lệch"
+        right: "Lệch nhiều"
+        items:
+          - { label: "An", character: an, value: 0.1, text: "Đều đặn", at: "nhỏ" }
+          - { label: "Chị Bình", character: binh, value: 0.88, text: "Thất thường", at: "lớn" }
+    narration: >-
+      Độ lệch chuẩn *nhỏ:* chi tiêu đều đặn, dễ đoán. | Độ lệch chuẩn *lớn:*
+      lên xuống thất thường. | Nên ngoài trung bình, | ngân hàng còn nhìn *độ
+      lệch* để hiểu thói quen của khách.
+
+  - id: takeaway
+    beat: takeaway
+    visual: >-
+      Two boxes: the average says where the middle is, the standard deviation
+      says how far from it; then the series outro.
+    shots:
+      - type: boxes
+        items:
+          - { text: "Trung bình: ở giữa là đâu", icon: median, at: "Trung bình cho biết" }
+          - { text: "Độ lệch chuẩn: cách giữa bao xa", icon: target, at: "Độ lệch chuẩn cho biết" }
+      - type: headline
+        text: "Data Science ở Sigma Bank"
+        at: "Mỗi tập"
+        sub: "Theo dõi để xem tiếp"
+    narration: >-
+      *Trung bình cho biết* ở giữa là đâu. | *Độ lệch chuẩn cho biết* mọi
+      người cách chỗ giữa bao xa. | Mỗi tập, một câu hỏi thật ở Sigma Bank, và
+      cách dữ liệu trả lời nó. | Theo dõi để xem tiếp nhé.

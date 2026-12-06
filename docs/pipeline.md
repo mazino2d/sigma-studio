@@ -40,12 +40,16 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
 - **Markup:**
   - `*words*` are emphasised, with a yellow marker in the captions.
   - ` | ` ends a caption, so each caption carries one idea. A scene without any `|` breaks captions after every sentence.
-- **Shots** are what is on screen during a scene: `headline`, `cards`, `boxes`, `flow`, `bar` and `values`.
+- **Shots** are what is on screen during a scene: `headline`, `cards`, `boxes`, `flow`, `bar`, `values`, `versus`, `days`, `dots` and `meter`.
   - Shots split the scene's time by `weight`, or start when a phrase is spoken (`at`).
   - Items inside a shot can also appear `at` a phrase.
   - `values` draws one bar per person to true scale. It can even the bars out to the mean, sort them and light up the median.
+  - `versus` puts two people side by side, their numbers counting up, with a sign dropping in between.
+  - `days` shows a week per person as tiles that flip over, taller and more orange on bigger days.
+  - `dots` drops a dot per value onto a ruler per person. It can draw the mean, sticks from each dot to it, and a band one standard deviation either side.
+  - `meter` swings a needle on a dial per person; it trembles more the further right it sits.
 - **Pictures:**
-  - `cards` and `values` items take a `character`, a drawn portrait of a [universe](universe.md) character (`src/Characters.tsx`).
+  - `cards`, `values`, `versus`, `days`, `dots` and `meter` items take a `character`, a drawn portrait of a [universe](universe.md) character (`src/Characters.tsx`).
   - `boxes`, `flow` steps and `headline` take an `icon`, an animated drawing from `src/Icons.tsx`.
 - **Cover:** `cover:` in the script sets the thumbnail, `out/<id>/<id>-cover.jpg` (`src/Cover.tsx`): a big question with `*highlights*` and ` | ` line breaks, an icon, a sub-line and up to five characters. Without it, the cover shows the title. The release sets it on YouTube and Facebook.
 - **Safe zones:** TikTok, Reels and Shorts draw their own buttons on the right and their caption at the bottom. The stage keeps a wider right margin, and captions grow upwards from three quarters of the way down.

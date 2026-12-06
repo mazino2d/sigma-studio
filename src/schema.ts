@@ -66,6 +66,61 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // Two people side by side, their numbers counting up from zero, then a
+    // sign between them ("=", "≠", "vs") that drops in at its cue.
+    type: z.literal("versus"),
+    items: z
+      .array(z.object({ label: z.string(), character: character.optional(), count: z.number().nonnegative(), suffix: z.string().default(""), sub: z.string().optional() }))
+      .length(2),
+    sign: z.string().default("="),
+    sign_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A week per person: one tile a day flips over to show the amount, shaded
+    // by how big it is. Rows appear at their cue.
+    type: z.literal("days"),
+    days: z.array(z.string()).default(["T2", "T3", "T4", "T5", "T6", "T7", "CN"]),
+    suffix: z.string().default(""),
+    rows: z
+      .array(z.object({ label: z.string(), character: character.optional(), values: z.array(z.number().nonnegative()).min(1), at: cue }))
+      .min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // One ruler per person, a dot per value dropping onto it. Optional steps
+    // at their cues: a dashed line at each row's mean, sticks from every dot
+    // to the mean ("how far"), and a band one standard deviation either side
+    // with the row's `spread` label.
+    type: z.literal("dots"),
+    min: z.number(),
+    max: z.number(),
+    ticks: z.array(z.object({ value: z.number(), label: z.string() })).default([]),
+    rows: z
+      .array(z.object({ label: z.string(), character: character.optional(), values: z.array(z.number()).min(1), spread: z.string().optional(), at: cue }))
+      .min(1),
+    drop: z.boolean().default(true), // dots fall in; false when a scene continues the chart
+    mean: z.object({ label: z.string(), at: cue }).optional(),
+    sticks_at: cue,
+    band_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A dial per item, its needle swinging to `value` (0 = left, 1 = right)
+    // at its cue, with a word under it.
+    type: z.literal("meter"),
+    left: z.string(), // the dial's ends
+    right: z.string(),
+    items: z
+      .array(z.object({ label: z.string(), character: character.optional(), value: z.number().min(0).max(1), text: z.string(), at: cue }))
+      .min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

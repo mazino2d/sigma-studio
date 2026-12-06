@@ -4,9 +4,10 @@ import type { Shot } from "../schema";
 import { Avatar, type Character } from "../Characters";
 import { IconTile, type Icon } from "../Icons";
 import { box, colors } from "../theme";
+import { Days, Dots, Meter, Versus } from "./Charts";
 
-type Cue = (phrase?: string) => number | undefined;
-type Props<T extends Shot["type"]> = {
+export type Cue = (phrase?: string) => number | undefined;
+export type Props<T extends Shot["type"]> = {
   shot: Extract<Shot, { type: T }>;
   durationInFrames: number;
   unit: number;
@@ -14,7 +15,7 @@ type Props<T extends Shot["type"]> = {
 };
 
 // Bouncy pop-in (scale with overshoot, fade, lift), starting at `delay` frames.
-const usePop = (delay = 0, from: "below" | "right" = "below") => {
+export const usePop = (delay = 0, from: "below" | "right" = "below") => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: frame - delay, fps, config: { damping: 11, stiffness: 160, mass: 0.7 } });
@@ -26,7 +27,7 @@ const usePop = (delay = 0, from: "below" | "right" = "below") => {
 };
 
 // A sound effect at `delay` frames into the shot.
-const Sfx = ({ name, delay, volume = 0.3 }: { name: string; delay: number; volume?: number }) =>
+export const Sfx = ({ name, delay, volume = 0.3 }: { name: string; delay: number; volume?: number }) =>
   delay >= 0 ? (
     <Sequence from={delay} layout="none">
       <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
@@ -34,7 +35,7 @@ const Sfx = ({ name, delay, volume = 0.3 }: { name: string; delay: number; volum
   ) : null;
 
 // Item i of n: at its cue if it has one, otherwise spread over the first 70 % of the shot.
-const when = (cue: Cue, at: string | undefined, index: number, count: number, durationInFrames: number) =>
+export const when = (cue: Cue, at: string | undefined, index: number, count: number, durationInFrames: number) =>
   Math.max(0, cue(at) ?? Math.round((durationInFrames * 0.7 * index) / Math.max(count, 1)));
 
 const Centre = ({ children, unit, gap = 28 }: { children: ReactNode; unit: number; gap?: number }) => (
@@ -470,5 +471,13 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Bar shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "values":
       return <Values shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "versus":
+      return <Versus shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "days":
+      return <Days shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "dots":
+      return <Dots shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "meter":
+      return <Meter shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
 };
