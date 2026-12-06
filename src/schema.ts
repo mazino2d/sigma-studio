@@ -8,7 +8,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -121,12 +121,101 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // Lines over time, each drawn left to right at its cue. Every line is
+    // scaled to its own range, so the chart shows lines moving together, not
+    // their sizes; no y axis.
+    type: z.literal("lines"),
+    labels: z.array(z.string()).min(2), // along the x axis, e.g. months
+    // Each line in its own band, top to bottom, so lines of the same shape
+    // don't hide each other.
+    stacked: z.boolean().default(false),
+    // A column lit across every line at one label, at its cue: "they peak together".
+    highlight: z.object({ index: z.number().int().nonnegative(), at: cue }).optional(),
+    series: z
+      .array(z.object({ label: z.string(), icon: icon.optional(), values: z.array(z.number()).min(2), at: cue }))
+      .min(1)
+      .max(3),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // One dot per case, x against y, dropping in. At `group_at` the dots take
+    // their group's colour; at `focus.at` the other groups fade and a line
+    // through the focused group shows its own trend.
+    type: z.literal("scatter"),
+    x_label: z.string(),
+    y_label: z.string(),
+    // color: pick one that matches the meaning (cool = sky, warm = main, hot = orange).
+    groups: z.array(z.object({ label: z.string(), color: z.enum(["sky", "main", "orange"]).optional() })).min(1).max(3),
+    points: z.array(z.tuple([z.number(), z.number(), z.number().int().nonnegative()])).min(3), // [x, y, group index]
+    trend_at: cue, // the trend line across all dots
+    group_at: cue,
+    focus: z.object({ group: z.number().int().nonnegative(), at: cue }).optional(),
+    // Every group's own trend line, each group back in full colour.
+    groups_trend_at: cue,
+    // A picture beside the group legend when the groups appear, e.g. a thermometer.
+    group_icon: icon.optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A hidden cause: two things seem linked (a dashed "?" between them) until
+    // the cause drops in above with arrows to both, and the link is crossed out.
+    type: z.literal("fork"),
+    cause: z.object({ text: z.string(), icon: icon.optional(), sub: z.string().optional(), at: cue }),
+    effects: z.array(z.object({ text: z.string(), icon: icon.optional() })).length(2),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A character says something out loud in a big speech bubble, with an
+    // optional picture. `slam_at`: the shot shakes with a bang ("đập bàn");
+    // `ban_at`: a red "no" sign stamps over the picture.
+    type: z.literal("shout"),
+    character: character,
+    label: z.string().optional(),
+    text: z.string(),
+    icon: icon.optional(),
+    slam_at: cue,
+    slam: z.string().default("RẦM!"),
+    ban_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A question for the viewer, its answers, and a countdown that runs out
+    // at the end of the shot (give the scene a `hold` to leave time to think).
+    type: z.literal("countdown"),
+    question: z.string(),
+    options: z.array(z.string()).min(2).max(3),
+    seconds: z.number().int().min(1).max(5).default(3),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A call to follow: the channel's card, and its button tapped at tap_at
+    // (default a third of the shot in), turning into `done`.
+    type: z.literal("follow"),
+    name: z.string().default("Sigma Studio"),
+    handle: z.string(),
+    sub: z.string().optional(),
+    button: z.string().default("Theo dõi"),
+    done: z.string().default("Đã theo dõi"),
+    tap_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),
     at: cue,
   }),
 ]);
+
+// Sigma's moods (src/Mascot.tsx).
+export const moodSchema = z.enum(["neutral", "curious", "surprised", "worried", "aha", "happy", "laugh"]);
+export type Mood = z.infer<typeof moodSchema>;
 
 export const sceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -135,6 +224,13 @@ export const sceneSchema = z.object({
   visual: z.string(),
   narration: z.string().min(1),
   shots: z.array(shotSchema).min(1),
+  // Sigma's mood through the scene: the first applies from the start, each
+  // other one from its cue. Defaults to one mood per beat (src/Mascot.tsx).
+  // big: Sigma jumps forward, larger, for a moment: keep it for the peaks.
+  mascot: z.array(z.object({ mood: moodSchema, at: cue, big: z.boolean().default(false) })).optional(),
+  // Seconds of silence after the narration, the picture held: time for the
+  // viewer to think or for a joke to land.
+  hold: z.number().min(0).max(4).default(0),
 });
 
 export const formatSchema = z.enum(["portrait", "landscape"]);
@@ -192,6 +288,7 @@ export type TimelineScene = {
   durationMs: number;
   words: Word[];
   shots: Shot[];
+  mascot?: Scene["mascot"];
 };
 export type Timeline = {
   id: string;

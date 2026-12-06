@@ -17,7 +17,7 @@ const paper = (dot: number, gap: number) => ({
 export const BrandAvatar = () => (
   <AbsoluteFill style={{ ...paper(5, 64), background: colors.sky, alignItems: "center", justifyContent: "center" }}>
     <div style={{ transform: "translate(-10px, 34px)" }}>
-      <Mascot size={460} mood="happy" />
+      <Mascot limbs={false} size={460} mood="happy" />
     </div>
   </AbsoluteFill>
 );
@@ -55,7 +55,7 @@ export const BrandYoutubeCover = ({ handle }: { handle: string }) => {
         }}
       >
         <div style={{ transform: "translateY(30px)" }}>
-          <Mascot size={250} mood="happy" />
+          <Mascot limbs={false} size={250} mood="happy" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 44 }}>
           <div style={{ fontSize: 132, fontWeight: 900, letterSpacing: 4, lineHeight: 1 }}>
@@ -94,7 +94,7 @@ export const BrandFacebookCover = ({ handle }: { handle: string }) => {
       ))}
       <div style={{ display: "flex", alignItems: "center", gap: 60 * s }}>
         <div style={{ transform: `translateY(${30 * s}px)` }}>
-          <Mascot size={250 * s} mood="happy" />
+          <Mascot limbs={false} size={250 * s} mood="happy" />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 44 * s }}>
           <div style={{ fontSize: 132 * s, fontWeight: 900, letterSpacing: 4 * s, lineHeight: 1 }}>

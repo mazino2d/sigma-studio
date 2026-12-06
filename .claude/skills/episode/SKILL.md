@@ -7,9 +7,8 @@ argument-hint: "[write <id>|review <id>|publish <id>]"
 # Sigma Studio episode writer
 
 Sigma Studio makes 20–60 second vertical videos, narrated in Vietnamese, each
-each giving one insight from data science, understood in about a minute, as a
-standalone story. There is
-no shared setting, no season and no episode number: videos are posted and
+giving one insight from data science, understood in about a minute, as a
+standalone story. There is no shared setting, no season and no episode number: videos are posted and
 taken down in any order. This skill owns what a video *says*. How it looks
 and renders belongs to `render`.
 
@@ -136,9 +135,49 @@ Steps:
    phrase is spoken with `at`; draw characters with `character` and concepts
    with `icon`. If a beat needs a shot type or icon that doesn't exist, say
    that `render` must build it first.
+   Give Sigma an emotional arc with `mascot` (moods in `src/schema.ts`):
+   the viewer feels what Sigma shows, so switch mood on the phrase where the
+   feeling turns, e.g. surprised at the surprise, aha at the reveal, laugh at
+   the joke. A cued switch to surprised, aha or laugh plays its sound (boing,
+   ding, a laugh after the narration); add `big: true` to the two or three
+   peaks so Sigma springs out larger for a moment.
+   For a follow call, end with a `follow` shot (the channel card and its
+   button tapped at `tap_at`).
 9. Save to `episodes/<id>.yaml` in the format below, run `review` on it,
    and show the user the narration read straight through, with the syllable
    count and estimated duration.
+10. Review the wording with the user (below) before anything is rendered for
+    real, and again whenever the narration changes.
+
+### Wording review
+
+Every time a script is written or its narration changes, go over the words
+line by line and show the user choices; never rewrite silently. A table, most
+important first:
+
+| # | Now | Suggested | Why |
+| --- | --- | --- | --- |
+| 1 | Một thứ thứ ba gây ra cả hai | Kẻ thứ ba đứng sau cả hai | "thứ thứ" stumbles; a pun that fits the funny tone |
+
+Look for:
+
+- **Spoken, not written**: words people say aloud ("nhìn biểu đồ là thấy",
+  not "biểu đồ rõ ràng"); no stiff or bookish phrasing.
+- **Stumbles**: the same word twice in a row ("thứ thứ"), tongue-twisters,
+  sounds the voice or whisper got wrong in the last build.
+- **Complete phrases**: nothing clipped ("đuối nước cũng nhiều" → "cũng lắm vụ
+  đuối nước"); small words that make speech natural ("chưa chắc *đã*").
+- **Precise enough**: the word says what the picture shows ("ngang nhau" over
+  "như nhau" for equal heat), without becoming jargon.
+- **The memorable line**: rhythm and rhyme matter more than precision in the
+  sentence people retell; offer alternatives side by side with their trade-off
+  (e.g. "đi cùng nhau" vs "xảy ra cùng nhau" vs "cùng tăng").
+- **On-screen text**: consistent with itself and the narration (one label for
+  one thing), and it never shows a punchline before it is said.
+- **Tone**: every line in the video's tone; a joke lands on its own line.
+
+Also say what works and needs no change, so the user knows it was read. Keep
+the cues (`at`, `mascot`) in step with any wording the user accepts.
 
 ### Script format
 
@@ -161,6 +200,8 @@ scenes:
       - type: headline
         text: "50 triệu?"
         sub: "Một nửa có chưa tới 8 triệu"
+    mascot:                  # Sigma's mood: the first from the start, others at their cue
+      - mood: surprised        # neutral | curious | surprised | worried | aha | happy | laugh
     narration: >-
       Mười người trong quán cà phê, mỗi người kiếm *mười triệu* một tháng. |
       Rồi một tỷ phú bước vào. | Giờ *trung bình* mỗi người kiếm bao nhiêu?
@@ -186,6 +227,7 @@ id and a concrete fix:
   ending is not a stock phrase repeated from other videos.
 - **Length** — 70–210 syllables, matching the length chosen and its reason;
   flag scenes that run long.
+- **Wording** — the wording review above; list choices, don't apply them.
 - **Ear** — sentences a listener can follow once; terms explained on first use;
   nothing the voice will stumble on; pronunciations added; emphasis on the
   point of each sentence, not on every term; captions break between ideas.

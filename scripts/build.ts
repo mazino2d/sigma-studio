@@ -306,11 +306,12 @@ async function build(id: string) {
       console.warn(`Text-to-speech glitch in ${where}; synthesising again`);
       unlinkSync(audio);
     }
-    const durationMs = wavDurationMs(audio);
+    // The picture stays `hold` seconds after the voice ends.
+    const durationMs = wavDurationMs(audio) + Math.round(scene.hold * 1000);
     copyFileSync(audio, path.join(publicDir, `${scene.id}.wav`));
     const words: Word[] = parsed.map((w, i) => ({ ...w, startMs: cursor + times[i]!.startMs, endMs: cursor + times[i]!.endMs }));
 
-    scenes.push({ id: scene.id, beat: scene.beat, audio: `build/${id}/${scene.id}.wav`, startMs: cursor, durationMs, words, shots: scene.shots });
+    scenes.push({ id: scene.id, beat: scene.beat, audio: `build/${id}/${scene.id}.wav`, startMs: cursor, durationMs, words, shots: scene.shots, ...(scene.mascot ? { mascot: scene.mascot } : {}) });
     console.log(
       `${scene.id}: ${(durationMs / 1000).toFixed(1)} s, ${display.length} words, ${Math.round(coverage(display, heard) * 100)} % heard by whisper`,
     );

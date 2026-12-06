@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -345,16 +345,101 @@ const Median = ({ t }: { t: number }) => {
   );
 };
 
+// Ice cream: a scoop drops onto the cone with a squash, then a drip runs down.
+const IceCream = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const drop = spring({ frame: t - 2, fps, config: { damping: 9, stiffness: 160 } });
+  const squash = t > 8 ? 1 + Math.sin((t - 8) * 0.9) * 0.08 * Math.max(0, 1 - (t - 8) / 14) : 1;
+  const drip = interpolate(t, [16, 34], [0, 1], clamp);
+  return (
+    <>
+      <path d="M32 50 L50 92 L68 50 Z" fill="#E7B36A" stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M38 58 L58 74 M44 50 L64 64 M40 70 L52 80" stroke={ink} strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+      <g transform={`translate(50 ${44 - (1 - drop) * 60}) scale(${1 / squash} ${squash})`} opacity={drop > 0.02 ? 1 : 0}>
+        <path d="M-22 6 Q-24 -22 0 -24 Q24 -22 22 6 Q11 11 0 6 Q-11 11 -22 6 Z" fill="#F9A8D4" stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+        <circle cx="-8" cy="-12" r="3.5" fill="#fff" />
+        <path d={`M12 7 Q13 ${8 + 14 * drip} 15 ${8 + 14 * drip}`} stroke="#F9A8D4" strokeWidth="6" strokeLinecap="round" fill="none" />
+      </g>
+    </>
+  );
+};
+
+// The sun: it rises, then its rays turn and pulse.
+const Sun = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const rise = spring({ frame: t, fps, config: { damping: 12, stiffness: 120 } });
+  const spin = t * 1.5;
+  const pulse = 1 + Math.sin(t * 0.25) * 0.06;
+  return (
+    <g transform={`translate(50 ${52 + (1 - rise) * 40})`}>
+      <g transform={`rotate(${spin}) scale(${pulse * rise})`}>
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+          const [x1, y1] = polar(0, 0, 30, deg);
+          const [x2, y2] = polar(0, 0, 43, deg);
+          return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink} strokeWidth="6" strokeLinecap="round" />;
+        })}
+      </g>
+      <circle r={22 * rise} fill={colors.main} stroke={ink} strokeWidth="4" />
+      <circle cx="-7" cy="-3" r="2.6" fill={ink} opacity={rise} />
+      <circle cx="7" cy="-3" r="2.6" fill={ink} opacity={rise} />
+      <path d="M-7 6 Q0 12 7 6" stroke={ink} strokeWidth="3" fill="none" strokeLinecap="round" opacity={rise} />
+    </g>
+  );
+};
+
+// A swimmer: waves roll, a head bobs and an arm strokes over the water.
+const Swim = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const enter = spring({ frame: t, fps, config: { damping: 12, stiffness: 120 } });
+  const bob = Math.sin(t * 0.3) * 3;
+  const stroke = (t * 9) % 360;
+  const wave = (y: number, shift: number) => {
+    const o = ((t * 1.2 + shift) % 25) - 25;
+    let d = `M${o} ${y}`;
+    for (let x = o; x < 125; x += 25) d += ` q6.25 -6 12.5 0 t12.5 0`;
+    return d;
+  };
+  const [hx, hy] = polar(56, 60 + bob, 22, stroke - 90);
+  return (
+    <g opacity={enter}>
+      <circle cx="42" cy={52 + bob} r="11" fill="#FCD9B6" stroke={ink} strokeWidth="4" />
+      <path d={`M31 ${50 + bob} Q42 ${36 + bob} 53 ${50 + bob}`} fill={colors.orange} stroke={ink} strokeWidth="4" />
+      <line x1="54" y1={62 + bob} x2={hx} y2={hy} stroke="#FCD9B6" strokeWidth="9" strokeLinecap="round" />
+      <line x1="54" y1={62 + bob} x2={hx} y2={hy} stroke={ink} strokeWidth="2.5" strokeLinecap="round" opacity="0.4" />
+      <rect x="-5" y="66" width="110" height="40" fill="#38BDF8" />
+      <path d={wave(66, 0)} stroke={ink} strokeWidth="4" fill="none" strokeLinecap="round" />
+      <path d={wave(82, 12)} stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.8" />
+    </g>
+  );
+};
+
+// A thermometer: the red column rises from cool to hot, the scale ticking.
+const Thermometer = ({ t }: { t: number }) => {
+  const rise = interpolate(t, [4, 30], [0, 1], clamp);
+  const top = 70 - 48 * rise;
+  return (
+    <>
+      <rect x="40" y="10" width="20" height="66" rx="10" fill="#fff" stroke={ink} strokeWidth="4" />
+      <rect x="45" y={top} width="10" height={76 - top} fill="#EF4444" />
+      <circle cx="50" cy="80" r="13" fill="#EF4444" stroke={ink} strokeWidth="4" />
+      {[22, 34, 46, 58].map((y) => (
+        <line key={y} x1="62" y1={y} x2="70" y2={y} stroke={ink} strokeWidth="3.5" strokeLinecap="round" />
+      ))}
+      <circle cx="46" cy="76" r="3.5" fill="#fff" opacity="0.8" />
+    </>
+  );
+};
+
 const useWin = (t: number) => {
   const { fps } = useVideoConfig();
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

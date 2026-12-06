@@ -2,8 +2,8 @@ import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurr
 import { Captions } from "./Captions";
 import { findPhrase } from "./lib/text";
 import { Mascot, moodForBeat } from "./Mascot";
-import { CATEGORIES, type Format, type Timeline, type TimelineScene } from "./schema";
-import { ShotView } from "./scenes/Shot";
+import { CATEGORIES, type Format, type Mood, type Timeline, type TimelineScene } from "./schema";
+import { Sfx, ShotView } from "./scenes/Shot";
 import { box, colors, fontFamily } from "./theme";
 
 export type EpisodeProps = { id: string; format: Format; timeline: Timeline | null };
@@ -40,7 +40,7 @@ export const Episode = ({ format, timeline }: EpisodeProps) => {
           <Sequence key={scene.id} from={from} durationInFrames={until - from} name={scene.id}>
             <Audio src={staticFile(scene.audio)} />
             {i > 0 && <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />}
-            {scene.beat === "takeaway" && <Audio src={staticFile("sfx/chime.wav")} volume={0.4} />}
+            {i === scenes.length - 1 && <Audio src={staticFile("sfx/chime.wav")} volume={0.4} />}
 
             <AbsoluteFill
               style={{ top: height * l.stageTop, height: height * (l.stageBottom - l.stageTop), bottom: "auto", left: width * l.left, right: width * l.right, width: "auto" }}
@@ -59,7 +59,7 @@ export const Episode = ({ format, timeline }: EpisodeProps) => {
                 gap: 26 * unit,
               }}
             >
-              <Mascot size={190 * unit} mood={moodForBeat[scene.beat]} audio={scene.audio} />
+              <SceneMascot scene={scene} size={190 * unit} />
               <div style={{ fontSize: 44 * unit, fontWeight: 900, letterSpacing: 2 }}>
                 SIGMA{" "}
                 <span style={{ ...box(unit, 0), background: colors.main, borderRadius: 12 * unit, padding: `0 ${14 * unit}px` }}>STUDIO</span>
@@ -111,6 +111,45 @@ const Backdrop = () => {
 
 // A scene's shots, with an entrance (slide and fade from the right), a slow
 // push-in while it plays, and a fade at the end.
+// Sigma in the header, its mood following the scene's `mascot` cues.
+// The sound of a mood change on a cue (none for the first mood of a scene).
+const moodSound: Partial<Record<Mood, { name: string; volume: number }>> = {
+  surprised: { name: "boing", volume: 0.45 },
+  aha: { name: "ding", volume: 0.4 },
+  laugh: { name: "laugh", volume: 0.8 },
+};
+
+const SceneMascot = ({ scene, size }: { scene: TimelineScene; size: number }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const texts = scene.words.map((w) => w.text);
+  const steps = (scene.mascot ?? [{ mood: moodForBeat[scene.beat], at: undefined, big: false }]).map((step, i) => {
+    const index = i === 0 || !step.at ? -1 : findPhrase(texts, step.at);
+    const at = index < 0 ? 0 : Math.round(((scene.words[index]!.startMs - scene.startMs) / 1000) * fps);
+    return { mood: step.mood, at, big: step.big };
+  });
+  const current = steps.filter((s) => s.at <= frame).pop() ?? steps[0]!;
+  const last = scene.words[scene.words.length - 1];
+  const lastWord = last ? Math.round(((last.endMs - scene.startMs) / 1000) * fps) : 0;
+  // A peak: Sigma springs out larger, holds, then settles back into the header.
+  const since = frame - current.at;
+  const grow = current.big ? spring({ frame: since, fps, config: { damping: 10, stiffness: 160 } }) : 0;
+  const settle = current.big ? interpolate(since, [fps * 1.6, fps * 2.2], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const scale = 1 + 0.6 * grow * settle;
+  return (
+    <div style={{ position: "relative", zIndex: 2, transform: `scale(${scale})`, transformOrigin: "10% 25%" }}>
+      <Mascot size={size} mood={current.mood} audio={scene.audio} since={since} />
+      {steps.map((step, i) => {
+        const sound = i > 0 ? moodSound[step.mood] : undefined;
+        if (!sound) return null;
+        // A laugh waits for the narration to finish, so it never covers the words.
+        const at = step.mood === "laugh" ? Math.max(step.at, lastWord) : step.at;
+        return <Sfx key={i} name={sound.name} delay={at} volume={sound.volume} />;
+      })}
+    </div>
+  );
+};
+
 const SceneStage = ({ scene, durationInFrames, unit }: { scene: TimelineScene; durationInFrames: number; unit: number }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
