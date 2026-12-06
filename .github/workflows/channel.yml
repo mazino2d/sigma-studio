@@ -1,4 +1,4 @@
-# Channel settings as code: when channels/ (or the banner) changes on main,
+# Channel settings as code: when channels/ (or the artwork) changes on main,
 # apply it to the platforms. The `facebook` and `youtube` environments allow
 # main for this (and episode tags for releases; everything-as-code,
 # terraform/github).
@@ -7,11 +7,15 @@ name: Channel
 on:
   push:
     branches: [main]
-    paths: [channels/**, brand/banner.png, scripts/channel-*.ts]
+    paths: [channels/**, brand/banner.png, brand/facebook-cover.png, scripts/channel-*.ts]
   workflow_dispatch:
     inputs:
       banner:
         description: Upload brand/banner.png as the YouTube banner
+        type: boolean
+        default: false
+      cover:
+        description: Set brand/facebook-cover.png as the Facebook cover photo
         type: boolean
         default: false
 
@@ -27,12 +31,21 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run channel:facebook
+      # The cover is set only when it changed (or on request), since the Page
+      # cannot be compared with the file.
+      - run: |
+          args=()
+          if [ "${{ inputs.cover }}" = "true" ] || { [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx brand/facebook-cover.png; }; then
+            args+=(--cover)
+          fi
+          npm run channel:facebook -- "${args[@]}"
         env:
           FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
 

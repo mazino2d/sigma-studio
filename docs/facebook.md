@@ -8,7 +8,7 @@ Episodes go to the **Sigma Studio** Facebook Page as Reels, from the release wor
 | --- | --- |
 | `facebook` environment (episode tags only), `FACEBOOK_PAGE` secret | everything-as-code, `terraform/github` |
 | The secret's value | `secrets/github.tfvars.json` in the state bucket, input `sigma_studio_facebook` |
-| Page, name, avatar, cover | By hand: the Graph API cannot create a Page. Artwork is in `brand/` (`avatar.png`, `facebook-cover.png`) |
+| Page, name, avatar | By hand: the Graph API cannot create a Page. Artwork is in `brand/` |
 | Meta app | By hand, once, at developers.facebook.com |
 | Page token | By hand, once: a person must approve the sign-in |
 
@@ -25,7 +25,7 @@ The Meta app stays in **Development** mode and needs no app review: its only use
 
 ## Page settings as code
 
-The Page's bio (`about`, at most 101 characters), link (`website`) and contact email (`emails`) live in `channels/facebook.yaml`. The social links have no API; edit them on Facebook. When the file changes on `main`, `.github/workflows/channel.yml` applies it, changing only the fields that differ. Preview the change with `npm run channel:facebook -- --dry-run`. For this, the `facebook` environment also allows `main` (everything-as-code, `terraform/github`). A Meta app in the new dashboard lists only the permissions added to its use case, so add `pages_manage_engagement` and `pages_manage_metadata` under *Use cases* → *Manage everything on your Page* → *Customize* first.
+The Page's bio (`about`, at most 101 characters), link (`website`) and contact email (`emails`) live in `channels/facebook.yaml`. The social links have no API; edit them on Facebook. When the file changes on `main`, `.github/workflows/channel.yml` applies it, changing only the fields that differ. The cover photo is `brand/facebook-cover.png`, set when it changes on `main` or when the workflow is run by hand with *cover* ticked; it is uploaded to the Page unpublished and made the cover without a feed post. Preview the change with `npm run channel:facebook -- --dry-run`. For this, the `facebook` environment also allows `main` (everything-as-code, `terraform/github`). A Meta app in the new dashboard lists only the permissions added to its use case, so add `pages_manage_engagement` and `pages_manage_metadata` under *Use cases* → *Manage everything on your Page* → *Customize* first.
 
 ## Copy
 
