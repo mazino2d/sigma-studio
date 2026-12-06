@@ -1,0 +1,187 @@
+# Go live: what happens when an episode's YouTube Short and Facebook Reel go
+# public (`schedule` in <id>.publish.yaml): the TikTok post and the first
+# comments. Nobody can comment before a post is live, and TikTok's scheduler
+# page is too fragile to drive, so both wait for that moment.
+#
+# Every evening, on main, the `dispatch` job finds episodes that went live in
+# the last three days with something still to do, and re-runs this workflow
+# on their tags, because only episode tags may use the publishing
+# environments. The release workflow also runs it on the tag, which covers
+# `schedule: now`.
+name: Go live
+
+on:
+  schedule:
+    - cron: "33 12 * * *" # 19:33 in Vietnam, just after the default 19:30
+  workflow_dispatch:
+
+concurrency:
+  group: golive-${{ github.ref }}
+
+env:
+  ID: ${{ github.ref_name }}
+
+jobs:
+  dispatch:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # run this workflow on a tag
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch episodes with something due
+        run: |
+          now=$(date -u +%s)
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '.[].tagName' | grep -E '^[a-z]+-s[0-9]{2}e[0-9]{2}$'); do
+            assets=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')
+            has() { grep -qx "$1" <<< "$assets"; }
+            pending=false
+            if ! has tiktok.json; then pending=true; fi
+            if has youtube.json && ! has youtube-comment.json; then pending=true; fi
+            if has facebook.json && ! has facebook-comment.json; then pending=true; fi
+            $pending || continue
+            live=""
+            for platform in youtube facebook; do
+              has "$platform.json" || continue
+              live=$(gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$platform.json" -O - | jq -r '.publishAt // empty')
+              [ -n "$live" ] && break
+            done
+            [ -n "$live" ] || continue
+            t=$(date -u -d "$live" +%s)
+            if [ "$t" -le "$now" ] && [ $((now - t)) -lt 259200 ]; then
+              gh workflow run golive.yml -R "$GITHUB_REPOSITORY" --ref "$tag"
+              echo "Dispatched $tag"
+            fi
+          done
+
+  # Tells the jobs below whether the episode is live yet.
+  live:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      live: ${{ steps.check.outputs.live }}
+      assets: ${{ steps.check.outputs.assets }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - id: check
+        run: |
+          assets=$(gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '[.assets[].name] | join(",")')
+          echo "assets=$assets" >> "$GITHUB_OUTPUT"
+          live=""
+          for platform in youtube facebook; do
+            grep -q "$platform.json" <<< "$assets" || continue
+            live=$(gh release download "$ID" -R "$GITHUB_REPOSITORY" -p "$platform.json" -O - | jq -r '.publishAt // empty')
+            [ -n "$live" ] && break
+          done
+          if [ -n "$live" ] && [ "$(date -u -d "$live" +%s)" -le "$(date -u +%s)" ]; then
+            echo "live=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not live yet (${live:-no publish time})"
+            echo "live=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  tiktok:
+    needs: live
+    if: needs.live.outputs.live == 'true' && !contains(needs.live.outputs.assets, 'tiktok.json')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: tiktok
+    permissions:
+      contents: write # attach tiktok.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HAS_SESSION: ${{ secrets.TIKTOK_SESSIONID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Get the video and cover
+        run: gh release download "$ID" -R "$GITHUB_REPOSITORY" -p "$ID-portrait.mp4" -p "$ID-cover.jpg" -D "out/$ID"
+      - uses: actions/setup-python@v5
+        if: ${{ env.HAS_SESSION == 'true' }}
+        with:
+          python-version: "3.12"
+      - name: Post through the website
+        id: web
+        if: ${{ env.HAS_SESSION == 'true' }}
+        continue-on-error: true
+        run: |
+          pip install -q -r scripts/requirements-tiktok.txt
+          python -m playwright install --with-deps chromium > /dev/null
+          npm run publish:tiktok-web -- "$ID"
+        env:
+          TIKTOK_SESSIONID: ${{ secrets.TIKTOK_SESSIONID }}
+      # The website changes without notice; when posting there fails (or no
+      # session is stored), the video goes to the TikTok inbox instead, for the
+      # owner to post from the app with the caption in the job summary.
+      - name: Send to the inbox instead
+        if: ${{ steps.web.outcome != 'success' }}
+        run: npm run publish:tiktok -- "$ID"
+        env:
+          TIKTOK_OAUTH: ${{ secrets.TIKTOK_OAUTH }}
+      - name: Screenshot of the failure
+        if: ${{ steps.web.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-error
+          path: out/${{ github.ref_name }}/tiktok-error.png
+          if-no-files-found: ignore
+      - run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/tiktok.json"
+
+  youtube-comment:
+    needs: live
+    if: needs.live.outputs.live == 'true' && contains(needs.live.outputs.assets, 'youtube.json') && !contains(needs.live.outputs.assets, 'youtube-comment.json')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: youtube
+    permissions:
+      contents: write # attach youtube-comment.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p youtube.json -D "out/$ID"
+          npm run comment -- "$ID" youtube
+          gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube-comment.json"
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+
+  facebook-comment:
+    needs: live
+    if: needs.live.outputs.live == 'true' && contains(needs.live.outputs.assets, 'facebook.json') && !contains(needs.live.outputs.assets, 'facebook-comment.json')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: facebook
+    permissions:
+      contents: write # attach facebook-comment.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p facebook.json -D "out/$ID"
+          npm run comment -- "$ID" facebook
+          gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook-comment.json"
+        env:
+          FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
