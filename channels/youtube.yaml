@@ -6,7 +6,7 @@
 # and links have no API; edit them in YouTube Studio.
 
 # The channel description, at most 1,000 characters.
-description: "Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank."
+description: "Data science thú vị, kể bằng chuyện ngắn."
 country: VN
 defaultLanguage: vi
 # Search keywords, space-separated; quote multi-word ones ("data science").

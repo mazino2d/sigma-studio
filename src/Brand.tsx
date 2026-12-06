@@ -62,10 +62,10 @@ export const BrandBanner = ({ handle }: { handle: string }) => {
             SIGMA{" "}
             <span style={{ ...box(1, 0), border: `10px solid ${colors.ink}`, background: colors.main, borderRadius: 22, padding: "0 24px" }}>STUDIO</span>
           </div>
-          <div style={{ fontSize: 46, fontWeight: 800, whiteSpace: "nowrap" }}>Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank</div>
+          <div style={{ fontSize: 46, fontWeight: 800, whiteSpace: "nowrap" }}>Data science thú vị, kể bằng chuyện ngắn</div>
           <div style={{ display: "flex", gap: 20 }}>
             <span style={{ ...box(1, 8), background: colors.orange, fontSize: 36, fontWeight: 900, padding: "6px 22px", transform: "rotate(-2deg)" }}>
-              Mỗi tập, một câu hỏi thật
+              Mỗi video, một điều bất ngờ
             </span>
             <span style={{ ...box(1, 8), background: colors.white, fontSize: 36, fontWeight: 900, padding: "6px 22px" }}>{handle}</span>
           </div>
@@ -101,10 +101,10 @@ export const BrandCover = () => {
             SIGMA{" "}
             <span style={{ ...box(s, 0), border: `${10 * s}px solid ${colors.ink}`, background: colors.main, borderRadius: 22 * s, padding: `0 ${24 * s}px` }}>STUDIO</span>
           </div>
-          <div style={{ fontSize: 46 * s, fontWeight: 800, whiteSpace: "nowrap" }}>Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank</div>
+          <div style={{ fontSize: 46 * s, fontWeight: 800, whiteSpace: "nowrap" }}>Data science thú vị, kể bằng chuyện ngắn</div>
           <div style={{ display: "flex" }}>
             <span style={{ ...box(s, 8 * s), background: colors.orange, fontSize: 36 * s, fontWeight: 900, padding: `${6 * s}px ${22 * s}px`, transform: "rotate(-2deg)" }}>
-              Mỗi tập, một câu hỏi thật
+              Mỗi video, một điều bất ngờ
             </span>
           </div>
         </div>

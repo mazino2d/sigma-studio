@@ -24,8 +24,8 @@ if (!formats.every((f) => f === "portrait" || f === "landscape")) {
 }
 
 const allEpisodes = () =>
-  readdirSync(path.join(root, "episodes"), { recursive: true, encoding: "utf8" })
-    .filter((f) => /^[a-z]+-s\d{2}e\d{2}\.yaml$/.test(path.basename(f)))
+  readdirSync(path.join(root, "episodes"))
+    .filter((f) => f.endsWith(".yaml") && !f.endsWith(".publish.yaml"))
     .map((f) => path.basename(f, ".yaml"))
     .sort();
 const ids = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--format");

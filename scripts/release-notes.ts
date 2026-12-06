@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { hashtags } from "./lib/hashtags";
 import { vietnamTime } from "./lib/schedule";
 
 const CHANNELS = {
@@ -47,6 +48,8 @@ const lines = [
   "",
   youtube.description.trim(),
   ...(episode.disclaimer ? ["", `*${DISCLAIMER}*`] : []),
+  "",
+  hashtags(episode, "youtube"),
   "",
   `**Xem:** ${Object.entries(links).map(([name, url]) => `[${name}](${url})`).join(" · ")}`,
   ...(live ? ["", `Lên sóng lúc ${vietnamTime(new Date(live))} (giờ Việt Nam).`] : []),

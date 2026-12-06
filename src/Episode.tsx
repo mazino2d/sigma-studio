@@ -2,7 +2,7 @@ import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurr
 import { Captions } from "./Captions";
 import { findPhrase } from "./lib/text";
 import { Mascot, moodForBeat } from "./Mascot";
-import type { Format, Timeline, TimelineScene } from "./schema";
+import { CATEGORIES, type Format, type Timeline, type TimelineScene } from "./schema";
 import { ShotView } from "./scenes/Shot";
 import { box, colors, fontFamily } from "./theme";
 
@@ -17,7 +17,7 @@ const layout = {
   landscape: { header: 0.04, stageTop: 0.2, stageBottom: 0.72, captionsBottom: 0.95, left: 0, right: 0 },
 };
 
-export const Episode = ({ id, format, timeline }: EpisodeProps) => {
+export const Episode = ({ format, timeline }: EpisodeProps) => {
   const { fps, width, height, durationInFrames } = useVideoConfig();
   if (!timeline) return null;
 
@@ -27,7 +27,6 @@ export const Episode = ({ id, format, timeline }: EpisodeProps) => {
   const stageUnit = unit * (format === "portrait" ? 1.2 : 1);
   const frames = (ms: number) => Math.round((ms / 1000) * fps);
   const scenes = timeline.scenes;
-  const number = Number(id.match(/e(\d+)$/)?.[1] ?? 0);
 
   return (
     <AbsoluteFill style={{ fontFamily, color: colors.ink, background: colors.paper }}>
@@ -63,23 +62,22 @@ export const Episode = ({ id, format, timeline }: EpisodeProps) => {
               <Mascot size={190 * unit} mood={moodForBeat[scene.beat]} audio={scene.audio} />
               <div style={{ fontSize: 44 * unit, fontWeight: 900, letterSpacing: 2 }}>
                 SIGMA{" "}
-                <span style={{ ...box(unit, 0), background: colors.main, borderRadius: 12 * unit, padding: `0 ${14 * unit}px` }}>BANK</span>
+                <span style={{ ...box(unit, 0), background: colors.main, borderRadius: 12 * unit, padding: `0 ${14 * unit}px` }}>STUDIO</span>
               </div>
-              {number > 0 && (
-                <div
-                  style={{
-                    ...box(unit, 8),
-                    marginLeft: "auto",
-                    background: colors.orange,
-                    fontSize: 30 * unit,
-                    fontWeight: 900,
-                    padding: `${8 * unit}px ${20 * unit}px`,
-                    transform: `rotate(${4 + Math.sin(i) * 2}deg)`,
-                  }}
-                >
-                  TẬP {number}
-                </div>
-              )}
+              {/* the subject, not a number: videos stand alone */}
+              <div
+                style={{
+                  ...box(unit, 8),
+                  marginLeft: "auto",
+                  background: colors.orange,
+                  fontSize: 30 * unit,
+                  fontWeight: 900,
+                  padding: `${8 * unit}px ${20 * unit}px`,
+                  transform: `rotate(${4 + Math.sin(i) * 2}deg)`,
+                }}
+              >
+                {CATEGORIES[timeline.category].name}
+              </div>
             </div>
           </Sequence>
         );

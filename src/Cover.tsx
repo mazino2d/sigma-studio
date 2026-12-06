@@ -2,7 +2,7 @@ import { AbsoluteFill } from "remotion";
 import { Avatar } from "./Characters";
 import { IconTile } from "./Icons";
 import { Mascot } from "./Mascot";
-import type { Timeline } from "./schema";
+import { CATEGORIES, type Timeline } from "./schema";
 import { box, colors, fontFamily } from "./theme";
 
 // An episode's thumbnail, 1080×1920: the episode's question, big, with its
@@ -11,8 +11,7 @@ import { box, colors, fontFamily } from "./theme";
 // a square or 4:5, so the question and picture sit in the middle.
 export const Cover = ({ timeline }: { id: string; timeline: Timeline | null }) => {
   if (!timeline) return null;
-  const { cover, id } = timeline;
-  const number = Number(id.match(/e(\d+)$/)?.[1] ?? 0);
+  const { cover, category } = timeline;
   const lines = cover.text.split(" | ");
 
   return (
@@ -29,11 +28,11 @@ export const Cover = ({ timeline }: { id: string; timeline: Timeline | null }) =
       {/* header */}
       <div style={{ position: "absolute", top: 170, left: 80, right: 80, display: "flex", alignItems: "center", gap: 26 }}>
         <Mascot size={150} mood="happy" />
-        <span style={{ fontSize: 50, fontWeight: 900, letterSpacing: 2 }}>
-          SIGMA <span style={{ ...box(1, 0), background: colors.main, borderRadius: 12, padding: "0 14px" }}>BANK</span>
+        <span style={{ fontSize: 50, fontWeight: 900, letterSpacing: 2, whiteSpace: "nowrap" }}>
+          SIGMA <span style={{ ...box(1, 0), background: colors.main, borderRadius: 12, padding: "0 14px" }}>STUDIO</span>
         </span>
-        <span style={{ ...box(1, 8), marginLeft: "auto", background: colors.orange, padding: "10px 26px", fontSize: 46, fontWeight: 900, transform: "rotate(3deg)" }}>
-          TẬP {number}
+        <span style={{ ...box(1, 8), marginLeft: "auto", background: colors.orange, padding: "10px 26px", fontSize: 42, fontWeight: 900, whiteSpace: "nowrap", transform: "rotate(3deg)" }}>
+          {CATEGORIES[category].name}
         </span>
       </div>
 

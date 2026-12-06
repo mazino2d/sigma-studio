@@ -1,12 +1,12 @@
-# A tag named after an episode (for example ds-s01e01) renders it at 1080p,
-# publishes a GitHub Release with the video and captions, and posts it to the
-# YouTube channel and the Facebook Page.
+# A tag named after an episode (its id, for example bayes-fraud-alert) renders
+# it at 1080p, publishes a GitHub Release with the video and captions, and
+# posts it to the YouTube channel and the Facebook Page.
 # See docs/ci.md.
 name: Release
 
 on:
   push:
-    tags: ["*-s[0-9][0-9]e[0-9][0-9]"]
+    tags: ["*"] # every tag is an episode id; only admins may push tags
 
 permissions:
   contents: read

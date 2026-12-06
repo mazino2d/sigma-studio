@@ -18,7 +18,7 @@ Posting to Facebook is subject to [Meta's Terms](https://www.facebook.com/terms.
 
 ## Content
 
-Every upload is an episode written and reviewed in this repository. The channel owner is responsible for that content and for following the [YouTube Community Guidelines](https://www.youtube.com/howyoutubeworks/policies/community-guidelines/). Sigma Bank, its characters and all figures in the videos are fictional; the videos are education, not financial advice.
+Every upload is an episode written and reviewed in this repository. The channel owner is responsible for that content and for following the [YouTube Community Guidelines](https://www.youtube.com/howyoutubeworks/policies/community-guidelines/). The characters and all figures in the videos are fictional; the videos are education, not financial advice.
 
 ## Data
 

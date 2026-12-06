@@ -11,11 +11,11 @@ episode YAML → TTS narration → Whisper word timings → Remotion render → 
 ```bash
 npm ci
 export GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)   # Text-to-Speech, billed to mazino2d-as-se1-sigma
-npm run render -- ds-s01e01            # → out/ds-s01e01/ds-s01e01-portrait.mp4 and .srt
-npm run render -- ds-s01e01 --preview  # half resolution
+npm run render -- bayes-fraud-alert            # → out/bayes-fraud-alert/bayes-fraud-alert-portrait.mp4 and .srt
+npm run render -- bayes-fraud-alert --preview  # half resolution
 npm run studio                         # Remotion Studio, after a build
 npm run brand                          # channel artwork → brand/
-npm run publish:youtube -- ds-s01e01 --dry-run   # what a release would post (also publish:facebook)
+npm run publish:youtube -- bayes-fraud-alert --dry-run   # what a release would post (also publish:facebook)
 ```
 
 Narration and word timings are cached in `.cache/` by content hash. Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
@@ -24,13 +24,13 @@ Narration and word timings are cached in `.cache/` by content hash. Only scenes 
 
 | Part | Choice |
 | --- | --- |
-| Scripts | One YAML file per episode in `episodes/<topic>/`, validated with the zod schema in `src/schema.ts` |
+| Scripts | One YAML file per video in `episodes/`, validated with the zod schema in `src/schema.ts` |
 | Rendering | [Remotion](https://www.remotion.dev), 9:16 at 1080p |
 | Narration | Google Cloud Text-to-Speech, voice `vi-VN-Chirp3-HD-Orus`, with a pronunciation dictionary (`pronunciations.yaml`) |
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | Copy comes from `<id>.publish.yaml`. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its season's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. |
+| Publishing | Copy comes from `<id>.publish.yaml`. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its category's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. |
 
 ## How a script drives the video
 
@@ -49,7 +49,7 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
   - `dots` drops a dot per value onto a ruler per person. It can draw the mean, sticks from each dot to it, and a band one standard deviation either side.
   - `meter` swings a needle on a dial per person; it trembles more the further right it sits.
 - **Pictures:**
-  - `cards`, `values`, `versus`, `days`, `dots` and `meter` items take a `character`, a drawn portrait of a [universe](universe.md) character (`src/Characters.tsx`).
+  - `cards`, `values`, `versus`, `days`, `dots` and `meter` items take a `character`, a drawn portrait of a [cast](cast.md) character (`src/Characters.tsx`).
   - `boxes`, `flow` steps and `headline` take an `icon`, an animated drawing from `src/Icons.tsx`.
 - **Cover:** `cover:` in the script sets the thumbnail, `out/<id>/<id>-cover.jpg` (`src/Cover.tsx`): a big question with `*highlights*` and ` | ` line breaks, an icon, a sub-line and up to five characters. Without it, the cover shows the title. The release sets it on YouTube and Facebook.
 - **Safe zones:** Shorts and Reels draw their own buttons on the right and their caption at the bottom. The stage keeps a wider right margin, and captions grow upwards from three quarters of the way down.
@@ -71,4 +71,4 @@ Platforms crop the avatar to a circle and show only the middle of the banner and
 
 ## Episode ids
 
-The id is `<topic>-s<season>e<episode>`, for example `ds-s01e02`. It is also the release tag. The only topic so far is data science (`ds`).
+The id is a short English slug for the idea, for example `bayes-fraud-alert`. It is the script's file name (`episodes/<id>.yaml`) and the release tag. Videos have no number, so they can be posted and taken down in any order; each has a `category` (the header chip and its YouTube playlist) and `tags` (hashtags on every post).
