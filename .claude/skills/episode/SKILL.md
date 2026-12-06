@@ -1,7 +1,7 @@
 ---
 name: episode
-description: Everything about what a Sigma Studio episode says — write the script for a roadmap episode (Vietnamese narration, scenes, captions settings), review a script for accuracy, universe rules and short-form retention, prepare the publishing kit (titles, descriptions, hashtags for YouTube Shorts and Facebook Reels), and plan the roadmap of a new topic. Four modes: `write <id>`, `review <id>`, `publish <id>`, `roadmap <topic>`. Use when the user says "viết tập", "viết kịch bản", "kịch bản ds-s01e03", "review kịch bản", "check nội dung", "caption đăng Facebook", "hashtag", "tiêu đề video", "lên roadmap topic mới", "plan series", names an episode id, or invokes /episode. Not for how an episode looks or renders (scenes, Remotion, Manim, dataset, render checks: render) or for opening the PR (pr-open).
-argument-hint: "[write <id>|review <id>|publish <id>|roadmap <topic>]"
+description: Everything about what a Sigma Studio episode says — write an episode script (Vietnamese narration, scenes, captions settings), review a script for accuracy, universe rules and short-form retention, prepare the publishing kit (titles, descriptions, hashtags for YouTube Shorts and Facebook Reels). Three modes: `write <id>`, `review <id>`, `publish <id>`. Use when the user says "viết tập", "viết kịch bản", "kịch bản ds-s01e03", "review kịch bản", "check nội dung", "caption đăng Facebook", "hashtag", "tiêu đề video", names an episode id, or invokes /episode. Not for how an episode looks or renders (scenes, Remotion, Manim, dataset, render checks: render) or for opening the PR (pr-open).
+argument-hint: "[write <id>|review <id>|publish <id>]"
 ---
 
 # Sigma Studio episode writer
@@ -14,7 +14,6 @@ Read these first, every time; they are the source of truth and this skill does
 not repeat them:
 
 - `docs/universe.md` — ground rules, characters, dataset
-- `docs/roadmap/<topic>.md` — the episode list, in production order
 - `docs/pipeline.md` — the pipeline and caption decisions
 - `episodes/` — episodes already written, for continuity and tone
 
@@ -48,10 +47,10 @@ These come from `docs/universe.md`; a script that breaks one is not done.
 
 ## Mode: write `<id>`
 
-1. Find `<id>` in `docs/roadmap/<topic>.md`. Episodes are produced in order:
-   if earlier episodes have no script yet, tell the user and ask before
-   skipping ahead.
-2. Read the previous two episodes so the hook can follow on and nothing is
+1. Agree the episode's idea with the user first: there is no roadmap, each
+   episode stands alone. Propose the hook, the twist and the payoff before
+   writing.
+2. Read the episodes already in `episodes/`, if any, so nothing is
    re-explained.
 3. Draft the arc. Every episode has the same five beats:
 
@@ -61,7 +60,7 @@ These come from `docs/universe.md`; a script that breaks one is not done.
    | Situation | ~10 s | A Sigma Bank moment with one of the characters |
    | Concept | ~40 s | The idea, carried by one visual |
    | Trap | ~10 s | The common mistake |
-   | Takeaway | ~8 s | One sentence to remember, then the series outro from the topic's roadmap. No teaser for the next episode |
+   | Takeaway | ~8 s | One sentence to remember, then the series outro ("Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó. Theo dõi để xem tiếp nhé."). No teaser for the next episode |
 
 4. Write the narration to length. The voice (`vi-VN-Chirp3-HD-Orus`) runs at
    about **3.4 syllables per second** including pauses (ds-s01e01: 241
@@ -143,8 +142,7 @@ Don't rewrite silently: propose the change, apply it when the user agrees.
 ## Mode: publish `<id>`
 
 Write `episodes/<topic>/<id>.publish.yaml` with Vietnamese copy per platform,
-in the shape of `publishSchema` in `src/schema.ts` (see
-`episodes/ds/ds-s01e01.publish.yaml`). The release workflow uploads the
+in the shape of `publishSchema` in `src/schema.ts`. The release workflow uploads the
 `youtube` part as is, and posts the Facebook Reel with the YouTube title and
 description unless a `facebook.description` is set; check them with
 `npm run publish:<youtube|facebook> -- <id> --dry-run`.
@@ -159,15 +157,6 @@ description unless a `facebook.description` is set; check them with
 
 Check each platform's current length limits before writing to them; they
 change, so look them up instead of trusting memory.
-
-## Mode: roadmap `<topic>`
-
-Plan a new topic as `docs/roadmap/<topic>.md`, in the same shape as
-`docs/roadmap/ds.md`: seasons of 5–12 episodes, one concept each, ordered so
-each builds on the last, all at Sigma Bank. Read the existing roadmaps first
-and avoid repeating their episodes; link to them instead. Add the topic code to
-the table in `README.md`. Propose the outline to the user before writing the
-file.
 
 ## Don'ts
 
