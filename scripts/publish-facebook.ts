@@ -11,6 +11,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import path from "node:path";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { publishTime, vietnamTime } from "./lib/schedule";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 const UPLOAD = "https://rupload.facebook.com/video-upload/v23.0";
@@ -36,8 +37,10 @@ const video = path.join(root, "out", id, `${id}-portrait.mp4`);
 // Facebook copy defaults to the YouTube title and description.
 const copy = publish.facebook?.description ?? `${publish.youtube.title}\n\n${publish.youtube.description.trim()}`;
 const description = episode.disclaimer ? `${copy.trim()}\n\n${DISCLAIMER}` : copy.trim();
+const publishAt = publishTime(publish.schedule);
 if (process.argv.includes("--dry-run")) {
   console.log(description);
+  console.log(`live: ${publishAt ? vietnamTime(publishAt) : "now"}`);
   console.log(`video: ${video} (${(statSync(video).size / 1e6).toFixed(1)} MB)`);
   process.exit(0);
 }
@@ -74,17 +77,24 @@ if (!uploaded.ok) throw new Error(`Upload: ${uploaded.status} ${await uploaded.t
 await call("POST", `${GRAPH}/${page.page_id}/video_reels`, {
   upload_phase: "finish",
   video_id: videoId,
-  video_state: "PUBLISHED",
   description,
+  ...(publishAt ? { video_state: "SCHEDULED", scheduled_publish_time: String(Math.floor(publishAt.getTime() / 1000)) } : { video_state: "PUBLISHED" }),
 });
 
-// Publishing is asynchronous; wait until Facebook has processed it.
-type Status = { status: { video_status: string; publishing_phase?: { status: string; errors?: unknown[] } } };
+// Publishing is asynchronous; wait until Facebook has processed it (and, for
+// a scheduled Reel, has it queued).
+type Status = {
+  status: { video_status: string; processing_phase?: { status: string }; publishing_phase?: { status: string; publish_status?: string; errors?: unknown[] } };
+};
 for (let i = 0; ; i++) {
   const { status } = await call<Status>("GET", `${GRAPH}/${videoId}`, { fields: "status" });
   const phase = status.publishing_phase?.status;
   if (status.video_status === "error" || phase === "error") throw new Error(`Facebook could not publish ${videoId}: ${JSON.stringify(status)}`);
   if (phase === "complete") break;
+  if (publishAt && (status.processing_phase?.status === "complete" || status.video_status === "ready")) {
+    console.log(`Facebook status: ${JSON.stringify(status)}`);
+    break;
+  }
   if (i === 60) throw new Error(`Still processing after 10 minutes: ${JSON.stringify(status)}`);
   await new Promise((r) => setTimeout(r, 10_000));
 }
@@ -102,5 +112,5 @@ if (existsSync(cover)) {
 }
 
 const url = `https://www.facebook.com/reel/${videoId}`;
-console.log(`Published ${url}`);
-writeFileSync(path.join(root, "out", id, "facebook.json"), JSON.stringify({ videoId, url }, null, 2));
+console.log(publishAt ? `Scheduled ${url} for ${vietnamTime(publishAt)}` : `Published ${url}`);
+writeFileSync(path.join(root, "out", id, "facebook.json"), JSON.stringify({ videoId, url, publishAt: (publishAt ?? new Date()).toISOString() }, null, 2));

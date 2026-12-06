@@ -148,6 +148,15 @@ export const publishSchema = z.object({
   facebook: z.object({ description: z.string().max(2200) }).optional(),
   // TikTok caption; defaults to the Facebook description, then to YouTube's.
   tiktok: z.object({ caption: z.string().max(2200) }).optional(),
+  // When the YouTube Short and Facebook Reel go live: "now", or a time of day
+  // in Vietnam (scripts/lib/schedule.ts).
+  schedule: z
+    .string()
+    .regex(/^(now|([01]\d|2[0-3]):[0-5]\d)$/)
+    .default("19:30"),
+  // First comment under the Short and the Reel, posted once they are live
+  // (.github/workflows/comment.yml). Pin it by hand.
+  comment: z.string().max(1000).optional(),
 });
 export type Publish = z.infer<typeof publishSchema>;
 

@@ -1,0 +1,31 @@
+# Channel settings as code: when channels/ changes on main, apply it to the
+# platforms. The `facebook` environment allows main for this (and episode tags
+# for releases; everything-as-code, terraform/github).
+name: Channel
+
+on:
+  push:
+    branches: [main]
+    paths: [channels/**, scripts/channel-*.ts]
+  workflow_dispatch:
+
+concurrency:
+  group: channel
+
+jobs:
+  facebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: facebook
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run channel:facebook
+        env:
+          FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
