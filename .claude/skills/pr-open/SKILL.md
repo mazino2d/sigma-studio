@@ -51,8 +51,8 @@ Tell the user in one line which steps you skip and why.
 ## Step 2 — Branch
 
 `<type>/<short-kebab-description>`; put the episode id first when the change is
-for one episode: `feat/ds-s01e03-script`, `fix/ds-s01e03-caption-overflow`,
-`feat/scene-histogram`, `docs/roadmap-de`.
+for one episode: `feat/bayes-fraud-alert-script`,
+`fix/bayes-fraud-alert-caption-overflow`, `feat/scene-histogram`, `docs/ideas`.
 
 ```bash
 git switch -c <type>/<description> origin/main
@@ -67,8 +67,8 @@ git switch -c <type>/<description> origin/main
 - Conventional Commits, imperative, no trailing full stop, summary ≤ 72
   characters: `<type>(<scope>): <summary>`.
   - Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `ci`, `perf`, `test`.
-  - Scopes: the episode id (`ds-s01e03`), `scenes`, `pipeline`, `dataset`,
-    `roadmap`, `ci`, `skills`.
+  - Scopes: the episode id (`bayes-fraud-alert`), `scenes`, `pipeline`,
+    `ideas`, `ci`, `skills`.
 - Show the user a summary of what will be committed (files and what changed)
   and wait for approval before committing.
 - Follow the session's attribution instructions for commit trailers.
@@ -95,7 +95,7 @@ Don't invent results: if a check can't run locally, say so.
 <1–3 sentences: what changes and why.>
 
 ## Episodes affected
-- `ds-s01e03`: new script / caption fix / re-rendered because <scene> changed
+- `bayes-fraud-alert`: new script / caption fix / re-rendered because <scene> changed
 
 ## Changes
 - …

@@ -69,7 +69,7 @@ Pro 800–900.
   `spring`/`interpolate`. One small story per icon (a needle swings, a hook
   drops, a dart hits), finished within about a second.
 - **Characters** live in `src/Characters.tsx`, one per character in
-  `docs/universe.md`, each on its own colour.
+  `docs/cast.md`, each on its own colour.
 - **Sigma** (`src/Mascot.tsx`) is the Σ glyph with eyes and a mouth; moods
   follow the beat.
 

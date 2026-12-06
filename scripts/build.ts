@@ -1,5 +1,5 @@
 // Builds everything an episode's render needs, from its script:
-//   episodes/<topic>/<id>.yaml
+//   episodes/<id>.yaml
 //     → narration per scene (Google Cloud Text-to-Speech, cached by content hash)
 //     → word timings (whisper.cpp on the narration, cached; text from the script)
 //     → public/build/<id>/timeline.json + one .wav per scene (read by the composition)
@@ -43,13 +43,10 @@ const cacheDir = path.join(root, ".cache");
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
 function findEpisode(id: string): string {
-  const topic = id.split("-")[0]!;
-  const file = path.join(root, "episodes", topic, `${id}.yaml`);
+  const file = path.join(root, "episodes", `${id}.yaml`);
   if (!existsSync(file)) {
-    const known = existsSync(path.join(root, "episodes", topic))
-      ? readdirSync(path.join(root, "episodes", topic)).join(", ")
-      : "none";
-    throw new Error(`No script at ${file} (episodes in ${topic}: ${known})`);
+    const known = readdirSync(path.join(root, "episodes")).filter((f) => f.endsWith(".yaml") && !f.endsWith(".publish.yaml"));
+    throw new Error(`No script at ${file} (episodes: ${known.join(", ") || "none"})`);
   }
   return file;
 }
@@ -325,6 +322,7 @@ async function build(id: string) {
     title: episode.title,
     disclaimer: episode.disclaimer,
     burnIn: episode.captions.burn_in,
+    category: episode.category,
     cover: episode.cover ?? { text: episode.title, characters: [] },
     durationMs: cursor,
     scenes,

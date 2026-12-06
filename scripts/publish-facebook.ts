@@ -11,6 +11,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import path from "node:path";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { hashtags } from "./lib/hashtags";
 import { publishTime, vietnamTime } from "./lib/schedule";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
@@ -36,7 +37,7 @@ const video = path.join(root, "out", id, `${id}-portrait.mp4`);
 
 // Facebook copy defaults to the YouTube title and description.
 const copy = publish.facebook?.description ?? `${publish.youtube.title}\n\n${publish.youtube.description.trim()}`;
-const description = episode.disclaimer ? `${copy.trim()}\n\n${DISCLAIMER}` : copy.trim();
+const description = [copy.trim(), ...(episode.disclaimer ? [DISCLAIMER] : []), hashtags(episode, "facebook")].join("\n\n");
 const publishAt = publishTime(publish.schedule);
 if (process.argv.includes("--dry-run")) {
   console.log(description);

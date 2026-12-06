@@ -5,7 +5,7 @@ import { z } from "zod";
 const cue = z.string().optional();
 
 // Drawn, animated pictures (src/Icons.tsx).
-// Drawn Sigma Bank characters (src/Characters.tsx).
+// Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
 const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median"]);
@@ -23,7 +23,7 @@ export const shotSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("cards"),
-    // `character` draws that Sigma Bank character as the card's avatar.
+    // `character` draws that character as the card's avatar.
     items: z
       .array(z.object({ label: z.string(), text: z.string(), character: character.optional(), at: cue }))
       .min(1),
@@ -139,10 +139,27 @@ export const sceneSchema = z.object({
 
 export const formatSchema = z.enum(["portrait", "landscape"]);
 
+// The idea pool's groups (docs/ideas.md). Each is a YouTube playlist, and its
+// short name is the chip in the video's header and on the cover.
+export const CATEGORIES = {
+  probability: { name: "XÁC SUẤT", playlist: "Xác suất ngược trực giác" },
+  misleading: { name: "SỐ LIỆU", playlist: "Số liệu đánh lừa" },
+  causality: { name: "NHÂN QUẢ", playlist: "Nhân quả và thí nghiệm" },
+  ml: { name: "MÁY HỌC", playlist: "Máy học khôn và ngốc" },
+  "real-world": { name: "ĐỜI THẬT", playlist: "Dữ liệu trong đời thật" },
+} as const;
+export const categorySchema = z.enum(Object.keys(CATEGORIES) as [keyof typeof CATEGORIES, ...(keyof typeof CATEGORIES)[]]);
+
 export const episodeSchema = z.object({
-  id: z.string().regex(/^[a-z]+-s\d{2}e\d{2}$/),
+  // A short English slug, e.g. bayes-fraud-alert. It is also the file name
+  // (episodes/<id>.yaml) and the release tag. Videos carry no number, so they
+  // can be posted and taken down in any order.
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: z.string(),
-  topic: z.string(),
+  category: categorySchema,
+  // Hashtags without "#", added to every post so viewers can find related
+  // videos, e.g. [xacsuat, bayes].
+  tags: z.array(z.string().regex(/^[a-z0-9]+$/)).min(1).max(6),
   // Adds "not financial advice" to the post description (never the video).
   disclaimer: z.boolean().default(false),
   captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),
@@ -184,12 +201,15 @@ export type Timeline = {
   title: string;
   disclaimer: boolean;
   burnIn: Format[];
+  category: Episode["category"];
   cover: NonNullable<Episode["cover"]>;
   durationMs: number;
   scenes: TimelineScene[];
 };
 
-// Publishing copy for one episode, per platform: episodes/<topic>/<id>.publish.yaml.
+// Publishing copy for one episode, per platform: episodes/<id>.publish.yaml.
+// Hashtags come from the episode's `tags` (scripts/lib/hashtags.ts); don't
+// write them into the descriptions.
 export const publishSchema = z.object({
   youtube: z.object({
     title: z.string().min(1).max(100),
@@ -215,4 +235,4 @@ export type Publish = z.infer<typeof publishSchema>;
 
 // Added to every post of an episode with `disclaimer: true`. Never in the video.
 export const DISCLAIMER =
-  "Nội dung giáo dục, không phải tư vấn tài chính. Sigma Bank, các nhân vật và mọi số liệu trong video đều là hư cấu.";
+  "Nội dung giáo dục, không phải tư vấn tài chính. Các nhân vật và mọi số liệu trong video đều là hư cấu.";

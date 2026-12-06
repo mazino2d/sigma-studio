@@ -15,7 +15,7 @@ The `gate` job passes when every other job passed or was skipped; docs-only pull
 To release, push a tag named after an episode:
 
 ```bash
-git tag ds-s01e02 && git push origin ds-s01e02
+git tag bayes-fraud-alert && git push origin bayes-fraud-alert
 ```
 
 | Job | Does | Environment, secret | Attaches |
@@ -29,7 +29,7 @@ git tag ds-s01e02 && git push origin ds-s01e02
 
 - **Scheduled.** The Short and the Reel are uploaded straight away but go live at `schedule` in `<id>.publish.yaml` (default 19:30 Vietnam time). The first comments follow when they go live (below).
 - **Re-runs skip platforms already done.** A platform whose JSON file is already on the release is skipped. To post again, delete the post and that asset, then re-run the workflow.
-- **Who can deploy:** only episode tags can deploy to the two environments, and only repo admins can push episode tags. All of this is managed in everything-as-code (`terraform/github`).
+- **Who can deploy:** only tags (episode ids) and `main` can deploy to the two environments, and only repo admins can push tags. All of this is managed in everything-as-code (`terraform/github`).
 - **Setup:** [YouTube](youtube.md), [Facebook](facebook.md).
 
 ## Go live: `.github/workflows/golive.yml`
@@ -45,14 +45,14 @@ The APIs cannot pin a comment, so pin it by hand.
 
 ## Render times
 
-For `ds-s01e01` (59 s, 9:16) on an Apple Silicon laptop with warm caches:
+For a 59 s portrait video on an Apple Silicon laptop with warm caches:
 
 | Render | Time |
 | --- | --- |
 | Full 1080p | about 40 s |
 | Half-resolution preview | about 35 s |
 
-A whole release run, from the tag to the three posts, takes a few minutes on CI.
+A whole release run, from the tag to the two posts, takes a few minutes on CI.
 
 ## What keeps it fast
 

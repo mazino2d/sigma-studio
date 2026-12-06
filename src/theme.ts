@@ -1,8 +1,8 @@
 import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
 
-// Sigma Bank's look: neo-brutalism on warm paper. Black ink, thick borders,
+// Sigma Studio's look: neo-brutalism on warm paper. Black ink, thick borders,
 // hard offset shadows, yellow as the main colour. Deliberately unlike any
-// real bank's brand (docs/universe.md).
+// real company's brand (docs/cast.md).
 export const { fontFamily } = loadFont("normal", {
   weights: ["600", "800", "900"],
   subsets: ["vietnamese", "latin"],

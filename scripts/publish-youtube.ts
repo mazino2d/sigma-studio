@@ -10,14 +10,13 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
 import { parse } from "yaml";
-import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { CATEGORIES, DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { hashtags } from "./lib/hashtags";
 import { publishTime, vietnamTime } from "./lib/schedule";
 
 // Refuse to upload anywhere else, e.g. if the wrong account was signed in.
 const CHANNEL_HANDLE = "@sigma.mazino2d";
 const EDUCATION = "27";
-// Each season gets a playlist, "<series> · Mùa <n>", created on first use.
-const SERIES: Record<string, string> = { ds: "Data Science ở Sigma Bank" };
 
 const root = path.resolve(import.meta.dirname, "..");
 const id = process.argv[2];
@@ -49,12 +48,12 @@ const api = async <T>(url: string, init: RequestInit = {}): Promise<{ data: T; r
   return { data: (text ? JSON.parse(text) : {}) as T, response };
 };
 
-const description = episode.disclaimer ? `${youtube.description.trim()}\n\n${DISCLAIMER}` : youtube.description.trim();
+const description = [youtube.description.trim(), ...(episode.disclaimer ? [DISCLAIMER] : []), hashtags(episode, "youtube")].join("\n\n");
 const metadata = {
   snippet: {
     title: youtube.title,
     description,
-    tags: youtube.tags,
+    tags: [...new Set([...youtube.tags, ...episode.tags, "data science"])],
     categoryId: EDUCATION,
     defaultLanguage: "vi",
     defaultAudioLanguage: "vi",
@@ -133,12 +132,10 @@ if (existsSync(cover)) {
   }
 }
 
-// The season's playlist, so viewers find the next episode. A failure here is
-// a warning: the Short itself is up.
-const season = Number(id.match(/-s(\d+)e/)?.[1]);
-const series = SERIES[episode.topic];
-if (series && season) {
-  const title = `${series} · Mùa ${season}`;
+// The category's playlist, so viewers find more on the same subject. A
+// failure here is a warning: the Short itself is up.
+{
+  const title = CATEGORIES[episode.category].playlist;
   try {
     const { data: lists } = await api<{ items?: { id: string; snippet: { title: string } }[] }>(
       "https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50",

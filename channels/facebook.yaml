@@ -4,7 +4,7 @@
 # Only the fields set here are changed. The social links (YouTube) cannot be set through the API; edit them on Facebook.
 
 # The bio (Intro), at most 101 characters.
-about: "Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank."
+about: "Data science thú vị, kể bằng chuyện ngắn."
 # The website link.
 website: "https://github.com/mazino2d/sigma-studio"
 # Contact email(s).

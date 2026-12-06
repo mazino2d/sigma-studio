@@ -25,7 +25,7 @@ Each step is cached by content hash, so changing one line rebuilds only what dep
 
 Each episode is a vertical video of about a minute, narrated in Vietnamese and covering one idea.
 
-Every episode is set at **Sigma Bank**, a fictional digital bank. Its customers, data and visuals carry over from one episode to the next.
+Every video tells one surprising piece of data science as a standalone story, picked from the [idea pool](docs/ideas.md). Videos carry no number, so they can be posted and taken down in any order.
 
 | Series | |
 | --- | --- |
@@ -45,6 +45,7 @@ Every episode is set at **Sigma Bank**, a fictional digital bank. Its customers,
 
 - [Pipeline](docs/pipeline.md): running it locally, and how a script becomes a video
 - [CI](docs/ci.md): the workflows and render times
-- [Universe](docs/universe.md): Sigma Bank, its rules and its characters
+- [Idea pool](docs/ideas.md): ideas waiting to become videos, with their tags
+- [Cast](docs/cast.md): ground rules and the drawn characters
 - Publishing setup: [YouTube](docs/youtube.md), [Facebook](docs/facebook.md)
 - [Privacy policy](docs/privacy.md) and [terms of service](docs/terms.md)

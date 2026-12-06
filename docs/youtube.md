@@ -19,7 +19,7 @@ Episodes go to the **Sigma Studio** channel (`@sigma.mazino2d`) as Shorts, from 
 2. **Client.** *Clients* → *Create client* → *Desktop app*, name `sigma-studio-cli` → *Download JSON*.
 3. **Refresh token.** `npm run -s youtube:auth -- ~/Downloads/client_secret_….json`. In the browser pick the **Sigma Studio** channel, accept the unverified-app warning (*Advanced* → *Go to Sigma Studio Publisher*), allow both permissions. The script prints which channel it got, then the line for the next step.
 4. **Store it.** In everything-as-code, `make secrets-edit STACK=terraform/github`, add the printed line, save, and apply `terraform/github` (a PR, or re-run the last apply). Then delete the downloaded client file and clear the terminal.
-5. **Release.** Push an episode tag, for example `git tag ds-s01e01 && git push origin ds-s01e01`.
+5. **Release.** Push an episode tag, for example `git tag bayes-fraud-alert && git push origin bayes-fraud-alert`.
 
 ## Channel settings as code
 

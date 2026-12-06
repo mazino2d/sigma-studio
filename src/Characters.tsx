@@ -3,8 +3,9 @@ import { colors } from "./theme";
 
 export type Character = "binh" | "cuong" | "sep" | "an" | "dung" | "phat";
 
-// The recurring Sigma Bank customers and staff (docs/universe.md), drawn as
-// simple flat portraits on their own colour.
+// The cast (docs/cast.md), drawn as simple flat portraits on their own
+// colour. Roles below are only what the drawings suggest; each script casts
+// them as its story needs.
 const portraits: Record<Character, { background: string; art: ReactNode }> = {
   // Chị Bình: runs an online shop. Bun, rosy cheeks, a shopping bag.
   binh: {

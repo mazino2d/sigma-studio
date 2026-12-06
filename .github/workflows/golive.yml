@@ -34,7 +34,7 @@ jobs:
       - name: Dispatch episodes with something due
         run: |
           now=$(date -u +%s)
-          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '.[].tagName' | grep -E '^[a-z]+-s[0-9]{2}e[0-9]{2}$'); do
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '.[].tagName'); do
             assets=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')
             has() { grep -qx "$1" <<< "$assets"; }
             pending=false
