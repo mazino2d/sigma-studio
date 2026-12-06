@@ -4,6 +4,8 @@ import type { Shot } from "../schema";
 import { Avatar, type Character } from "../Characters";
 import { IconTile, type Icon } from "../Icons";
 import { box, colors } from "../theme";
+import { Fork, Lines, Scatter } from "./Causal";
+import { Countdown, Follow, Shout } from "./Moments";
 import { Days, Dots, Meter, Versus } from "./Charts";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -479,5 +481,17 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Dots shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "meter":
       return <Meter shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "lines":
+      return <Lines shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "scatter":
+      return <Scatter shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "fork":
+      return <Fork shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "shout":
+      return <Shout shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "countdown":
+      return <Countdown shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "follow":
+      return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
 };
