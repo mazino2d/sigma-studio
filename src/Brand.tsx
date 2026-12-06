@@ -77,7 +77,7 @@ export const BrandBanner = ({ handle }: { handle: string }) => {
 
 // Facebook Page cover, 1640×624. Phones show only the middle ~1110 px, so the
 // text stays there; the icons only show on desktop.
-export const BrandCover = () => {
+export const BrandCover = ({ handle }: { handle: string }) => {
   const decorations: { icon: Icon; x: number; y: number; r: number }[] = [
     { icon: "credit-score", x: 150, y: 190, r: -8 },
     { icon: "ab-test", x: 140, y: 450, r: 6 },
@@ -102,10 +102,11 @@ export const BrandCover = () => {
             <span style={{ ...box(s, 0), border: `${10 * s}px solid ${colors.ink}`, background: colors.main, borderRadius: 22 * s, padding: `0 ${24 * s}px` }}>STUDIO</span>
           </div>
           <div style={{ fontSize: 46 * s, fontWeight: 800, whiteSpace: "nowrap" }}>Data science thú vị, kể bằng chuyện ngắn</div>
-          <div style={{ display: "flex" }}>
+          <div style={{ display: "flex", gap: 20 * s }}>
             <span style={{ ...box(s, 8 * s), background: colors.orange, fontSize: 36 * s, fontWeight: 900, padding: `${6 * s}px ${22 * s}px`, transform: "rotate(-2deg)" }}>
               Hiểu trong 1 phút
             </span>
+            <span style={{ ...box(s, 8 * s), background: colors.white, fontSize: 36 * s, fontWeight: 900, padding: `${6 * s}px ${22 * s}px` }}>{handle}</span>
           </div>
         </div>
       </div>

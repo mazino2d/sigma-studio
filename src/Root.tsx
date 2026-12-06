@@ -28,7 +28,7 @@ export const Root = () => (
   <>
     <Still id="brand-avatar" component={BrandAvatar} width={800} height={800} />
     <Still id="brand-banner" component={BrandBanner} width={2560} height={1440} defaultProps={{ handle: "@sigma.mazino2d" }} />
-    <Still id="brand-cover" component={BrandCover} width={1640} height={624} />
+    <Still id="brand-cover" component={BrandCover} width={1640} height={624} defaultProps={{ handle: "@sigma.mazino2d" }} />
     {builtEpisodes.map((id) => (
       <Still key={`${id}-cover`} id={`${id}-cover`} component={Cover} width={1080} height={1920} defaultProps={{ id, timeline: null }} calculateMetadata={loadTimeline} />
     ))}
