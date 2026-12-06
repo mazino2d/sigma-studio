@@ -186,6 +186,29 @@ jobs:
       - if: steps.done.outputs.skip != 'true'
         run: gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook.json"
 
+  # Release notes: title, description, when it goes live and links to the
+  # posts, once the publishing jobs are done (whatever their result).
+  notes:
+    needs: [release, youtube, facebook, tiktok]
+    if: ${{ always() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p '*.json' -D "out/$ID" || true
+          npm run -s release-notes -- "$ID" > notes.md
+          gh release edit "$ID" -R "$GITHUB_REPOSITORY" --notes-file notes.md
+
   tiktok:
     needs: release
     runs-on: ubuntu-latest

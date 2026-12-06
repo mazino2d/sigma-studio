@@ -45,14 +45,27 @@ const { data: pages } = await get<{ data: { id: string; name: string; access_tok
   access_token: longLived,
   fields: "id,name,access_token,tasks",
 });
-const page = pages.find((p) => p.name === PAGE_NAME);
+let page: { id: string; name: string; access_token: string } | undefined = pages.find((p) => p.name === PAGE_NAME);
+// Some Pages (new Pages experience) are missing from /me/accounts; the sign-in
+// still names them as targets of its permissions, so ask for those directly.
+if (!page) {
+  const { data: granted } = await get<{ data: { granular_scopes?: { scope: string; target_ids?: string[] }[] } }>("/debug_token", {
+    input_token: longLived,
+    access_token: `${appId}|${appSecret}`,
+  });
+  const ids = [...new Set((granted.granular_scopes ?? []).flatMap((g) => g.target_ids ?? []))];
+  for (const id of ids) {
+    const candidate = await get<{ id: string; name: string; access_token?: string }>(`/${id}`, { access_token: longLived, fields: "id,name,access_token" });
+    if (candidate.name === PAGE_NAME && candidate.access_token) page = { id: candidate.id, name: candidate.name, access_token: candidate.access_token };
+  }
+}
 if (!page) throw new Error(`No Page named ${PAGE_NAME}; the token sees: ${pages.map((p) => p.name).join(", ") || "none"}`);
 
 const { data: debug } = await get<{ data: { expires_at: number; scopes: string[] } }>("/debug_token", {
   input_token: page.access_token,
   access_token: `${appId}|${appSecret}`,
 });
-const missing = ["pages_manage_posts", "pages_read_engagement", "pages_show_list"].filter((s) => !debug.scopes.includes(s));
+const missing = ["pages_manage_posts", "pages_manage_engagement", "pages_manage_metadata", "pages_read_engagement", "pages_show_list"].filter((s) => !debug.scopes.includes(s));
 if (missing.length) throw new Error(`The token lacks ${missing.join(", ")}; add them in the Graph API Explorer and retry`);
 console.error(`Page: ${page.name} (${page.id}), token ${debug.expires_at === 0 ? "never expires" : `expires ${new Date(debug.expires_at * 1000).toISOString()}`}`);
 

@@ -30,7 +30,7 @@ Narration and word timings are cached in `.cache/` by content hash. Only scenes 
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | Copy comes from `<id>.publish.yaml`. The release posts a YouTube Short and a Facebook Reel. On TikTok it leaves a draft in the account's inbox, which the owner posts from the app ([why](tiktok.md)) |
+| Publishing | Copy comes from `<id>.publish.yaml`. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its season's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. On TikTok it leaves a draft in the account's inbox, which the owner posts from the app ([why](tiktok.md)) |
 
 ## How a script drives the video
 

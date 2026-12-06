@@ -11,10 +11,13 @@ import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { publishTime, vietnamTime } from "./lib/schedule";
 
 // Refuse to upload anywhere else, e.g. if the wrong account was signed in.
 const CHANNEL_HANDLE = "@sigma.mazino2d";
 const EDUCATION = "27";
+// Each season gets a playlist, "<series> · Mùa <n>", created on first use.
+const SERIES: Record<string, string> = { ds: "Data Science ở Sigma Bank" };
 
 const root = path.resolve(import.meta.dirname, "..");
 const id = process.argv[2];
@@ -29,7 +32,10 @@ const find = (name: string) => {
   return path.join(root, "episodes", hit);
 };
 const episode = episodeSchema.parse(parse(readFileSync(find(`${id}.yaml`), "utf8")));
-const { youtube } = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const publish = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const { youtube } = publish;
+// A public Short is uploaded private and goes public at the scheduled time.
+const publishAt = youtube.privacy === "public" ? publishTime(publish.schedule) : null;
 const video = path.join(root, "out", id, `${id}-portrait.mp4`);
 const captions = path.join(root, "out", id, `${id}.srt`);
 const cover = path.join(root, "out", id, `${id}-cover.jpg`);
@@ -53,7 +59,9 @@ const metadata = {
     defaultLanguage: "vi",
     defaultAudioLanguage: "vi",
   },
-  status: { privacyStatus: youtube.privacy, selfDeclaredMadeForKids: false },
+  status: publishAt
+    ? { privacyStatus: "private", publishAt: publishAt.toISOString(), selfDeclaredMadeForKids: false }
+    : { privacyStatus: youtube.privacy, selfDeclaredMadeForKids: false },
 };
 if (process.argv.includes("--dry-run")) {
   console.log(JSON.stringify(metadata, null, 2));
@@ -89,7 +97,7 @@ const { data: uploaded } = await api<{ id: string; status: { privacyStatus: stri
   headers: { "Content-Type": "video/mp4" },
   body: readFileSync(video),
 });
-console.log(`Uploaded https://youtube.com/shorts/${uploaded.id} (${uploaded.status.privacyStatus})`);
+console.log(`Uploaded https://youtube.com/shorts/${uploaded.id} (${publishAt ? `goes public at ${vietnamTime(publishAt)}` : uploaded.status.privacyStatus})`);
 
 // Captions, as a Vietnamese track.
 const boundary = `sigma${Date.now()}`;
@@ -125,7 +133,47 @@ if (existsSync(cover)) {
   }
 }
 
+// The season's playlist, so viewers find the next episode. A failure here is
+// a warning: the Short itself is up.
+const season = Number(id.match(/-s(\d+)e/)?.[1]);
+const series = SERIES[episode.topic];
+if (series && season) {
+  const title = `${series} · Mùa ${season}`;
+  try {
+    const { data: lists } = await api<{ items?: { id: string; snippet: { title: string } }[] }>(
+      "https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50",
+    );
+    let playlistId = lists.items?.find((p) => p.snippet.title === title)?.id;
+    if (!playlistId) {
+      const { data: created } = await api<{ id: string }>("https://www.googleapis.com/youtube/v3/playlists?part=snippet,status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ snippet: { title, defaultLanguage: "vi" }, status: { privacyStatus: "public" } }),
+      });
+      playlistId = created.id;
+      console.log(`Created playlist ${title}`);
+    }
+    await api("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ snippet: { playlistId, resourceId: { kind: "youtube#video", videoId: uploaded.id } } }),
+    });
+    console.log(`Added to playlist ${title}`);
+  } catch (error) {
+    console.log(`::warning::YouTube playlist not updated: ${(error as Error).message.slice(0, 300)}`);
+  }
+}
+
 writeFileSync(
   path.join(root, "out", id, "youtube.json"),
-  JSON.stringify({ videoId: uploaded.id, url: `https://youtube.com/shorts/${uploaded.id}`, privacy: uploaded.status.privacyStatus }, null, 2),
+  JSON.stringify(
+    {
+      videoId: uploaded.id,
+      url: `https://youtube.com/shorts/${uploaded.id}`,
+      privacy: publishAt ? "scheduled" : uploaded.status.privacyStatus,
+      publishAt: (publishAt ?? new Date()).toISOString(),
+    },
+    null,
+    2,
+  ),
 );

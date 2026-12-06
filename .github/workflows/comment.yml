@@ -1,0 +1,107 @@
+# First comments: posts each episode's `comment` (from <id>.publish.yaml)
+# under its YouTube Short and Facebook Reel once they are live. Posts are
+# scheduled, and nobody can comment before that, so this runs every evening:
+# on main, the `dispatch` job finds episodes that went live in the last three
+# days without a comment and re-runs this workflow on their tag, because only
+# episode tags may use the `youtube` and `facebook` environments.
+name: Comment
+
+on:
+  schedule:
+    - cron: "40 12 * * *" # 19:40 in Vietnam, after the default 19:30
+  workflow_dispatch:
+
+concurrency:
+  group: comment-${{ github.ref }}
+
+env:
+  ID: ${{ github.ref_name }}
+
+jobs:
+  dispatch:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # run this workflow on a tag
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch episodes due a comment
+        run: |
+          now=$(date -u +%s)
+          for tag in $(gh release list -R "$GITHUB_REPOSITORY" --limit 30 --json tagName -q '.[].tagName' | grep -E '^[a-z]+-s[0-9]{2}e[0-9]{2}$'); do
+            assets=$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')
+            due=false
+            for platform in youtube facebook; do
+              grep -qx "$platform.json" <<< "$assets" || continue
+              grep -qx "$platform-comment.json" <<< "$assets" && continue
+              at=$(gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$platform.json" -O - | jq -r '.publishAt // empty')
+              [ -n "$at" ] || continue
+              t=$(date -u -d "$at" +%s)
+              if [ "$t" -le "$now" ] && [ $((now - t)) -lt 259200 ]; then due=true; fi
+            done
+            if $due; then
+              gh workflow run comment.yml -R "$GITHUB_REPOSITORY" --ref "$tag"
+              echo "Dispatched $tag"
+            fi
+          done
+
+  youtube:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: youtube
+    permissions:
+      contents: write # attach youtube-comment.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Comment
+        run: |
+          assets=$(gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')
+          if ! grep -qx youtube.json <<< "$assets" || grep -qx youtube-comment.json <<< "$assets"; then
+            echo "Not on YouTube, or already commented"
+            exit 0
+          fi
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p youtube.json -D "out/$ID"
+          npm run comment -- "$ID" youtube
+          gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/youtube-comment.json"
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}
+
+  facebook:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: facebook
+    permissions:
+      contents: write # attach facebook-comment.json to the release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Comment
+        run: |
+          assets=$(gh release view "$ID" -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')
+          if ! grep -qx facebook.json <<< "$assets" || grep -qx facebook-comment.json <<< "$assets"; then
+            echo "Not on Facebook, or already commented"
+            exit 0
+          fi
+          gh release download "$ID" -R "$GITHUB_REPOSITORY" -p facebook.json -D "out/$ID"
+          npm run comment -- "$ID" facebook
+          gh release upload "$ID" -R "$GITHUB_REPOSITORY" "out/$ID/facebook-comment.json"
+        env:
+          FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
