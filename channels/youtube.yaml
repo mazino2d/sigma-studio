@@ -3,11 +3,12 @@
 # (npm run channel:youtube -- --dry-run shows the difference).
 # Only the fields set here are changed. The banner is brand/banner.png
 # (npm run brand), uploaded when that file changes. The name, handle, avatar
-# and links have no API; edit them in YouTube Studio.
+# and links have no API; edit them in YouTube Studio. Settings of each video
+# are in publish.defaults.yaml, not here.
 
 # The channel description, at most 1,000 characters.
 description: "Data science thú vị, kể bằng chuyện ngắn."
 country: VN
 defaultLanguage: vi
-# Search keywords, space-separated; quote multi-word ones ("data science").
-# keywords: '"data science" "khoa học dữ liệu" "học data" "thống kê"'
+# Search words for the channel, at most 500 characters in all.
+keywords: [data science, khoa học dữ liệu, thống kê, xác suất, máy học]

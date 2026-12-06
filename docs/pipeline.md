@@ -30,7 +30,7 @@ Narration and word timings are cached in `.cache/` by content hash. Only scenes 
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |
-| Publishing | Copy comes from `<id>.publish.yaml`. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its category's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. |
+| Publishing | Settings come from `<id>.publish.yaml` merged over `publish.defaults.yaml`: the title, description, `keywords` (YouTube hidden tags, and the hashtags of both posts) and `comment` are shared by both platforms; the Reel is always public, the Short follows `youtube.privacy` (default public); the `youtube:` and `facebook:` blocks hold what only one has, named as in its API. Posts go live at `schedule` (default 19:30 Vietnam time, or `now`); YouTube adds each Short to its category's playlist; `comment` is posted under the Short and the Reel once they are live. The release posts a YouTube Short and a Facebook Reel. |
 
 ## How a script drives the video
 
@@ -71,4 +71,4 @@ Platforms crop the avatar to a circle and show only the middle of the banner and
 
 ## Episode ids
 
-The id is a short English slug for the idea, for example `bayes-fraud-alert`. It is the script's file name (`episodes/<id>.yaml`) and the release tag. Videos have no number, so they can be posted and taken down in any order; each has a `category` (the header chip and its YouTube playlist) and `tags` (hashtags on every post).
+The id is a short English slug for the idea, for example `bayes-fraud-alert`. It is the script's file name (`episodes/<id>.yaml`) and the release tag. Videos have no number, so they can be posted and taken down in any order; each has a `category` (the header chip and its YouTube playlist); its keywords and hashtags are in `<id>.publish.yaml`.

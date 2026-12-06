@@ -4,11 +4,11 @@
 // Usage: npm run -s release-notes -- <id> > notes.md
 // Reads <id>.publish.yaml and, when present, out/<id>/youtube.json and
 // facebook.json (downloaded from the release by the workflow).
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { parse } from "yaml";
-import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
+import { DISCLAIMER } from "../src/schema";
 import { hashtags } from "./lib/hashtags";
+import { readEpisode, readPublish, root } from "./lib/publish";
 import { vietnamTime } from "./lib/schedule";
 
 const CHANNELS = {
@@ -16,20 +16,14 @@ const CHANNELS = {
   Facebook: "https://www.facebook.com/sigma.mazino2d",
 };
 
-const root = path.resolve(import.meta.dirname, "..");
 const id = process.argv[2];
 if (!id) {
   console.error("Usage: npm run -s release-notes -- <episode id>");
   process.exit(1);
 }
 
-const find = (name: string) => {
-  const hit = readdirSync(path.join(root, "episodes"), { recursive: true, encoding: "utf8" }).find((f) => path.basename(f) === name);
-  if (!hit) throw new Error(`No episodes/**/${name}`);
-  return path.join(root, "episodes", hit);
-};
-const episode = episodeSchema.parse(parse(readFileSync(find(`${id}.yaml`), "utf8")));
-const { youtube } = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
+const episode = readEpisode(id);
+const publish = readPublish(id);
 const posted = (name: string) => {
   const file = path.join(root, "out", id, `${name}.json`);
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { url: string; publishAt?: string }) : undefined;
@@ -44,12 +38,12 @@ const links = {
 const live = yt?.publishAt ?? fb?.publishAt;
 
 const lines = [
-  `## ${youtube.title}`,
+  `## ${publish.title}`,
   "",
-  youtube.description.trim(),
+  publish.description.trim(),
   ...(episode.disclaimer ? ["", `*${DISCLAIMER}*`] : []),
   "",
-  hashtags(episode, "youtube"),
+  hashtags(publish, "youtube"),
   "",
   `**Xem:** ${Object.entries(links).map(([name, url]) => `[${name}](${url})`).join(" · ")}`,
   ...(live ? ["", `Lên sóng lúc ${vietnamTime(new Date(live))} (giờ Việt Nam).`] : []),
