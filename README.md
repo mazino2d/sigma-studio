@@ -4,7 +4,7 @@ Short explainer videos, written as code.
 
 An episode is a YAML script in Git. A pull request is an edit, and a tag is a release. There is no timeline editor.
 
-Watch: [YouTube](https://www.youtube.com/@sigma.mazino2d) · [Facebook](https://www.facebook.com/sigma.mazino2d) · [TikTok](https://www.tiktok.com/@sigma.mazino2d)
+Watch: [YouTube](https://www.youtube.com/@sigma.mazino2d) · [Facebook](https://www.facebook.com/sigma.mazino2d) · [TikTok](https://www.tiktok.com/@sigma.mazino2d) · [Instagram](https://www.instagram.com/sigma.mazino2d)
 
 ## How it works
 
