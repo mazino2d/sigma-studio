@@ -4,7 +4,7 @@
 //
 // Usage: npm run comment -- <id> youtube|facebook [--dry-run]
 // Needs out/<id>/<platform>.json (from the release) and YOUTUBE_OAUTH or
-// FACEBOOK_PAGE. The comment workflow (.github/workflows/comment.yml) runs it
+// FACEBOOK_PAGE. The go-live workflow (.github/workflows/golive.yml) runs it
 // after the scheduled time. The APIs cannot pin a comment; pin it by hand.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

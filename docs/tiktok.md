@@ -1,8 +1,18 @@
 # TikTok
 
-Episodes go to the **Sigma Studio** TikTok account from the release workflow ([CI](ci.md)). This page is the one-time setup.
+Episodes go to the **Sigma Studio** TikTok account from the go-live workflow ([CI](ci.md)), when their YouTube Short and Facebook Reel go public. This page is the one-time setup.
 
-## Inbox only, from a sandbox
+## Posting through the website (main path)
+
+The go-live workflow posts each episode straight to the account, with its caption and cover, through TikTok Studio on the website. `scripts/publish-tiktok-web.ts` and `scripts/tiktok_web.py` drive [tiktok-uploader](https://github.com/wkaisertexas/tiktok-uploader), a headless Chromium using Playwright, signed in with the account's `sessionid` cookie (secret `TIKTOK_SESSIONID`).
+
+- **Not TikTok's API.** TikTok's terms do not allow automated access to the website, so the account takes that risk. The owner chose this for automation on 2026-12-06.
+- **Fragile.** The page changes without notice. The script patches tiktok-uploader's cover step for the current editor, and answers TikTok Studio's one-time dialogs: it turns content checks on and closes feature tours. TikTok's scheduler page was too fragile to drive, so the post goes out when the episode goes live instead of being scheduled.
+- **Falls back to the inbox.** If the website post fails, or no session is stored, the job sends the video to the inbox (below) and saves a screenshot of the failure as the `tiktok-error` artifact.
+- **Session.** Sign in to tiktok.com as the account in a private window. In DevTools, open *Application* → *Cookies*, copy `sessionid`, and close the window **without logging out**: logging out ends the session. Store the value as `sigma_studio_tiktok_sessionid` in `secrets/github.tfvars.json` and apply `terraform/github`. Do this again whenever posting falls back to the inbox with a sign-in error.
+- **Test** without posting publicly: `TIKTOK_SESSIONID=… npm run publish:tiktok-web -- <id> --private` (needs `pip install -r scripts/requirements-tiktok.txt` and `python -m playwright install chromium`). The post is visible only to the account; delete it in the app afterwards.
+
+## Inbox, from a sandbox (fallback)
 
 TikTok's Content Posting API has two modes:
 

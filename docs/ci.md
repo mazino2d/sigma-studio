@@ -25,16 +25,24 @@ git tag ds-s01e02 && git push origin ds-s01e02
 | `youtube` | Uploads it as a Short with Vietnamese captions and the cover as thumbnail | `youtube`, `YOUTUBE_OAUTH` | `youtube.json` |
 | `facebook` | Posts it as a Reel on the Page, with the cover as thumbnail | `facebook`, `FACEBOOK_PAGE` | `facebook.json` |
 | `notes` | Rewrites the release notes: title, description, go-live time, links to the posts | | |
-| `tiktok` | Sends it to the account's inbox as a draft; the caption goes in the job summary | `tiktok`, `TIKTOK_OAUTH` | `tiktok.json` |
+| `golive` | Runs the go-live workflow on the tag (below), for `schedule: now` | | |
 
-- **Scheduled.** The Short and the Reel are uploaded straight away but go live at `schedule` in `<id>.publish.yaml` (default 19:30 Vietnam time). The TikTok summary gives the same time for posting from the inbox.
+- **Scheduled.** The Short and the Reel are uploaded straight away but go live at `schedule` in `<id>.publish.yaml` (default 19:30 Vietnam time). TikTok and the first comments follow when they go live (below).
 - **Re-runs skip platforms already done.** A platform whose JSON file is already on the release is skipped. To post again, delete the post and that asset, then re-run the workflow.
 - **Who can deploy:** only episode tags can deploy to the three environments, and only repo admins can push episode tags. All of this is managed in everything-as-code (`terraform/github`).
 - **Setup:** [YouTube](youtube.md), [Facebook](facebook.md), [TikTok](tiktok.md).
 
-## Comment: `.github/workflows/comment.yml`
+## Go live: `.github/workflows/golive.yml`
 
-Nobody can comment on a post before it is live, so this runs every evening at 19:40 Vietnam time. On `main`, it finds episodes that went live in the last three days with no comment yet. It re-runs itself on their tags, because only episode tags may use the `youtube` and `facebook` environments. There it posts `comment` from `<id>.publish.yaml` and attaches `youtube-comment.json` and `facebook-comment.json`. The APIs cannot pin a comment, so pin it by hand. Commenting on Facebook needs `pages_manage_engagement` on the Page token ([Facebook](facebook.md)).
+This workflow does what has to wait until the Short and the Reel are public. It runs every evening at 19:33 Vietnam time. On `main`, it finds episodes that went live in the last three days with something still to do, and re-runs itself on their tags, because only episode tags may use the publishing environments. The release workflow also runs it on the tag, which covers `schedule: now`.
+
+| Job | Does | Environment, secret | Attaches |
+| --- | --- | --- | --- |
+| `tiktok` | Posts the video and cover through TikTok's website (`TIKTOK_SESSIONID`). If that fails, or no session is stored, it sends the video to the inbox instead (`TIKTOK_OAUTH`), and the caption goes in the job summary | `tiktok` | `tiktok.json`, plus a screenshot artifact on failure |
+| `youtube-comment` | Posts `comment` from `<id>.publish.yaml` under the Short | `youtube`, `YOUTUBE_OAUTH` | `youtube-comment.json` |
+| `facebook-comment` | The same under the Reel (needs `pages_manage_engagement`, [Facebook](facebook.md)) | `facebook`, `FACEBOOK_PAGE` | `facebook-comment.json` |
+
+The APIs cannot pin a comment, so pin it by hand.
 
 ## Render times
 

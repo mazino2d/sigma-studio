@@ -155,7 +155,7 @@ export const publishSchema = z.object({
     .regex(/^(now|([01]\d|2[0-3]):[0-5]\d)$/)
     .default("19:30"),
   // First comment under the Short and the Reel, posted once they are live
-  // (.github/workflows/comment.yml). Pin it by hand.
+  // (.github/workflows/golive.yml). Pin it by hand.
   comment: z.string().max(1000).optional(),
 });
 export type Publish = z.infer<typeof publishSchema>;

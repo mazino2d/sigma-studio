@@ -14,7 +14,6 @@ import { appendFileSync, readdirSync, readFileSync, statSync, writeFileSync } fr
 import path from "node:path";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
-import { publishTime, vietnamTime } from "./lib/schedule";
 
 const API = "https://open.tiktokapis.com/v2";
 // Refuse to post anywhere else, e.g. if the wrong account was signed in.
@@ -130,6 +129,6 @@ console.log(direct ? "Posted to TikTok" : "Sent to the TikTok inbox: open TikTok
 // Inbox uploads cannot carry a caption, so put it on the run's page, where it
 // is easy to copy from a phone (GitHub app or browser).
 if (!direct && process.env.GITHUB_STEP_SUMMARY) {
-  appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## TikTok: ${id} is in the inbox\n\nOpen TikTok, tap the notification from Sigma Studio Publish, paste this caption and post${(() => { const at = publishTime(publish.schedule); return at ? ` at ${vietnamTime(at)}, when YouTube and Facebook go live` : ""; })()}. For the cover, pick a frame, or save \`${id}-cover.jpg\` from the release to the phone first.\n\n\`\`\`text\n${caption}\n\`\`\`\n`);
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## TikTok: ${id} is in the inbox\n\nOpen TikTok, tap the notification from Sigma Studio Publish, paste this caption and post. For the cover, pick a frame, or save \`${id}-cover.jpg\` from the release to the phone first.\n\n\`\`\`text\n${caption}\n\`\`\`\n`);
 }
 writeFileSync(path.join(root, "out", id, "tiktok.json"), JSON.stringify({ publishId: init.publish_id, mode: direct ? "direct" : "inbox", caption }, null, 2));
