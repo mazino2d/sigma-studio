@@ -1,0 +1,179 @@
+id: ice-cream-drowning
+title: "Cấm bán kem để hết chết đuối?"
+category: causality
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation
+  - https://en.wikipedia.org/wiki/Confounding
+cover:
+  text: "Cấm *kem* | để hết *chết đuối*?"
+  sub: "Đi cùng nhau ≠ gây ra nhau"
+  icon: ice-cream
+  characters: [sep, an]
+scenes:
+  - id: hook
+    beat: hook
+    visual: "The town chief shouts CẤM BÁN KEM! under an ice cream; on 'đập bàn' the picture shakes with a RẦM! burst; then his reason as a card"
+    shots:
+      - type: shout
+        character: sep
+        label: "Trưởng thị trấn"
+        text: "CẤM BÁN KEM!"
+        icon: ice-cream
+        slam_at: "đập bàn"
+      - type: cards
+        at: "Lý do"
+        items:
+          - label: "Trưởng thị trấn"
+            text: "Kem bán càng chạy, chết đuối càng nhiều!"
+            character: sep
+    mascot:
+      - mood: surprised
+    narration: >-
+      Từ mai, *cấm bán kem*! | Ông trưởng thị trấn biển đập bàn. |
+      Lý do? Kem bán càng chạy, | người *chết đuối* càng nhiều.
+  - id: situation
+    beat: situation
+    visual: "Twelve months: the ice cream line on top and the drowning line below rise together in summer, their peak month lit; An the lifeguard shakes his head; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: lines
+        stacked: true
+        highlight: { index: 6, at: "vụ đuối nước" }
+        labels: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"]
+        series:
+          - label: "Kem bán ra"
+            icon: ice-cream
+            values: [20, 22, 30, 45, 60, 72, 76, 70, 50, 35, 25, 21]
+            at: "tháng nào kem"
+          - label: "Đuối nước"
+            icon: swim
+            values: [1, 1, 2, 4, 6, 8, 9, 8, 5, 3, 2, 1]
+            at: "tháng đó cũng lắm"
+        weight: 2
+      - type: cards
+        at: "An, anh cứu hộ"
+        items:
+          - label: "An, cứu hộ"
+            text: "Lắc đầu..."
+            character: an
+      - type: countdown
+        at: "Còn bạn"
+        question: "Cấm kem có cứu được ai?"
+        options: ["Có", "Không"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: curious
+    narration: >-
+      Nhìn biểu đồ là thấy: | tháng nào kem bán nhiều, | tháng đó cũng lắm vụ đuối nước. |
+      An, anh cứu hộ, lắc đầu. | Còn bạn thấy sao: | cấm kem có cứu được ai không?
+  - id: concept
+    beat: concept
+    visual: "A dot per day, ice creams sold against drownings, rising diagonally; coloured by temperature (cool, warm, hot); only the hot days stay and their own line is flat. Then the sun appears above with arrows to ice cream and to swimming, and the dashed link between them is crossed out; the term with 'confounder' under it"
+    shots:
+      - type: scatter
+        x_label: "Kem bán ra"
+        y_label: "Đuối nước"
+        groups:
+          - { label: "Mát", color: sky }
+          - { label: "Ấm", color: main }
+          - { label: "Nóng", color: orange }
+        points:
+          - [10, 1, 0]
+          - [13, 0, 0]
+          - [16, 2, 0]
+          - [19, 1, 0]
+          - [22, 1, 0]
+          - [25, 2, 0]
+          - [28, 0, 0]
+          - [36, 4, 1]
+          - [39, 3, 1]
+          - [42, 5, 1]
+          - [45, 4, 1]
+          - [48, 4, 1]
+          - [51, 5, 1]
+          - [54, 3, 1]
+          - [62, 7, 2]
+          - [66, 6, 2]
+          - [70, 8, 2]
+          - [74, 7, 2]
+          - [78, 7, 2]
+          - [82, 8, 2]
+          - [86, 6, 2]
+        trend_at: "An chia"
+        group_at: "nhiệt độ"
+        focus: { group: 2, at: "nóng ngang nhau" }
+        groups_trend_at: "Lúc này"
+        group_icon: thermometer
+        weight: 2
+      - type: fork
+        at: "Thủ phạm"
+        cause: { text: "Trời nắng", icon: sun, sub: "biến ẩn · confounder", at: "cái nắng" }
+        effects:
+          - { text: "Ăn kem", icon: ice-cream }
+          - { text: "Đi bơi", icon: swim }
+        weight: 2
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "gần như không đổi"
+        big: true
+      - mood: aha
+        at: "Thủ phạm"
+        big: true
+    narration: >-
+      An chia các ngày theo *nhiệt độ*, | chỉ so những ngày nóng ngang nhau. |
+      Lúc này, kem bán nhiều hay ít, | số vụ đuối nước *gần như không đổi*. |
+      Thủ phạm là *cái nắng*. | Trời nóng, người ta vừa ăn kem, | vừa kéo nhau ra biển bơi. |
+      *Kẻ thứ ba* đứng sau cả hai, | dân data gọi là *biến ẩn*.
+  - id: joke
+    beat: takeaway
+    visual: "The chief nods, then shouts a new order under the sun, which gets a red 'no' stamp; Sigma laughs, the picture held a beat"
+    shots:
+      - type: cards
+        items:
+          - label: "Trưởng thị trấn"
+            text: "Ừm... ra là vậy."
+            character: sep
+      - type: shout
+        at: "cấm trời"
+        character: sep
+        label: "Lệnh mới"
+        text: "CẤM TRỜI NẮNG!"
+        icon: sun
+        ban_at: "nắng"
+    mascot:
+      - mood: happy
+      - mood: laugh
+        at: "cấm trời"
+        big: true
+    hold: 1.2
+    narration: >-
+      Ông trưởng thị trấn gật gù, | rồi ra lệnh mới: *cấm trời nắng*.
+  - id: takeaway
+    beat: takeaway
+    visual: "The line to remember, big: the sun two-timing both"
+    shots:
+      - type: headline
+        text: "Cái nắng bắt cá hai tay"
+        sub: "Kem với đuối nước không phải một cặp"
+        icon: sun
+    mascot:
+      - mood: happy
+    narration: >-
+      Vậy nên nhớ là: | hai đứa hay đi cùng nhau, | chưa chắc đã *yêu nhau*. | Coi chừng có *người thứ ba* đó nha!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Thấy hay thì *theo dõi Sigma* nhé, | mỗi video, hiểu data trong một phút!
