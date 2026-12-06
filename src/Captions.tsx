@@ -23,8 +23,8 @@ export const Captions = ({ words, unit }: { words: Word[]; unit: number }) => {
         style={{
           ...box(unit, 10),
           background: colors.white,
-          padding: `${18 * unit}px ${30 * unit}px`,
-          fontSize: 54 * unit,
+          padding: `${14 * unit}px ${28 * unit}px`,
+          fontSize: 50 * unit,
           fontWeight: 900,
           lineHeight: 1.25,
           textAlign: "center",

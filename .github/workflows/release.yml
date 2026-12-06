@@ -73,7 +73,7 @@ jobs:
 
       - name: Create or update the release
         run: |
-          files=(out/"$ID"-portrait.mp4 out/"$ID".srt)
+          files=(out/"$ID"-portrait.mp4 out/"$ID".srt out/"$ID"-cover.jpg)
           if gh release view "$ID" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             gh release upload "$ID" -R "$GITHUB_REPOSITORY" --clobber "${files[@]}"
           else

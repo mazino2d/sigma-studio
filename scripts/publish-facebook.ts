@@ -7,7 +7,7 @@
 // <id>.publish.yaml, and FACEBOOK_PAGE: the JSON from `npm run facebook:auth`
 // (the release workflow gets it from the `facebook` environment).
 // Reels take no caption file: the portrait video has its captions burnt in.
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import { DISCLAIMER, episodeSchema, publishSchema } from "../src/schema";
@@ -87,6 +87,18 @@ for (let i = 0; ; i++) {
   if (phase === "complete") break;
   if (i === 60) throw new Error(`Still processing after 10 minutes: ${JSON.stringify(status)}`);
   await new Promise((r) => setTimeout(r, 10_000));
+}
+
+// The thumbnail. Not every Reel accepts a custom one through the API, so a
+// refusal is a warning, not a failed release.
+const cover = path.join(root, "out", id, `${id}-cover.jpg`);
+if (existsSync(cover)) {
+  const form = new FormData();
+  form.append("source", new Blob([readFileSync(cover)], { type: "image/jpeg" }), "cover.jpg");
+  form.append("is_preferred", "true");
+  const response = await fetch(`${GRAPH}/${videoId}/thumbnails?access_token=${encodeURIComponent(page.page_token)}`, { method: "POST", body: form });
+  if (response.ok) console.log("Thumbnail set");
+  else console.log(`::warning::Facebook thumbnail not set: ${response.status} ${(await response.text()).slice(0, 300)}`);
 }
 
 const url = `https://www.facebook.com/reel/${videoId}`;

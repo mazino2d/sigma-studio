@@ -39,7 +39,7 @@ const when = (cue: Cue, at: string | undefined, index: number, count: number, du
 
 const Centre = ({ children, unit, gap = 28 }: { children: ReactNode; unit: number; gap?: number }) => (
   <AbsoluteFill
-    style={{ alignItems: "center", justifyContent: "center", padding: `0 ${80 * unit}px`, gap: gap * unit, flexDirection: "column" }}
+    style={{ alignItems: "center", justifyContent: "center", padding: `0 ${40 * unit}px`, gap: gap * unit, flexDirection: "column" }}
   >
     {children}
   </AbsoluteFill>
@@ -172,7 +172,7 @@ const Box = ({ text, icon, delay, unit }: { text: string; icon?: Icon; delay: nu
         gap: 30 * unit,
         background: colors.white,
         padding: `${18 * unit}px ${26 * unit}px`,
-        fontSize: 54 * unit,
+        fontSize: 50 * unit,
         fontWeight: 900,
       }}
     >
@@ -391,7 +391,7 @@ const Values = ({ shot, durationInFrames, unit, cue }: Props<"values">) => {
                     {item.label.split(" ").pop()!.charAt(0)}
                   </div>
                 )}
-                <div style={{ fontSize: 28 * unit, fontWeight: 800, whiteSpace: "nowrap" }}>{item.label}</div>
+                <div style={{ fontSize: 28 * unit, fontWeight: 800, lineHeight: 1.05, textAlign: "center" }}>{item.label}</div>
               </div>
               {shot.grow && <Sfx name={item.value === max ? "whoosh" : "pop"} delay={growAt} volume={item.value === max ? 0.5 : 0.25} />}
             </div>

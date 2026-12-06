@@ -89,6 +89,7 @@ jobs:
           path: |
             out/**/*-preview.mp4
             out/**/*.srt
+            out/**/*-cover.jpg
           retention-days: 14
 
   gate:

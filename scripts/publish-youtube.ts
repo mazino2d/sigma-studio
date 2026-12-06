@@ -6,7 +6,7 @@
 // Needs out/<id>/<id>-portrait.mp4 and .srt (npm run render), the episode's
 // <id>.publish.yaml, and YOUTUBE_OAUTH: the JSON from `npm run youtube:auth`
 // (the release workflow gets it from the `youtube` environment).
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
 import { parse } from "yaml";
@@ -32,6 +32,7 @@ const episode = episodeSchema.parse(parse(readFileSync(find(`${id}.yaml`), "utf8
 const { youtube } = publishSchema.parse(parse(readFileSync(find(`${id}.publish.yaml`), "utf8")));
 const video = path.join(root, "out", id, `${id}-portrait.mp4`);
 const captions = path.join(root, "out", id, `${id}.srt`);
+const cover = path.join(root, "out", id, `${id}-cover.jpg`);
 
 
 const api = async <T>(url: string, init: RequestInit = {}): Promise<{ data: T; response: Response }> => {
@@ -107,6 +108,22 @@ await api("https://www.googleapis.com/upload/youtube/v3/captions?uploadType=mult
   body,
 });
 console.log("Captions uploaded");
+
+// The thumbnail. YouTube allows custom thumbnails only on channels verified by
+// phone, and Shorts feeds may still show a frame of the video, so a refusal is
+// a warning, not a failed release.
+if (existsSync(cover)) {
+  try {
+    await api(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${uploaded.id}`, {
+      method: "POST",
+      headers: { "Content-Type": "image/jpeg" },
+      body: readFileSync(cover),
+    });
+    console.log("Thumbnail set");
+  } catch (error) {
+    console.log(`::warning::YouTube thumbnail not set: ${(error as Error).message.slice(0, 300)}`);
+  }
+}
 
 writeFileSync(
   path.join(root, "out", id, "youtube.json"),

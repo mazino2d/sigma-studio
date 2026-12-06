@@ -11,6 +11,10 @@ sources: []
 # seven terms into 71 s and lost viewers who don't work with data. This one is
 # a gentle tour: what the job is, three everyday questions, how the work goes.
 # No trap beat, no "model", one English term (data scientist).
+cover:
+  text: "Data scientist | ở ngân hàng | *làm gì?*"
+  icon: credit-score
+  characters: [binh]
 scenes:
   - id: hook
     beat: hook
