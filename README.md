@@ -4,6 +4,8 @@ Short explainer videos, written as code.
 
 No timeline editor. No dragging clips around. An episode is a script in Git; a pull request is an edit; a tag is a release.
 
+Watch: [YouTube](https://www.youtube.com/@sigma.mazino2d) · [Facebook](https://www.facebook.com/sigma.mazino2d) · [TikTok](https://www.tiktok.com/@sigma.mazino2d)
+
 ---
 
 ## How it works
