@@ -1,0 +1,27 @@
+# Publishing copy for ds-s01e02 (schema: publishSchema in src/schema.ts).
+youtube:
+  title: "Số dư trung bình 500 triệu, nhưng đa số chỉ có vài triệu?"
+  description: |-
+    Một người có vài tỷ là đủ kéo số trung bình lên trời. Trung vị, tức người đứng giữa khi xếp từ ít đến nhiều, mới nói đúng về đa số.
+
+    Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó.
+
+    #datascience #hocdata #thongke #shorts
+  tags: [data science, thống kê, trung bình, trung vị, mean, median, học data]
+  privacy: public
+facebook:
+  description: |-
+    Số dư trung bình 500 triệu, nhưng đa số chỉ có vài triệu? 🤔
+
+    Một người có vài tỷ là đủ kéo số trung bình lên trời. Trung vị, tức người đứng giữa khi xếp từ ít đến nhiều, mới nói đúng về đa số.
+
+    Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó.
+
+    #datascience #hocdata #thongke #reels
+tiktok:
+  caption: |-
+    Số dư trung bình 500 triệu, nhưng đa số chỉ có vài triệu? 🤔
+
+    Một người có vài tỷ là đủ kéo số trung bình lên trời. Lần sau nghe "trung bình", hỏi thêm: người đứng giữa có bao nhiêu?
+
+    #datascience #hocdata #thongke #learnontiktok #sigmastudio

@@ -296,6 +296,166 @@ const Legend = ({ text, highlight, index, delay, unit }: { text: string; highlig
   );
 };
 
+// One bar per person, to true scale. Optional steps, each at its cue: bars
+// level out to the mean and back, a dashed mean line draws across, the people
+// sort from least to most, and the one in the middle lights up.
+const Values = ({ shot, durationInFrames, unit, cue }: Props<"values">) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const n = shot.items.length;
+  const max = Math.max(...shot.items.map((item) => item.value));
+  const mean = shot.items.reduce((sum, item) => sum + item.value, 0) / n;
+  const ranks = shot.items.map((item, i) => shot.items.filter((o, j) => o.value < item.value || (o.value === item.value && j < i)).length);
+  const middle = ranks.indexOf(Math.floor(n / 2));
+  const springAt = (at: number | undefined, config = { damping: 14, stiffness: 120 }) =>
+    at === undefined ? 0 : spring({ frame: frame - at, fps, config });
+  // A cue that is set but not found in the narration still runs, at the start.
+  const step = (phrase: string | undefined, given: boolean) => (given ? (cue(phrase) ?? 0) : undefined);
+
+  const evenAt = step(shot.even_at, shot.even_at !== undefined);
+  const backAt = step(shot.back_at, shot.back_at !== undefined);
+  const meanAt = step(shot.mean?.at, shot.mean !== undefined);
+  const sortAt = step(shot.sort_at, shot.sort_at !== undefined);
+  const medianAt = step(shot.median?.at, shot.median !== undefined);
+  const even = springAt(evenAt, { damping: 12, stiffness: 90 }) - springAt(backAt, { damping: 10, stiffness: 90 });
+  const sort = shot.sorted ? 1 : springAt(sortAt, { damping: 15, stiffness: 80 });
+  const line = meanAt === undefined ? 0 : interpolate(frame, [meanAt, meanAt + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const lit = springAt(medianAt, { damping: 8, stiffness: 160 });
+
+  const chartH = 430 * unit;
+  const slot = 100 / n;
+  const height = (value: number) => Math.max(8 * unit, (value / max) * chartH);
+  const meanH = height(mean);
+  // The mean's tag sits on the side away from the tallest bar.
+  const maxIndex = shot.items.findIndex((item) => item.value === max);
+  const tagLeft = interpolate(sort, [0, 1], [maxIndex, ranks[maxIndex]!]) >= n / 2;
+
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: `0 ${70 * unit}px` }}>
+      <div style={{ position: "relative", width: "100%", height: chartH + 230 * unit }}>
+        {/* baseline */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 60 * unit + chartH, height: 8 * unit, borderRadius: 4 * unit, background: colors.ink }} />
+        {shot.items.map((item, i) => {
+          const growAt = shot.grow ? when(cue, item.at, i, n, durationInFrames * 0.5) : -1000;
+          const g = spring({ frame: frame - growAt, fps, config: { damping: item.value === max ? 9 : 12, stiffness: item.value === max ? 70 : 140 } });
+          const h = interpolate(even, [0, 1], [height(item.value), meanH]) * g;
+          const x = interpolate(sort, [0, 1], [i, ranks[i]!]) * slot;
+          // While sorting, people who move right hop over the others instead of
+          // walking through them.
+          // The tallest bar only hops a little, so it stays below the header.
+          const hop = ranks[i]! > i ? -Math.sin(Math.min(1, Math.max(0, sort)) * Math.PI) * (item.value === max ? 40 : 150) * unit : 0;
+          const isMid = i === middle && lit > 0.01;
+          const pulse = isMid ? 1 + 0.08 * Math.sin(Math.max(0, frame - medianAt!) / 4) * Math.max(0, 1 - (frame - medianAt!) / 40) : 1;
+          const label = even > 0.5 && shot.mean?.each ? shot.mean.each : item.display;
+          const appear = Math.min(1, g * 1.5);
+          return (
+            <div key={i} style={{ position: "absolute", left: `${x}%`, width: `${slot}%`, top: 0, height: "100%", transform: `translateY(${hop}px)`, zIndex: hop < 0 ? 2 : 1 }}>
+              {/* value label */}
+              <div
+                style={{
+                  position: "absolute",
+                  left: "-20%",
+                  right: "-20%",
+                  top: 60 * unit + chartH - h - 52 * unit,
+                  textAlign: "center",
+                  fontSize: 34 * unit,
+                  fontWeight: 900,
+                  opacity: appear,
+                  transform: `scale(${isMid ? 1 + 0.25 * lit : 1})`,
+                }}
+              >
+                {label}
+              </div>
+              {/* bar */}
+              <div
+                style={{
+                  position: "absolute",
+                  left: "16%",
+                  right: "16%",
+                  top: 60 * unit + chartH - h,
+                  height: h,
+                  background: isMid ? colors.orange : item.value === max ? colors.main : colors.sky,
+                  border: `${6 * unit}px solid ${colors.ink}`,
+                  borderBottom: "none",
+                  borderRadius: `${14 * unit}px ${14 * unit}px 0 0`,
+                  opacity: appear,
+                  transform: `scaleX(${pulse})`,
+                }}
+              />
+              {/* person */}
+              <div style={{ position: "absolute", left: 0, right: 0, top: 60 * unit + chartH + 22 * unit, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 * unit, opacity: appear, transform: `translateY(${isMid ? -10 * unit * lit : 0}px)` }}>
+                {item.character ? (
+                  <Avatar character={item.character} size={92 * unit} unit={unit} />
+                ) : (
+                  <div style={{ width: 92 * unit, height: 92 * unit, border: `${6 * unit}px solid ${colors.ink}`, borderRadius: 22 * unit, background: isMid ? colors.orange : colors.white, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 44 * unit, fontWeight: 900 }}>
+                    {item.label.split(" ").pop()!.charAt(0)}
+                  </div>
+                )}
+                <div style={{ fontSize: 28 * unit, fontWeight: 800, whiteSpace: "nowrap" }}>{item.label}</div>
+              </div>
+              {shot.grow && <Sfx name={item.value === max ? "whoosh" : "pop"} delay={growAt} volume={item.value === max ? 0.5 : 0.25} />}
+            </div>
+          );
+        })}
+        {/* mean line */}
+        {meanAt !== undefined && (
+          <>
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                width: `${100 * line}%`,
+                top: 60 * unit + chartH - meanH - 3 * unit,
+                borderTop: `${7 * unit}px dashed ${colors.ink}`,
+              }}
+            />
+            <div
+              style={{
+                ...box(unit, 8),
+                position: "absolute",
+                ...(tagLeft ? { left: 0 } : { right: 0 }),
+                top: 60 * unit + chartH - meanH - 150 * unit,
+                background: colors.main,
+                padding: `${8 * unit}px ${20 * unit}px`,
+                fontSize: 38 * unit,
+                fontWeight: 900,
+                opacity: line,
+                transform: `scale(${0.6 + 0.4 * line}) rotate(-2deg)`,
+                transformOrigin: tagLeft ? "left bottom" : "right bottom",
+              }}
+            >
+              {shot.mean!.label}
+            </div>
+            <Sfx name="tick" delay={meanAt} volume={0.5} />
+          </>
+        )}
+        {/* median badge */}
+        {medianAt !== undefined && (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              display: "flex",
+              justifyContent: "center",
+              opacity: Math.min(1, lit * 1.5),
+              transform: `translateY(${(1 - lit) * 30}px) scale(${0.7 + 0.3 * lit})`,
+            }}
+          >
+            <div style={{ ...box(unit, 8), background: colors.orange, padding: `${8 * unit}px ${24 * unit}px`, fontSize: 42 * unit, fontWeight: 900, transform: "rotate(-2deg)" }}>
+              {shot.median!.label}
+            </div>
+          </div>
+        )}
+        {medianAt !== undefined && <Sfx name="chime" delay={medianAt} volume={0.35} />}
+        {sortAt !== undefined && <Sfx name="whoosh" delay={sortAt} volume={0.3} />}
+        {evenAt !== undefined && <Sfx name="whoosh" delay={evenAt} volume={0.3} />}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; durationInFrames: number; unit: number; cue: Cue }) => {
   switch (shot.type) {
     case "headline":
@@ -308,5 +468,7 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Flow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "bar":
       return <Bar shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "values":
+      return <Values shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
 };

@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -291,15 +291,70 @@ const Answer = ({ t }: { t: number }) => {
   );
 };
 
+// Balance: a wallet; coins drop in one after another while the amount on the
+// tag counts up to 500.
+const Balance = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const amount = Math.round(interpolate(t, [4, 30], [0, 500], clamp));
+  return (
+    <>
+      {[0, 1, 2].map((i) => {
+        const drop = spring({ frame: t - 2 - i * 6, fps, config: { damping: 10, stiffness: 140 } });
+        return (
+          <g key={i} transform={`translate(${38 + i * 12} ${-10 + 46 * drop})`} opacity={drop > 0.02 && drop < 0.98 ? 1 : 0}>
+            <circle r="8" fill={colors.main} stroke={ink} strokeWidth="3" />
+          </g>
+        );
+      })}
+      <rect x="14" y="36" width="72" height="48" rx="10" fill={colors.orange} stroke={ink} strokeWidth="4" />
+      <path d="M14 48 H86" stroke={ink} strokeWidth="3" />
+      <rect x="60" y="54" width="26" height="18" rx="6" fill="#fff" stroke={ink} strokeWidth="3" />
+      <circle cx="68" cy="63" r="3" fill={ink} />
+      <rect x="18" y="56" width="38" height="20" rx="5" fill="#fff" stroke={ink} strokeWidth="3" />
+      <text x="37" y="71" textAnchor="middle" fontSize="13" fontWeight="900" fill={ink}>{amount}tr</text>
+    </>
+  );
+};
+
+// Median: five people of different heights shuffle into order, and an arrow
+// bounces above the one in the middle.
+const Median = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const heights = [26, 12, 44, 18, 34];
+  const order = [2, 0, 4, 1, 3]; // rank of each, least to most
+  const sort = spring({ frame: t - 6, fps, config: { damping: 14, stiffness: 90 } });
+  const lit = spring({ frame: t - 20, fps, config: { damping: 8, stiffness: 160 } });
+  const bob = Math.sin(t / 4) * 3;
+  return (
+    <>
+      <line x1="8" y1="86" x2="92" y2="86" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+      {heights.map((h, i) => {
+        const x = 14 + interpolate(sort, [0, 1], [i, order[i]!]) * 16;
+        const mid = order[i] === 2;
+        return (
+          <g key={i}>
+            <rect x={x - 6} y={86 - h} width="12" height={h} rx="3" fill={mid && lit > 0.05 ? colors.orange : colors.sky} stroke={ink} strokeWidth="3" />
+            <circle cx={x} cy={86 - h - 7} r="5" fill="#fff" stroke={ink} strokeWidth="2.5" />
+          </g>
+        );
+      })}
+      <g transform={`translate(46 ${22 + bob}) scale(${lit})`}>
+        <path d="M-7 -8 H7 V0 H12 L0 12 L-12 0 H-7 Z" fill={colors.main} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+};
+
 const useWin = (t: number) => {
   const { fps } = useVideoConfig();
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
+  balance: colors.sky, median: colors.main,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

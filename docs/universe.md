@@ -17,6 +17,8 @@ Every episode, in every topic, takes place at **Sigma Bank**, a fictional digita
 | **An** | Fresh graduate: opens a first account, takes a small loan for a laptop |
 | **Bình** | Runs an online shop: many transactions, needs working-capital loans |
 | **Cường** | Older customer, often the target of scams |
+| **Dũng** | Young office worker, everyday spending |
+| **Ông Phát** | Wealthy business owner: the outlier in any chart |
 | **X** | The scammer, with a new trick every season |
 
 ## Dataset
