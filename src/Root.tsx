@@ -1,5 +1,5 @@
 import { Composition, getStaticFiles, Still, staticFile, type CalculateMetadataFunction } from "remotion";
-import { BrandAvatar, BrandBanner, BrandCover } from "./Brand";
+import { BrandAvatar, BrandFacebookCover, BrandYoutubeCover } from "./Brand";
 import { Cover } from "./Cover";
 import { Episode, type EpisodeProps } from "./Episode";
 import type { Format, Timeline } from "./schema";
@@ -27,8 +27,8 @@ const calculateMetadata: CalculateMetadataFunction<EpisodeProps> = async ({ prop
 export const Root = () => (
   <>
     <Still id="brand-avatar" component={BrandAvatar} width={800} height={800} />
-    <Still id="brand-banner" component={BrandBanner} width={2560} height={1440} defaultProps={{ handle: "@sigma.mazino2d" }} />
-    <Still id="brand-cover" component={BrandCover} width={1640} height={624} defaultProps={{ handle: "@sigma.mazino2d" }} />
+    <Still id="brand-youtube-cover" component={BrandYoutubeCover} width={2560} height={1440} defaultProps={{ handle: "@sigma.mazino2d" }} />
+    <Still id="brand-facebook-cover" component={BrandFacebookCover} width={1640} height={624} defaultProps={{ handle: "@sigma.mazino2d" }} />
     {builtEpisodes.map((id) => (
       <Still key={`${id}-cover`} id={`${id}-cover`} component={Cover} width={1080} height={1920} defaultProps={{ id, timeline: null }} calculateMetadata={loadTimeline} />
     ))}

@@ -7,18 +7,18 @@ name: Channel
 on:
   push:
     branches: [main]
-    paths: [channels/**, brand/banner.png, brand/facebook-cover.png, brand/avatar.png, scripts/channel-*.ts]
+    paths: [channels/**, brand/youtube-cover.png, brand/facebook-cover.png, brand/avatar.png, scripts/channel-*.ts]
   workflow_dispatch:
     inputs:
-      banner:
-        description: Upload brand/banner.png as the YouTube banner
+      youtube_cover:
+        description: Upload brand/youtube-cover.png as the YouTube banner
         type: boolean
         default: false
-      cover:
+      facebook_cover:
         description: Set brand/facebook-cover.png as the Facebook cover photo
         type: boolean
         default: false
-      avatar:
+      facebook_avatar:
         description: Set brand/avatar.png as the Facebook profile picture
         type: boolean
         default: false
@@ -47,8 +47,8 @@ jobs:
       - run: |
           args=()
           changed() { [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx "$1"; }
-          if [ "${{ inputs.cover }}" = "true" ] || changed brand/facebook-cover.png; then args+=(--cover); fi
-          if [ "${{ inputs.avatar }}" = "true" ] || changed brand/avatar.png; then args+=(--avatar); fi
+          if [ "${{ inputs.facebook_cover }}" = "true" ] || changed brand/facebook-cover.png; then args+=(--cover); fi
+          if [ "${{ inputs.facebook_avatar }}" = "true" ] || changed brand/avatar.png; then args+=(--avatar); fi
           npm run channel:facebook -- "${args[@]}"
         env:
           FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
@@ -68,12 +68,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The banner is uploaded only when it changed (or on request), since the
+      # The cover is uploaded only when it changed (or on request), since the
       # channel cannot be compared with the file.
       - run: |
           args=()
-          if [ "${{ inputs.banner }}" = "true" ] || { [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx brand/banner.png; }; then
-            args+=(--banner)
+          if [ "${{ inputs.youtube_cover }}" = "true" ] || { [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx brand/youtube-cover.png; }; then
+            args+=(--cover)
           fi
           npm run channel:youtube -- "${args[@]}"
         env:

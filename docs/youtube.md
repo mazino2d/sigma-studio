@@ -23,7 +23,7 @@ Episodes go to the **Sigma Studio** channel (`@sigma.mazino2d`) as Shorts, from 
 
 ## Channel settings as code
 
-The channel's description, keywords (a list), country and default language live in `channels/youtube.yaml`. When that file changes on `main`, `.github/workflows/channel.yml` applies it and changes only the fields that differ. The banner is `brand/banner.png`, uploaded when it changes on `main` or when the workflow is run by hand with *banner* ticked. Preview with `npm run channel:youtube -- --dry-run`. For this, the `youtube` environment also allows `main` (everything-as-code, `terraform/github`). The name, handle, avatar and links have no API, so edit them in YouTube Studio.
+The channel's description, keywords (a list), country and default language live in `channels/youtube.yaml`. When that file changes on `main`, `.github/workflows/channel.yml` applies it and changes only the fields that differ. The banner is `brand/youtube-cover.png`, uploaded when it changes on `main` or when the workflow is run by hand with *youtube_cover* ticked. Preview with `npm run channel:youtube -- --dry-run`. For this, the `youtube` environment also allows `main` (everything-as-code, `terraform/github`). The name, handle, avatar and links have no API, so edit them in YouTube Studio.
 
 ## Privacy
 
