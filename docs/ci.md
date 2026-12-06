@@ -21,9 +21,9 @@ git tag ds-s01e02 && git push origin ds-s01e02
 | Job | Does | Environment, secret | Attaches |
 | --- | --- | --- | --- |
 | `render` | Renders the episode at 1080p | | |
-| `release` | Creates the GitHub Release with the video and `.srt` | | |
-| `youtube` | Uploads it as a Short with Vietnamese captions | `youtube`, `YOUTUBE_OAUTH` | `youtube.json` |
-| `facebook` | Posts it as a Reel on the Page | `facebook`, `FACEBOOK_PAGE` | `facebook.json` |
+| `release` | Creates the GitHub Release with the video, `.srt` and cover | | |
+| `youtube` | Uploads it as a Short with Vietnamese captions and the cover as thumbnail | `youtube`, `YOUTUBE_OAUTH` | `youtube.json` |
+| `facebook` | Posts it as a Reel on the Page, with the cover as thumbnail | `facebook`, `FACEBOOK_PAGE` | `facebook.json` |
 | `tiktok` | Sends it to the account's inbox as a draft; the caption goes in the job summary | `tiktok`, `TIKTOK_OAUTH` | `tiktok.json` |
 
 - **Re-runs skip platforms already done.** A platform whose JSON file is already on the release is skipped. To post again, delete the post and that asset, then re-run the workflow.

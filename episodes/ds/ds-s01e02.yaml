@@ -8,6 +8,11 @@ captions:
 sources: []
 # Five invented customers: 2 + 3 + 5 + 6 + 2,484 = 2,500 million, so the mean
 # is 500 million and the median is 5 million.
+cover:
+  text: "Số dư trung bình | *500 triệu?*"
+  sub: "Mà đa số chỉ vài triệu"
+  icon: balance
+  characters: [binh, phat, an, cuong, dung]
 scenes:
   - id: hook
     beat: hook

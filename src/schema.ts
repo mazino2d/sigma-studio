@@ -92,6 +92,16 @@ export const episodeSchema = z.object({
   disclaimer: z.boolean().default(false),
   captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),
   sources: z.array(z.string()).default([]),
+  // The thumbnail (out/<id>/<id>-cover.jpg): a big question, with *words*
+  // highlighted and " | " for a line break; defaults to the title.
+  cover: z
+    .object({
+      text: z.string(),
+      sub: z.string().optional(),
+      icon: icon.optional(),
+      characters: z.array(character).max(5).default([]),
+    })
+    .optional(),
   scenes: z.array(sceneSchema).min(1),
 });
 
@@ -119,6 +129,7 @@ export type Timeline = {
   title: string;
   disclaimer: boolean;
   burnIn: Format[];
+  cover: NonNullable<Episode["cover"]>;
   durationMs: number;
   scenes: TimelineScene[];
 };

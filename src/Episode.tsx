@@ -8,11 +8,13 @@ import { box, colors, fontFamily } from "./theme";
 
 export type EpisodeProps = { id: string; format: Format; timeline: Timeline | null };
 
-// Layout, as fractions of the frame height. Short-form apps cover the top
-// ~10 % and bottom ~20 % with their own interface, so text stays in between.
+// Layout, as fractions of the frame. Short-form apps (TikTok, Reels, Shorts)
+// cover the top ~8 %, the bottom ~25 % and a column of buttons on the right
+// with their own interface, so the stage and captions stay clear of them:
+// captions grow upwards from captionsBottom, and the right inset is wider.
 const layout = {
-  portrait: { header: 0.075, stageTop: 0.19, stageBottom: 0.62, captions: 0.65 },
-  landscape: { header: 0.04, stageTop: 0.2, stageBottom: 0.72, captions: 0.77 },
+  portrait: { header: 0.085, stageTop: 0.19, stageBottom: 0.62, captionsBottom: 0.75, left: 0.03, right: 0.1 },
+  landscape: { header: 0.04, stageTop: 0.2, stageBottom: 0.72, captionsBottom: 0.95, left: 0, right: 0 },
 };
 
 export const Episode = ({ id, format, timeline }: EpisodeProps) => {
@@ -41,7 +43,9 @@ export const Episode = ({ id, format, timeline }: EpisodeProps) => {
             {i > 0 && <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />}
             {scene.beat === "takeaway" && <Audio src={staticFile("sfx/chime.wav")} volume={0.4} />}
 
-            <AbsoluteFill style={{ top: height * l.stageTop, height: height * (l.stageBottom - l.stageTop), bottom: "auto" }}>
+            <AbsoluteFill
+              style={{ top: height * l.stageTop, height: height * (l.stageBottom - l.stageTop), bottom: "auto", left: width * l.left, right: width * l.right, width: "auto" }}
+            >
               <SceneStage scene={scene} durationInFrames={until - from} unit={stageUnit} />
             </AbsoluteFill>
 
@@ -82,7 +86,7 @@ export const Episode = ({ id, format, timeline }: EpisodeProps) => {
       })}
 
       {timeline.burnIn.includes(format) && (
-        <div style={{ position: "absolute", top: height * l.captions, left: width * 0.08, right: width * 0.08 }}>
+        <div style={{ position: "absolute", bottom: height * (1 - l.captionsBottom), left: width * (l.left + 0.02), right: width * l.right }}>
           <Captions words={scenes.flatMap((s) => s.words)} unit={unit} />
         </div>
       )}

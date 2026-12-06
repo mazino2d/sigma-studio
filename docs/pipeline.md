@@ -47,6 +47,9 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
 - **Pictures:**
   - `cards` and `values` items take a `character`, a drawn portrait of a [universe](universe.md) character (`src/Characters.tsx`).
   - `boxes`, `flow` steps and `headline` take an `icon`, an animated drawing from `src/Icons.tsx`.
+- **Cover:** `cover:` in the script sets the thumbnail, `out/<id>/<id>-cover.jpg` (`src/Cover.tsx`): a big question with `*highlights*` and ` | ` line breaks, an icon, a sub-line and up to five characters. Without it, the cover shows the title. The release sets it on YouTube and Facebook.
+- **Safe zones:** TikTok, Reels and Shorts draw their own buttons on the right and their caption at the bottom. The stage keeps a wider right margin, and captions grow upwards from three quarters of the way down.
+- **Sound and picture:** every render is normalised to -14 LUFS, the level the apps play at, and releases are encoded at 8 Mbps so they stay sharp after the platforms re-encode them.
 - **Look:** neo-brutalism on warm paper, with yellow as the main colour (`src/theme.ts`). Sigma, the narrator, is a living Σ that talks along with the narration and changes mood with each beat.
 - **Glitch check:** the voice sometimes babbles mid-sentence. The build detects a single word lasting over 1.5 s and synthesises the sentence again. After three failed tries it stops and asks for the sentence to be reworded.
 

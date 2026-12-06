@@ -325,6 +325,7 @@ async function build(id: string) {
     title: episode.title,
     disclaimer: episode.disclaimer,
     burnIn: episode.captions.burn_in,
+    cover: episode.cover ?? { text: episode.title, characters: [] },
     durationMs: cursor,
     scenes,
   };
