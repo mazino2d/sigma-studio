@@ -1,6 +1,6 @@
 # Roadmap: Data science (`ds`)
 
-Each episode covers one idea in about a minute of 9:16 video, for TikTok, YouTube Shorts and Reels. Episodes are produced in order.
+Each episode covers one idea in about a minute of 9:16 video, for YouTube Shorts and Facebook Reels. Episodes are produced in order.
 
 Each episode follows the same arc:
 

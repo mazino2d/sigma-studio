@@ -1,8 +1,7 @@
 # The Sigma Studio Facebook Page's own settings, applied by
 # .github/workflows/channel.yml when this file changes on main
 # (npm run channel:facebook -- --dry-run shows the difference).
-# Only the fields set here are changed. The social links (Instagram, TikTok,
-# YouTube) cannot be set through the API; edit them on Facebook.
+# Only the fields set here are changed. The social links (YouTube) cannot be set through the API; edit them on Facebook.
 
 # The bio (Intro), at most 101 characters.
 about: "Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank."

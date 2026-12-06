@@ -2,7 +2,7 @@
 
 *Last updated: 6 December 2026*
 
-These terms cover **Sigma Studio Publisher**, the publishing integration of [Sigma Studio](https://github.com/mazino2d/sigma-studio). It posts Sigma Studio's own episodes to its own accounts, all named **Sigma Studio**: the YouTube channel [@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d), the Facebook Page [sigma.mazino2d](https://www.facebook.com/sigma.mazino2d) and the TikTok account [@sigma.mazino2d](https://www.tiktok.com/@sigma.mazino2d).
+These terms cover **Sigma Studio Publisher**, the publishing integration of [Sigma Studio](https://github.com/mazino2d/sigma-studio). It posts Sigma Studio's own episodes to its own accounts, all named **Sigma Studio**: the YouTube channel [@sigma.mazino2d](https://www.youtube.com/@sigma.mazino2d) and the Facebook Page [sigma.mazino2d](https://www.facebook.com/sigma.mazino2d).
 
 ## Who can use it
 
@@ -12,9 +12,9 @@ Sigma Studio Publisher is an internal tool with one user: the owner of the Sigma
 
 Sigma Studio Publisher uses the YouTube API Services. By using it you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms). Google's handling of data is described in the [Google Privacy Policy](https://policies.google.com/privacy).
 
-## Facebook and TikTok
+## Facebook
 
-Posting to Facebook is subject to [Meta's Terms](https://www.facebook.com/terms.php) and [Platform Terms](https://developers.facebook.com/terms/); posting to TikTok, to [TikTok's Terms of Service](https://www.tiktok.com/legal/terms-of-service) and [Developer Terms](https://www.tiktok.com/legal/tik-tok-developer-terms-of-service).
+Posting to Facebook is subject to [Meta's Terms](https://www.facebook.com/terms.php) and [Platform Terms](https://developers.facebook.com/terms/).
 
 ## Content
 

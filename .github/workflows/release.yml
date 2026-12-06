@@ -1,6 +1,6 @@
 # A tag named after an episode (for example ds-s01e01) renders it at 1080p,
 # publishes a GitHub Release with the video and captions, and posts it to the
-# YouTube channel and the Facebook Page, and sends it to the TikTok inbox.
+# YouTube channel and the Facebook Page.
 # See docs/ci.md.
 name: Release
 
@@ -209,8 +209,8 @@ jobs:
           npm run -s release-notes -- "$ID" > notes.md
           gh release edit "$ID" -R "$GITHUB_REPOSITORY" --notes-file notes.md
 
-  # TikTok and the first comments happen when the posts go live: the go-live
-  # workflow does them (.github/workflows/golive.yml). Run it now, which
+  # The first comments wait until the posts go live: the go-live workflow
+  # posts them (.github/workflows/golive.yml). Run it now, which
   # covers `schedule: now`; for a scheduled episode it finds nothing due yet,
   # and its evening run picks the episode up.
   golive:
