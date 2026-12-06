@@ -21,6 +21,10 @@ Episodes go to the **Sigma Studio** channel (`@sigma.mazino2d`) as Shorts, from 
 4. **Store it.** In everything-as-code, `make secrets-edit STACK=terraform/github`, add the printed line, save, and apply `terraform/github` (a PR, or re-run the last apply). Then delete the downloaded client file and clear the terminal.
 5. **Release.** Push an episode tag, for example `git tag ds-s01e01 && git push origin ds-s01e01`.
 
+## Channel settings as code
+
+The channel's description, keywords, country and default language live in `channels/youtube.yaml`. When that file changes on `main`, `.github/workflows/channel.yml` applies it and changes only the fields that differ. The banner is `brand/banner.png`, uploaded when it changes on `main` or when the workflow is run by hand with *banner* ticked. Preview with `npm run channel:youtube -- --dry-run`. For this, the `youtube` environment also allows `main` (everything-as-code, `terraform/github`). The name, handle, avatar and links have no API, so edit them in YouTube Studio.
+
 ## Privacy
 
 Uploads are public by default (`privacy` in the episode's `publish.yaml`: `public`, `unlisted` or `private`). Google can lock uploads from an unverified API project to private; this one was tested on 5 December 2026 and public uploads stay public. If uploads start coming out private, or more quota is needed, send the audit request below.

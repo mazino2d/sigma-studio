@@ -13,6 +13,7 @@
     "tiktok:auth": "tsx scripts/tiktok-auth.ts",
     "publish:tiktok": "tsx scripts/publish-tiktok.ts",
     "channel:facebook": "tsx scripts/channel-facebook.ts",
+    "channel:youtube": "tsx scripts/channel-youtube.ts",
     "comment": "tsx scripts/comment.ts",
     "release-notes": "tsx scripts/release-notes.ts",
     "brand": "remotion still brand-avatar brand/avatar.png --image-format=png && remotion still brand-banner brand/banner.png --image-format=png && remotion still brand-cover brand/facebook-cover.png --image-format=png",

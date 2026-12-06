@@ -1,0 +1,13 @@
+# The Sigma Studio YouTube channel's own settings, applied by
+# .github/workflows/channel.yml when this file changes on main
+# (npm run channel:youtube -- --dry-run shows the difference).
+# Only the fields set here are changed. The banner is brand/banner.png
+# (npm run brand), uploaded when that file changes. The name, handle, avatar
+# and links have no API; edit them in YouTube Studio.
+
+# The channel description, at most 1,000 characters.
+description: "Kiến thức công nghệ, kể bằng chuyện ở Sigma Bank."
+country: VN
+defaultLanguage: vi
+# Search keywords, space-separated; quote multi-word ones ("data science").
+# keywords: '"data science" "khoa học dữ liệu" "học data" "thống kê"'

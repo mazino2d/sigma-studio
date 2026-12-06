@@ -1,13 +1,19 @@
-# Channel settings as code: when channels/ changes on main, apply it to the
-# platforms. The `facebook` environment allows main for this (and episode tags
-# for releases; everything-as-code, terraform/github).
+# Channel settings as code: when channels/ (or the banner) changes on main,
+# apply it to the platforms. The `facebook` and `youtube` environments allow
+# main for this (and episode tags for releases; everything-as-code,
+# terraform/github).
 name: Channel
 
 on:
   push:
     branches: [main]
-    paths: [channels/**, scripts/channel-*.ts]
+    paths: [channels/**, brand/banner.png, scripts/channel-*.ts]
   workflow_dispatch:
+    inputs:
+      banner:
+        description: Upload brand/banner.png as the YouTube banner
+        type: boolean
+        default: false
 
 concurrency:
   group: channel
@@ -29,3 +35,29 @@ jobs:
       - run: npm run channel:facebook
         env:
           FACEBOOK_PAGE: ${{ secrets.FACEBOOK_PAGE }}
+
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: youtube
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The banner is uploaded only when it changed (or on request), since the
+      # channel cannot be compared with the file.
+      - run: |
+          args=()
+          if [ "${{ inputs.banner }}" = "true" ] || { [ "${{ github.event_name }}" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx brand/banner.png; }; then
+            args+=(--banner)
+          fi
+          npm run channel:youtube -- "${args[@]}"
+        env:
+          YOUTUBE_OAUTH: ${{ secrets.YOUTUBE_OAUTH }}

@@ -63,7 +63,7 @@ The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a 
 | `brand/banner.png` | 2560×1440 |
 | `brand/facebook-cover.png` | 1640×624 |
 
-Platforms crop the avatar to a circle and show only the middle of the banner and cover on phones. Upload the files by hand in YouTube Studio, on Facebook and in the TikTok app.
+Platforms crop the avatar to a circle and show only the middle of the banner and cover on phones. The YouTube banner is uploaded by the channel workflow when `brand/banner.png` changes ([YouTube](youtube.md)); upload the rest by hand in YouTube Studio, on Facebook and in the TikTok app.
 
 ## Episode ids
 
