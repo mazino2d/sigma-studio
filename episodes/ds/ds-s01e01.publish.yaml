@@ -2,28 +2,28 @@
 # The disclaimer is appended automatically because the script sets
 # `disclaimer: true`.
 youtube:
-  title: "Data scientist ở ngân hàng làm gì cả ngày?"
+  title: "Data scientist ở ngân hàng làm gì?"
   description: |-
-    Không phải cả ngày train model AI. Một sáng thứ Hai ở Sigma Bank có ba câu hỏi: có nên cho chị Bình vay, tin nhắn xin mã OTP có phải lừa đảo, và tính năng mới có thật sự hiệu quả. Đó là credit scoring, fraud detection và A/B test.
+    Mỗi lần chuyển tiền, quẹt thẻ hay mở app, bạn để lại một dòng dữ liệu. Data scientist dùng những dòng đó để đánh giá tín dụng và gợi ý gói vay phù hợp, cảnh báo lừa đảo, và biết khách có thích tính năng mới không.
 
     Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó.
 
     #datascience #hocdata #shorts
-  tags: [data science, khoa học dữ liệu, data scientist, credit scoring, fraud detection, A/B test, học data]
+  tags: [data science, khoa học dữ liệu, data scientist, nghề data, học data, ngân hàng số]
   privacy: public
 facebook:
   description: |-
-    Data scientist ở ngân hàng làm gì cả ngày?
+    Data scientist ở ngân hàng làm gì? 🤔
 
-    Không phải cả ngày train model AI. Một sáng thứ Hai ở Sigma Bank có ba câu hỏi: có nên cho chị Bình vay, tin nhắn xin mã OTP có phải lừa đảo, và tính năng mới có thật sự hiệu quả. Đó là credit scoring, fraud detection và A/B test.
+    Mỗi lần chuyển tiền, quẹt thẻ hay mở app, bạn để lại một dòng dữ liệu. Data scientist dùng những dòng đó để đánh giá tín dụng và gợi ý gói vay phù hợp, cảnh báo lừa đảo, và biết khách có thích tính năng mới không.
 
     Mỗi tập, một câu hỏi thật ở Sigma Bank, và cách dữ liệu trả lời nó.
 
     #datascience #hocdata #reels
 tiktok:
   caption: |-
-    Data scientist ở ngân hàng làm gì cả ngày? Không phải cả ngày train model AI 👀
+    Data scientist ở ngân hàng làm gì? 🤔 Ghé Sigma Bank xem thử nhé.
 
-    Một sáng thứ Hai ở Sigma Bank: có nên cho chị Bình vay, tin nhắn xin OTP có phải lừa đảo, tính năng mới có thật sự hiệu quả. Đó là credit scoring, fraud detection và A/B test.
+    Mỗi lần chuyển tiền, quẹt thẻ hay mở app, bạn để lại một dòng dữ liệu. Data scientist biến những dòng đó thành câu trả lời: gói vay nào hợp, giao dịch nào đáng ngờ, tính năng nào khách thích.
 
     #datascience #hocdata #learnontiktok #sigmastudio

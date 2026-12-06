@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -135,13 +135,172 @@ const Target = ({ t }: { t: number }) => {
   );
 };
 
+// Transfer: a coin hops in an arc from one phone to the other, which then
+// shows a green tick.
+const Transfer = ({ t }: { t: number }) => {
+  const p = interpolate(t, [4, 22], [0, 1], clamp);
+  const x = 26 + 48 * p;
+  const y = 50 - Math.sin(p * Math.PI) * 34;
+  const done = useWin(t - 22);
+  const phone = (px: number) => (
+    <>
+      <rect x={px - 13} y="44" width="26" height="44" rx="6" fill="#fff" stroke={ink} strokeWidth="4" />
+      <rect x={px - 4} y="48" width="8" height="2.5" rx="1.2" fill={ink} />
+    </>
+  );
+  return (
+    <>
+      {phone(24)}
+      {phone(76)}
+      <path d="M30 40 Q50 6 70 40" stroke={ink} strokeWidth="2.5" strokeDasharray="3 5" fill="none" opacity={0.35} />
+      {p > 0 && p < 1 && (
+        <g transform={`translate(${x} ${y}) rotate(${p * 360})`}>
+          <circle r="12" fill={colors.main} stroke={ink} strokeWidth="3.5" />
+          <text y="5" textAnchor="middle" fontSize="14" fontWeight="900" fill={ink}>đ</text>
+        </g>
+      )}
+      <g transform={`translate(76 66) scale(${done})`}>
+        <circle r="9" fill="#4ADE80" stroke={ink} strokeWidth="3" />
+        <path d="M-4 0 L-1 3.5 L4.5 -3.5" stroke={ink} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+};
+
+// Card: a card swipes across a payment terminal, whose screen turns green.
+const Card = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const swipe = spring({ frame: t - 4, fps, config: { damping: 13, stiffness: 90 } });
+  const paid = interpolate(t, [20, 24], [0, 1], clamp);
+  const done = useWin(t - 22);
+  return (
+    <>
+      <rect x="30" y="40" width="40" height="52" rx="7" fill="#fff" stroke={ink} strokeWidth="4" />
+      <rect x="37" y="47" width="26" height="16" rx="3" fill={paid ? "#4ADE80" : "#E5E7EB"} stroke={ink} strokeWidth="3" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={40 + i * 10} cy="74" r="3" fill={ink} />
+      ))}
+      <g transform={`translate(${-36 + 72 * swipe} 0) rotate(-8 50 26)`}>
+        <rect x="28" y="12" width="44" height="28" rx="5" fill={colors.orange} stroke={ink} strokeWidth="4" />
+        <rect x="28" y="19" width="44" height="6" fill={ink} />
+        <rect x="34" y="30" width="9" height="6" rx="1.5" fill={colors.main} stroke={ink} strokeWidth="2" />
+      </g>
+      <g transform={`translate(50 55) scale(${done * 0.8})`}>
+        <path d="M-5 0 L-1.5 4 L5.5 -4" stroke={ink} strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+};
+
+// App: a phone fills with app tiles one by one, then a finger taps one.
+const App = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const tiles = [colors.sky, colors.orange, colors.main, "#4ADE80"];
+  const tap = interpolate(t, [22, 30], [0, 1], clamp);
+  const ripple = interpolate(t, [26, 38], [0, 1], clamp);
+  return (
+    <>
+      <rect x="27" y="8" width="46" height="86" rx="9" fill="#fff" stroke={ink} strokeWidth="4" />
+      <rect x="44" y="13" width="12" height="3" rx="1.5" fill={ink} />
+      {tiles.map((fill, i) => {
+        const pop = spring({ frame: t - 3 - i * 4, fps, config: { damping: 9, stiffness: 200 } });
+        const cx = 41 + (i % 2) * 18;
+        const cy = 34 + Math.floor(i / 2) * 20;
+        return <rect key={i} x={cx - 7} y={cy - 7} width="14" height="14" rx="4" fill={fill} stroke={ink} strokeWidth="3" transform={`translate(${cx} ${cy}) scale(${pop}) translate(${-cx} ${-cy})`} />;
+      })}
+      {ripple > 0 && ripple < 1 && <circle cx="59" cy="54" r={6 + 12 * ripple} fill="none" stroke={ink} strokeWidth="2.5" opacity={1 - ripple} />}
+      <g transform={`translate(${70 - 11 * tap} ${84 - 30 * tap})`} opacity={t > 18 ? 1 : 0}>
+        <path d="M0 0 L0 -14 A4 4 0 0 1 8 -14 L8 -4 L14 -3 A5 5 0 0 1 18 2 L16 14 L2 14 Z" fill={colors.paper} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+};
+
+// Ask: a speech bubble with a big "?" pops up and bounces, and the question
+// gets written out as lines.
+const Ask = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: t, fps, config: { damping: 8, stiffness: 180 } });
+  const bob = Math.sin(t / 5) * 3;
+  return (
+    <>
+      <g transform={`translate(50 46) scale(${pop}) translate(-50 -46)`}>
+        <path d="M14 16 H86 A8 8 0 0 1 94 24 V64 A8 8 0 0 1 86 72 H40 L24 88 L28 72 H14 A8 8 0 0 1 6 64 V24 A8 8 0 0 1 14 16 Z" fill="#fff" stroke={ink} strokeWidth="4" strokeLinejoin="round" />
+        <text x="28" y={60 + bob} textAnchor="middle" fontSize="40" fontWeight="900" fill={colors.orange} stroke={ink} strokeWidth="2.5">?</text>
+        {[0, 1, 2].map((i) => {
+          const w = interpolate(t, [10 + i * 6, 18 + i * 6], [0, [40, 32, 22][i]!], clamp);
+          return <rect key={i} x="46" y={30 + i * 13} width={w} height="6" rx="3" fill={ink} />;
+        })}
+      </g>
+    </>
+  );
+};
+
+// Mine: a pickaxe strikes a block of data; the block cracks and a gem
+// rises out of it, sparkling.
+const Mine = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const strike = (k: number) => Math.max(0, Math.sin(((t - k) / 8) * Math.PI));
+  const swing = t < 4 ? 0 : t < 20 ? strike(4) : 0;
+  const crack = interpolate(t, [12, 20], [0, 1], clamp);
+  const gem = spring({ frame: t - 20, fps, config: { damping: 9, stiffness: 120 } });
+  const sparkle = Math.max(0, Math.sin((t - 26) / 3));
+  return (
+    <>
+      <g opacity={1 - crack * 0.5}>
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2, 3].map((c) => (
+            <rect key={`${r}${c}`} x={20 + c * 15 + (crack * (c - 1.5) * 4)} y={60 + r * 11 + crack * r * 2} width="13" height="9" rx="2" fill={(r + c) % 2 ? colors.sky : "#fff"} stroke={ink} strokeWidth="2.5" />
+          )),
+        )}
+      </g>
+      <g transform={`translate(50 ${70 - 46 * gem}) scale(${gem})`}>
+        <path d="M-12 -4 L-6 -12 H6 L12 -4 L0 12 Z" fill={colors.main} stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+        <path d="M-12 -4 H12 M-6 -12 L0 12 L6 -12" stroke={ink} strokeWidth="2" fill="none" />
+        {t > 26 && [[-18, -14], [18, -10], [14, 12]].map(([x, y], i) => (
+          <path key={i} d={`M${x} ${y! - 5} L${x! + 1.5} ${y! - 1.5} L${x! + 5} ${y} L${x! + 1.5} ${y! + 1.5} L${x} ${y! + 5} L${x! - 1.5} ${y! + 1.5} L${x! - 5} ${y} L${x! - 1.5} ${y! - 1.5} Z`} fill="#fff" stroke={ink} strokeWidth="1.5" transform={`scale(${0.6 + 0.4 * sparkle})`} />
+        ))}
+      </g>
+      <g transform={`rotate(${-50 + 60 * swing} 82 18)`} opacity={gem > 0.5 ? 0 : 1}>
+        <line x1="82" y1="18" x2="58" y2="50" stroke="#92400E" strokeWidth="6" strokeLinecap="round" />
+        <path d="M44 40 Q58 30 72 52" stroke={ink} strokeWidth="7" fill="none" strokeLinecap="round" />
+      </g>
+    </>
+  );
+};
+
+// Answer: a chart's bars grow, a trend line draws over them, and a tick
+// badge pops in.
+const Answer = ({ t }: { t: number }) => {
+  const heights = [22, 34, 48];
+  const draw = interpolate(t, [16, 26], [0, 1], clamp);
+  const done = useWin(t - 26);
+  return (
+    <>
+      <line x1="12" y1="88" x2="88" y2="88" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+      {heights.map((h, i) => {
+        const g = interpolate(t, [3 + i * 4, 13 + i * 4], [0, 1], clamp);
+        return <rect key={i} x={20 + i * 22} y={88 - h * g} width="16" height={h * g} fill={[colors.sky, colors.main, colors.orange][i]} stroke={ink} strokeWidth="3" />;
+      })}
+      <path d="M22 60 L50 46 L78 28" stroke={ink} strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="80" strokeDashoffset={80 * (1 - draw)} />
+      <g transform={`translate(78 22) scale(${done})`}>
+        <circle r="11" fill="#4ADE80" stroke={ink} strokeWidth="3" />
+        <path d="M-5 0 L-1.5 4 L5.5 -4" stroke={ink} strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+};
+
 const useWin = (t: number) => {
   const { fps } = useVideoConfig();
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target };
-const tile = { "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer };
+const tile = {
+  "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
+  transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
+};
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.
 export const IconTile = ({ icon, size, unit, delay }: { icon: Icon; size: number; unit: number; delay: number }) => {
