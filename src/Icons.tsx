@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -430,16 +430,57 @@ const Thermometer = ({ t }: { t: number }) => {
   );
 };
 
+// A plane flies in from the corner and banks level, its propellers spinning.
+const Plane = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const fly = spring({ frame: t, fps, config: { damping: 13, stiffness: 110 } });
+  const spin = (t * 40) % 180;
+  const bob = Math.sin(t * 0.2) * 2;
+  return (
+    <g transform={`translate(${50 - (1 - fly) * 70} ${52 + (1 - fly) * 70 + bob}) rotate(${(1 - fly) * 30})`}>
+      <path d="M0 -12 L40 -2 L40 4 L0 3 L-40 4 L-40 -2 Z" fill="#CBD5E1" stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M0 26 L15 30 L15 34 L0 33 L-15 34 L-15 30 Z" fill="#CBD5E1" stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M-6 -26 Q-6 -36 0 -37 Q6 -36 6 -26 L5 33 Q0 36 -5 33 Z" fill="#CBD5E1" stroke={ink} strokeWidth="3.5" strokeLinejoin="round" />
+      <ellipse cx="0" cy="-28" rx="3" ry="5" fill={colors.sky} stroke={ink} strokeWidth="2" />
+      {[-22, 22].map((x) => (
+        <g key={x}>
+          <rect x={x - 4} y="-16" width="8" height="14" rx="3" fill="#94A3B8" stroke={ink} strokeWidth="2.5" />
+          <line x1={x - 9 * Math.cos((spin * Math.PI) / 180)} y1="-17" x2={x + 9 * Math.cos((spin * Math.PI) / 180)} y2="-17" stroke={ink} strokeWidth="3" strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+// A shield pops up, then a shine sweeps across it.
+const Shield = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
+  const shine = interpolate(t, [14, 30], [-40, 40], clamp);
+  return (
+    <g transform={`translate(50 52) scale(${pop})`}>
+      <clipPath id="shield-clip">
+        <path d="M0 -36 L30 -26 Q30 14 0 36 Q-30 14 -30 -26 Z" />
+      </clipPath>
+      <path d="M0 -36 L30 -26 Q30 14 0 36 Q-30 14 -30 -26 Z" fill="#94A3B8" stroke={ink} strokeWidth="4.5" strokeLinejoin="round" />
+      <path d="M0 -24 L19 -18 Q19 8 0 23 Q-19 8 -19 -18 Z" fill="#CBD5E1" stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+      <g clipPath="url(#shield-clip)">
+        <rect x={shine - 6} y="-40" width="10" height="80" fill="#fff" opacity="0.7" transform="rotate(20)" />
+      </g>
+    </g>
+  );
+};
+
 const useWin = (t: number) => {
   const { fps } = useVideoConfig();
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

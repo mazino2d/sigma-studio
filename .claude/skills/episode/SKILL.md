@@ -91,8 +91,10 @@ Talk like telling a friend a story, not like a lecture.
 - one sentence worth retelling, with the term named as a reward if the video
   needs the term at all.
 
-A follow call ("Theo dõi Sigma...") is optional, never the default, and never
-the same words twice in a row.
+Then every video closes with a short follow scene (about 4–5 s): a `follow`
+shot and one line asking to follow Sigma, tied to what this video gave the
+viewer ("Muốn khỏi bị số liệu lừa, thì theo dõi Sigma nha!"). Never reuse the
+words of a recent video; check `episodes/` for the last few.
 
 **Length.** 20 to 60 seconds, whatever the idea needs: a sharp quiz can be
 25 s and loop; a story with a setup needs 50. Say why you chose the length.
@@ -141,8 +143,8 @@ Steps:
    the joke. A cued switch to surprised, aha or laugh plays its sound (boing,
    ding, a laugh after the narration); add `big: true` to the two or three
    peaks so Sigma springs out larger for a moment.
-   For a follow call, end with a `follow` shot (the channel card and its
-   button tapped at `tap_at`).
+   The closing follow scene uses a `follow` shot (the channel card, its
+   button tapped at `tap_at`, on the words "theo dõi").
 9. Save to `episodes/<id>.yaml` in the format below, run `review` on it,
    and show the user the narration read straight through, with the syllable
    count and estimated duration.

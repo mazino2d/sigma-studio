@@ -8,7 +8,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -57,6 +57,7 @@ export const shotSchema = z.discriminatedUnion("type", [
       .min(2),
     grow: z.boolean().default(true), // bars grow in; false when a scene continues the chart
     sorted: z.boolean().default(false), // start already sorted
+    badges: z.boolean().default(true), // a tile per bar (avatar or initial); false for things, not people
     even_at: cue, // bars level out to the mean
     back_at: cue, // and return
     mean: z.object({ label: z.string(), each: z.string().optional(), at: cue }).optional(),
@@ -202,6 +203,17 @@ export const shotSchema = z.discriminatedUnion("type", [
     button: z.string().default("Theo dõi"),
     done: z.string().default("Đã theo dõi"),
     tap_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A bomber from above: bullet holes drop in at holes_at (already there
+    // without it); rings mark the untouched engines and cockpit at empty_at;
+    // at lost_at, planes hit exactly there fall away.
+    type: z.literal("plane"),
+    holes_at: cue,
+    empty_at: cue,
+    lost_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
