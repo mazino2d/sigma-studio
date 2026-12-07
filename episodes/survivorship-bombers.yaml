@@ -1,0 +1,130 @@
+id: survivorship-bombers
+title: "Máy bay trúng đạn, bọc thép chỗ nào?"
+category: misleading
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Survivorship_bias
+  - https://en.wikipedia.org/wiki/Abraham_Wald
+  - "Mangel & Samaniego (1984), Abraham Wald's Work on Aircraft Survivability, JASA 79(386)"
+cover:
+  text: "Bọc thép | chỗ *nào*?"
+  sub: "Chỗ nhiều đạn nhất?"
+  icon: plane
+  characters: [sep]
+# Needs from render: a `plane` shot (top view of a bomber; bullet holes drop
+# in at holes_at; rings mark the empty engines and cockpit at empty_at; at
+# lost_at, faded planes with holes in exactly those places fall away) and
+# the icons plane and shield. The hole counts below are invented.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A bomber seen from above; bullet holes pepper its wings and body; then the question"
+    shots:
+      - type: plane
+        holes_at: "chi chít"
+        weight: 3
+      - type: headline
+        at: "Bọc chỗ nào"
+        text: "Bọc chỗ nào?"
+        icon: shield
+    mascot:
+      - mood: worried
+    narration: >-
+      Thế chiến hai. | Máy bay về, *chi chít vết đạn*. |
+      Phải bọc thép, | mà thép nặng, | chỉ bọc được vài chỗ. | Bọc chỗ nào?
+  - id: situation
+    beat: situation
+    visual: "Hole counts by part as bars: wings and body tall, engines and cockpit almost none; the boss points at the tall bars; then the question to the viewer with a countdown"
+    shots:
+      - type: values
+        badges: false
+        items:
+          - { label: "Cánh", value: 40, display: "40" }
+          - { label: "Thân", value: 34, display: "34" }
+          - { label: "Đuôi", value: 22, display: "22" }
+          - { label: "Động cơ", value: 3, display: "3", at: "động cơ" }
+          - { label: "Buồng lái", value: 2, display: "2", at: "buồng lái" }
+      - type: cards
+        at: "Ai nhìn"
+        items:
+          - label: "Ai cũng bảo"
+            text: "Bọc chỗ nhiều đạn!"
+            character: sep
+      - type: countdown
+        at: "Còn bạn"
+        question: "Bạn bọc chỗ nào?"
+        options: ["Cánh, thân", "Động cơ, buồng lái"]
+    mascot:
+      - mood: curious
+    hold: 2
+    narration: >-
+      Đếm vết đạn trên từng chiếc: | cánh và thân thì *dày đặc*, |
+      động cơ với buồng lái thì *gần như không có*. |
+      Ai nhìn cũng bảo: bọc chỗ nhiều đạn! | Còn bạn, | bạn bọc chỗ nào?
+  - id: twist
+    beat: concept
+    visual: "The answer stamped big; then planes hit in the engine or cockpit fade and fall away, never returning; the returning plane's holes are only where a plane can survive"
+    shots:
+      - type: cards
+        items:
+          - label: "Abraham Wald, nhà toán học"
+            text: "Không phải đâu!"
+            character: cuong
+      - type: headline
+        at: "bọc chỗ không"
+        text: "Bọc chỗ KHÔNG có đạn"
+        icon: shield
+      - type: plane
+        at: "Vì sao"
+        empty_at: "động cơ"
+        lost_at: "không bay về"
+        weight: 2
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "không có"
+        big: true
+      - mood: aha
+        at: "sống sót"
+        big: true
+    narration: >-
+      Nhà toán học *Abraham Wald* lắc đầu: | bọc chỗ *không có* vết đạn. |
+      Vì sao? | Máy bay trúng đạn ở động cơ, | ở buồng lái, | thì *không bay về được nữa*. |
+      Vết đạn mình thấy | chỉ là của những chiếc *sống sót*.
+  - id: takeaway
+    beat: takeaway
+    visual: "The term; then a rich man boasting he dropped out and got rich, and the question of all the others who are never asked"
+    shots:
+      - type: headline
+        text: "Survivorship bias"
+        sub: "Thiên kiến kẻ sống sót"
+      - type: cards
+        at: "bỏ học"
+        items:
+          - label: "Lên báo"
+            text: "Tôi bỏ học, giờ là tỷ phú!"
+            character: phat
+      - type: headline
+        at: "còn những người"
+        text: "Còn những người không thành?"
+    mascot:
+      - mood: happy
+    narration: >-
+      Dân data gọi đây là *survivorship bias*, | thiên kiến kẻ sống sót: | chỉ nhìn những ai còn trụ lại. |
+      Nên lần sau nghe chuyện *bỏ học thành tỷ phú*, | nhớ hỏi: |
+      còn những người bỏ học mà *không thành*, | đâu có ai mời họ *lên báo kể chuyện*?
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Muốn khỏi bị số liệu lừa, | thì *theo dõi Sigma* nha!

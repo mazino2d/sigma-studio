@@ -22,7 +22,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 | --- | --- | --- | --- | --- | --- |
 | 6 | Mean vs median | A billionaire walks into a café and everyone becomes a millionaire on average, while the person in the middle didn't move | Đố bạn, story with a twist | thống kê, trung bình | |
 | 7 | Simpson's paradox | A beats B in every group, yet B wins overall, because the groups differ in size | Two sides, Đố bạn | thống kê, nghịch lý | |
-| 8 | Survivorship bias | The bullet holes on returning bombers show where armour is not needed: the planes hit elsewhere never came back | Story with a twist, classic mistake | thống kê, survivorship bias | |
+| 8 | Survivorship bias | The bullet holes on returning bombers show where armour is not needed: the planes hit elsewhere never came back | Story with a twist, classic mistake | thống kê, survivorship bias | survivorship-bombers |
 | 9 | Charts that lie | "Profit tripled!" on a chart whose axis starts at 98%: it rose 2% | Myth-buster, rewind | biểu đồ, thống kê | |
 | 10 | Regression to the mean | Praise seems to make people worse and scolding better, but extreme results just drift back to normal | Classic mistake, two sides | thống kê, nghịch lý | |
 
@@ -30,7 +30,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 | # | Idea | The insight | Formats | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
-| 11 | Correlation is not causation | Ice-cream sales and drownings rise together because hot weather drives both | Myth-buster, Đố bạn | nhân quả, tương quan | |
+| 11 | Correlation is not causation | Ice-cream sales and drownings rise together because hot weather drives both | Myth-buster, Đố bạn | nhân quả, tương quan | ice-cream-drowning |
 | 12 | A/B testing | A button's colour moved millions in sales, and only a fair test can prove it was the button | Story with a twist, live experiment | A/B test, thí nghiệm | |
 | 13 | The placebo effect | A sugar pill works, which is why every test needs a control group | Myth-buster, story with a twist | thí nghiệm, nhân quả | |
 | 14 | Selection bias | An in-app survey says 95% love the app: those who hate it deleted it and never answered | Classic mistake, rewind | khảo sát, selection bias | |

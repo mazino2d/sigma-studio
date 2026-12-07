@@ -6,6 +6,7 @@ import { IconTile, type Icon } from "../Icons";
 import { box, colors } from "../theme";
 import { Fork, Lines, Scatter } from "./Causal";
 import { Countdown, Follow, Shout } from "./Moments";
+import { Plane } from "./Plane";
 import { Days, Dots, Meter, Versus } from "./Charts";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -335,7 +336,7 @@ const Values = ({ shot, durationInFrames, unit, cue }: Props<"values">) => {
 
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", padding: `0 ${70 * unit}px` }}>
-      <div style={{ position: "relative", width: "100%", height: chartH + 230 * unit }}>
+      <div style={{ position: "relative", width: "100%", height: chartH + (shot.badges ? 230 : 120) * unit }}>
         {/* baseline */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 60 * unit + chartH, height: 8 * unit, borderRadius: 4 * unit, background: colors.ink }} />
         {shot.items.map((item, i) => {
@@ -387,14 +388,14 @@ const Values = ({ shot, durationInFrames, unit, cue }: Props<"values">) => {
               />
               {/* person */}
               <div style={{ position: "absolute", left: 0, right: 0, top: 60 * unit + chartH + 22 * unit, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 * unit, opacity: appear, transform: `translateY(${isMid ? -10 * unit * lit : 0}px)` }}>
-                {item.character ? (
+                {!shot.badges ? null : item.character ? (
                   <Avatar character={item.character} size={92 * unit} unit={unit} />
                 ) : (
                   <div style={{ width: 92 * unit, height: 92 * unit, border: `${6 * unit}px solid ${colors.ink}`, borderRadius: 22 * unit, background: isMid ? colors.orange : colors.white, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 44 * unit, fontWeight: 900 }}>
                     {item.label.split(" ").pop()!.charAt(0)}
                   </div>
                 )}
-                <div style={{ fontSize: 28 * unit, fontWeight: 800, lineHeight: 1.05, textAlign: "center" }}>{item.label}</div>
+                <div style={{ fontSize: (shot.badges ? 28 : 36) * unit, fontWeight: shot.badges ? 800 : 900, lineHeight: 1.05, textAlign: "center" }}>{item.label}</div>
               </div>
               {shot.grow && <Sfx name={item.value === max ? "whoosh" : "pop"} delay={growAt} volume={item.value === max ? 0.5 : 0.25} />}
             </div>
@@ -491,6 +492,8 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Shout shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "countdown":
       return <Countdown shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "plane":
+      return <Plane shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
