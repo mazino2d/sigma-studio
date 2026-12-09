@@ -65,6 +65,9 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
 - Gemini leaves silence around the words, sometimes seconds of it: the build
   trims each take to its sound (keeping 80 ms before and 200 ms after) into a
   `.trimmed.wav` next to the raw take in `.cache/tts`.
+- Gemini sometimes stops a take in the middle of its last word (the audio
+  ends while still loud; it sounded like "tuyết" was swallowed). The build
+  checks the last 10 ms of every take and synthesises a cut one again.
 - Gemini sometimes reads a line twice. The build catches it (whisper hears
   far more words than the script has) and synthesises again, like a babble.
 - The Gemini voices run on Vertex AI: `aiplatform.googleapis.com` must be
@@ -107,7 +110,10 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
 ## Fix sound
 
 - **Mispronounced term**: add it to `pronunciations.yaml` (as written → how a
-  Vietnamese reader would spell the sound). Rebuild and confirm with whisper.
+  Vietnamese reader would spell the sound). English words a Vietnamese viewer
+  knows in English (husky) are better left as written and covered by `STYLE`:
+  a respelling such as "hớt ki" came out as "hớt cây". A wrong tone on a
+  Vietnamese word ("chỗ" heard as "chó") is a `STYLE` issue too. Rebuild and confirm with whisper.
   A key in capitals (`AI`, `OTP`) matches only in capitals; any other key
   matches regardless of case, so never add a lower-case key that is also a
   Vietnamese word (`ai`, `model` is fine).
