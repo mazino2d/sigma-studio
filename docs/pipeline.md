@@ -18,7 +18,7 @@ npm run brand                          # channel artwork → brand/
 npm run publish:youtube -- bayes-fraud-alert --dry-run   # what a release would post (also publish:facebook)
 ```
 
-Narration and word timings are cached in `.cache/` by content hash. Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
+Narration and word timings are cached in `.cache/` by content hash, and every narration take is also kept in a bucket so a release uses the take its preview had ([ci.md](ci.md#narration-takes)). Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
 
 ## Choices
 

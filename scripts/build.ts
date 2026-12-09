@@ -55,6 +55,13 @@ const PROJECT = process.env.GCP_PROJECT_ID ?? "mazino2d-as-se1-sigma";
 
 const root = process.cwd();
 const cacheDir = path.join(root, ".cache");
+// Every narration take is kept in this bucket once made, because the Gemini
+// voices give a different take on every call: previews (and local builds)
+// synthesise the takes missing from it and store them; release builds set
+// VOICE_TAKES=stored and only download them, so a released video has the
+// take that was reviewed.
+const VOICE_BUCKET = process.env.VOICE_BUCKET ?? `${PROJECT}-voice`;
+const STORED_ONLY = process.env.VOICE_TAKES === "stored";
 
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
@@ -131,33 +138,80 @@ function accessToken(): Promise<string> {
 const API_ATTEMPTS = 5;
 const API_RETRY_MS = 15000;
 
-async function synthesise(text: string): Promise<string> {
+type Take = { file: string; raw: string; key: string; stored: boolean };
+
+async function synthesise(text: string, take: number): Promise<Take> {
   const request = {
     input: { text, prompt: STYLE },
     voice: VOICE,
     audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: SAMPLE_RATE },
   };
-  const raw = path.join(cacheDir, "tts", `${sha(request)}.wav`);
+  // Take 1 keeps the key it had before takes were numbered.
+  const key = sha(take > 1 ? { request, take } : request);
+  const raw = path.join(cacheDir, "tts", `${key}.wav`);
   const file = raw.replace(/\.wav$/, ".trimmed.wav");
+  const stored = existsSync(`${raw}.stored`);
   // A cached take that was cut off (from before this check) is synthesised again.
-  const cut = existsSync(raw) && endsMidWord(readFileSync(raw));
-  if (existsSync(file) && !cut) return file;
+  // A release uses only takes from the bucket, never one only cached here.
+  const cut = existsSync(raw) && (endsMidWord(readFileSync(raw)) || (STORED_ONLY && !stored));
+  if (existsSync(file) && !cut) return { file, raw, key, stored };
   if (existsSync(raw) && !cut) {
     writeFileSync(file, trimSilence(readFileSync(raw)));
-    return file;
+    return { file, raw, key, stored };
+  }
+
+  mkdirSync(path.dirname(file), { recursive: true });
+  const kept = await downloadTake(key);
+  if (kept) {
+    writeFileSync(raw, kept);
+    writeFileSync(`${raw}.stored`, "");
+    writeFileSync(file, trimSilence(kept));
+    return { file, raw, key, stored: true };
+  }
+  if (STORED_ONLY) {
+    throw new Error(`No stored take for "${text.slice(0, 60)}…" (take ${take}): build the episode in a pull request preview first.`);
   }
 
   let audio: Buffer = Buffer.alloc(0);
-  for (let take = 1; take <= TTS_ATTEMPTS; take++) {
+  for (let attempt = 1; attempt <= TTS_ATTEMPTS; attempt++) {
     audio = await requestSpeech(request);
     if (!endsMidWord(audio)) break;
     console.warn(`Text-to-speech take cut off mid-word ("${text.slice(-30)}"); synthesising again`);
   }
   if (endsMidWord(audio)) throw new Error(`Text-to-speech keeps cutting off "${text.slice(-40)}"; reword the end of that sentence.`);
-  mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(raw, audio);
   writeFileSync(file, trimSilence(audio));
-  return file;
+  return { file, raw, key, stored: false };
+}
+
+const voiceObject = (key: string) => `tts/${key}.wav`;
+
+async function downloadTake(key: string): Promise<Buffer | undefined> {
+  const response = await fetch(
+    `https://storage.googleapis.com/storage/v1/b/${VOICE_BUCKET}/o/${encodeURIComponent(voiceObject(key))}?alt=media`,
+    { headers: { Authorization: `Bearer ${await accessToken()}` } },
+  );
+  if (response.status === 404) return undefined;
+  if (!response.ok) throw new Error(`Voice bucket ${VOICE_BUCKET}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
+// Keeps an accepted take. A take already in the bucket is never replaced
+// (ifGenerationMatch=0; CI may not overwrite either).
+async function storeTake(take: Take): Promise<void> {
+  if (take.stored) return;
+  const response = await fetch(
+    `https://storage.googleapis.com/upload/storage/v1/b/${VOICE_BUCKET}/o?uploadType=media&ifGenerationMatch=0&name=${encodeURIComponent(voiceObject(take.key))}`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "audio/wav" },
+      body: readFileSync(take.raw),
+    },
+  );
+  if (!response.ok && response.status !== 412) {
+    throw new Error(`Voice bucket ${VOICE_BUCKET}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+  }
+  writeFileSync(`${take.raw}.stored`, "");
 }
 
 // Gemini sometimes stops a take in the middle of its last word: the audio
@@ -425,25 +479,31 @@ async function build(id: string) {
     // The voice sometimes babbles a few seconds of nonsense mid-sentence. That
     // shows up as one script word stretched over the babble: synthesise again,
     // and give up after a few tries (rewording the sentence usually helps).
+    let take: Take | undefined;
     let audio = "";
     let heard: Awaited<ReturnType<typeof whisperWords>> = [];
     let times: { startMs: number; endMs: number }[] = [];
     for (let attempt = 1; ; attempt++) {
-      audio = await synthesise(forSpeech(narration, pronunciations));
+      take = await synthesise(forSpeech(narration, pronunciations), scene.take);
+      audio = take.file;
       heard = await whisperWords(audio);
       times = align(display, heard, wavDurationMs(audio));
       const glitch = display.findIndex((_, i) => times[i]!.endMs - times[i]!.startMs > MAX_WORD_MS);
-      // Gemini now and then says a line twice: whisper hears far more words than the script has.
-      const repeated = heard.length > display.length * 1.5 + 3;
+      // Gemini now and then says a line, or its end, twice: whisper hears more
+      // words than the script has. Whisper itself splits a few words (Sigma is
+      // heard as two), so a small surplus is allowed.
+      const repeated = heard.length > display.length + Math.max(3, Math.round(display.length * 0.1));
       if (glitch < 0 && !repeated) break;
       const where = repeated
         ? `${scene.id}: whisper heard ${heard.length} words for ${display.length} (read twice?)`
         : `${scene.id}: "${display.slice(Math.max(0, glitch - 3), glitch + 1).join(" ")}" lasts ${times[glitch]!.endMs - times[glitch]!.startMs} ms`;
+      if (take.stored) throw new Error(`Text-to-speech glitch in the stored take of ${where}; raise the scene's take to make a new one.`);
       if (attempt >= TTS_ATTEMPTS) throw new Error(`Text-to-speech glitch in ${where}; reword that sentence.`);
       console.warn(`Text-to-speech glitch in ${where}; synthesising again`);
       unlinkSync(audio);
-      unlinkSync(audio.replace(/\.trimmed\.wav$/, ".wav")); // the raw take, so the next try is a new one
+      unlinkSync(take.raw); // so the next try is a new one
     }
+    await storeTake(take!);
     // The picture stays `hold` seconds after the voice ends.
     const durationMs = wavDurationMs(audio) + Math.round(scene.hold * 1000);
     copyFileSync(audio, path.join(publicDir, `${scene.id}.wav`));

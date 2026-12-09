@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      id-token: write # Text-to-Speech
+      id-token: write # the voice bucket (stored narration takes)
     steps:
       - uses: actions/checkout@v4
 
@@ -47,9 +47,13 @@ jobs:
           key: build-${{ hashFiles('episodes/**', 'pronunciations.yaml', 'scripts/build.ts') }}
           restore-keys: build-
 
+      # Narration comes only from the takes stored by the pull request
+      # previews, never synthesised again: Gemini voices give a different
+      # take on every call, and the video must have the one reviewed.
       - run: npm run render -- "$ID"
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          VOICE_TAKES: stored
 
       - uses: actions/upload-artifact@v4
         with:
