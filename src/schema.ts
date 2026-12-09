@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { musicSchema } from "./music";
 
 // `at` cues an item to a phrase in the scene's narration: it appears when that
 // phrase is spoken. Items without one are spread over the shot.
@@ -8,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -218,6 +219,36 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // Photos of a wolf or a husky on snow or grass, popping in (one fills the
+    // stage, more make a grid). At guess_at the AI's guess is stamped on each
+    // (a tick when it names the animal, a cross when not); at heat_at a heat
+    // map shows where the AI looked (`heat_on`), the rest dimmed.
+    // `ground: none` is a plain white card (to introduce the animals), an item
+    // without `animal` is the scenery alone, `label` names the photo in a strip
+    // along its bottom; `arrow` draws an arrow between two photos ("this → that"),
+    // `title` a line above them.
+    type: z.literal("photos"),
+    items: z
+      .array(
+        z.object({
+          animal: z.enum(["wolf", "husky"]).optional(),
+          ground: z.enum(["snow", "grass", "none"]),
+          guess: z.enum(["wolf", "husky"]).optional(),
+          label: z.string().optional(),
+          at: cue,
+        }),
+      )
+      .min(1)
+      .max(20),
+    arrow: z.boolean().default(false),
+    title: z.string().optional(),
+    guess_at: cue,
+    heat_at: cue,
+    heat_on: z.enum(["ground", "animal"]).default("ground"),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),
@@ -228,6 +259,12 @@ export const shotSchema = z.discriminatedUnion("type", [
 // Sigma's moods (src/Mascot.tsx).
 export const moodSchema = z.enum(["neutral", "curious", "surprised", "worried", "aha", "happy", "laugh"]);
 export type Mood = z.infer<typeof moodSchema>;
+
+// Sound effects a scene cues by hand, on top of the ones shots and moods play
+// by themselves (public/sfx, scripts/sfx.sh). A riser ends on its cue; every
+// other sound starts on it.
+export const SOUNDS = ["riser", "impact", "scratch", "whoosh", "pop", "ding", "chime", "boing", "thud", "stamp", "tick"] as const;
+export const soundSchema = z.enum(SOUNDS);
 
 export const sceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -243,6 +280,7 @@ export const sceneSchema = z.object({
   // Seconds of silence after the narration, the picture held: time for the
   // viewer to think or for a joke to land.
   hold: z.number().min(0).max(4).default(0),
+  sfx: z.array(z.object({ sound: soundSchema, at: z.string(), volume: z.number().min(0).max(1).default(0.5) })).optional(),
 });
 
 export const formatSchema = z.enum(["portrait", "landscape"]);
@@ -269,6 +307,16 @@ export const episodeSchema = z.object({
   disclaimer: z.boolean().default(false),
   captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),
   sources: z.array(z.string()).default([]),
+  // A background music bed (src/music.ts), looped under the whole video:
+  // quiet while Sigma talks, a little louder in pauses. `drop`: a scene id
+  // where the music cuts out for a beat of silence, then comes back (the twist).
+  music: z
+    .object({
+      track: musicSchema,
+      volume: z.number().min(0).max(0.4).default(0.12),
+      drop: z.string().optional(),
+    })
+    .optional(),
   // The thumbnail (out/<id>/<id>-cover.jpg): a big question, with *words*
   // highlighted and " | " for a line break; defaults to the title.
   cover: z
@@ -301,6 +349,7 @@ export type TimelineScene = {
   words: Word[];
   shots: Shot[];
   mascot?: Scene["mascot"];
+  sfx?: Scene["sfx"];
 };
 export type Timeline = {
   id: string;
@@ -309,6 +358,7 @@ export type Timeline = {
   burnIn: Format[];
   category: Episode["category"];
   cover: NonNullable<Episode["cover"]>;
+  music?: Episode["music"];
   durationMs: number;
   scenes: TimelineScene[];
 };

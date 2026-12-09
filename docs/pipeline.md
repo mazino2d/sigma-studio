@@ -26,7 +26,8 @@ Narration and word timings are cached in `.cache/` by content hash. Only scenes 
 | --- | --- |
 | Scripts | One YAML file per video in `episodes/`, validated with the zod schema in `src/schema.ts` |
 | Rendering | [Remotion](https://www.remotion.dev), 9:16 at 1080p |
-| Narration | Google Cloud Text-to-Speech, Gemini voice `Charon` (`gemini-2.5-flash-tts`, a short-video explainer prompt, sped up 1.18×), with a pronunciation dictionary (`pronunciations.yaml`) |
+| Narration | Google Cloud Text-to-Speech, Gemini voice `Charon` (`gemini-2.5-flash-tts`, a short-video explainer prompt whose pace follows the content), with a pronunciation dictionary (`pronunciations.yaml`) |
+| Music and sound | An optional CC0 music bed per episode (FreePD, `src/music.ts`; downloaded and cached at build time, never committed), ducked under the voice and cut at the twist; sound effects synthesised by `scripts/sfx.sh`, cued by shots, moods and a scene's `sfx` |
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |
 | Cloud | GCP project `mazino2d-as-se1-sigma`, managed in [everything-as-code](https://github.com/mazino2d/everything-as-code) |

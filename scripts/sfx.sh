@@ -21,6 +21,13 @@ gen tick "aevalsrc=0.4*sin(2*PI*1800*t)*exp(-60*t):d=0.06"
 gen boing "aevalsrc=0.5*sin(2*PI*t*(260+90*sin(2*PI*14*t)*exp(-4*t)+300*t))*exp(-5*t):d=0.55"
 # Bright bell: Sigma gets it (the lightbulb).
 gen ding "aevalsrc=0.4*sin(2*PI*1568*t)*exp(-6*t)+0.2*sin(2*PI*3136*t)*exp(-9*t)+0.1*sin(2*PI*4704*t)*exp(-12*t):d=0.8"
+# Rising swell (noise and a climbing tone), 1.2 s: builds up to a reveal and
+# ends on its cue.
+gen riser "aevalsrc=0.25*sin(2*PI*t*(200+500*t*t))*(t/1.2)^2+0.35*(random(0)*2-1)*(t/1.2)^3:d=1.2,highpass=f=300,afade=t=out:st=1.15:d=0.05"
+# Deep hit with a noisy tail: the reveal lands.
+gen impact "aevalsrc=1.0*sin(2*PI*t*(90-60*t))*exp(-4*t)+0.35*(random(0)*2-1)*exp(-9*t):d=1.0,lowpass=f=3000"
+# Record scratch: the story stops short ("khoan đã").
+gen scratch "aevalsrc=0.5*(random(0)*2-1)*sin(2*PI*t*(40-90*t))*exp(-6*t)+0.3*sin(2*PI*t*(900-2200*t))*exp(-8*t):d=0.35,bandpass=f=1500:w=1800"
 # laugh.wav (Sigma laughs) is not synthesised here: it is the narration voice
 # saying "Há há há há há!" (Google Text-to-Speech, vi-VN-Chirp3-HD-Orus),
 # trimmed and pitched up 1.3x for a cartoon voice:

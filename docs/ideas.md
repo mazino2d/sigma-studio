@@ -42,7 +42,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 | 15 | The accuracy paradox | A fraud model 99.9% accurate that always says "not fraud" and catches no one | Đố bạn, classic mistake | machine learning, accuracy | |
 | 16 | Overfitting | The model aces the practice test because it memorised the answers, then fails the real one | Story with a twist, two sides | machine learning, overfitting | |
 | 17 | Data leakage | A model predicts late payers perfectly because it was peeking at the answer | Rewind, classic mistake | machine learning, data leakage | |
-| 18 | Wolf or husky | An AI that tells wolves from huskies was looking at the snow, not the animal | Story with a twist, Đố bạn | AI, machine learning | |
+| 18 | Wolf or husky | An AI that tells wolves from huskies was looking at the snow, not the animal | Story with a twist, Đố bạn | AI, machine learning | wolf-husky-snow |
 | 19 | Biased AI | An AI that learns from past decisions repeats their prejudice | Story with a twist, two sides | AI, công bằng | |
 | 20 | Wisdom of crowds | 800 guesses of an ox's weight average out almost exact, and random forests work the same way | Live experiment, Đố bạn | machine learning, random forest | |
 

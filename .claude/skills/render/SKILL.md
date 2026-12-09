@@ -51,13 +51,22 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
 (`gemini-2.5-flash-tts`, `Charon`), set in `scripts/build.ts`:
 
 - `STYLE` is the prompt that sets the delivery: a natural short-video
-  explainer, light emphasis, no acting. Strong emotion prompts made it sound
-  over-acted, so change it only with the user listening, and keep feeling in
-  the script's wording instead.
-- `SPEED` (1.18) speeds the audio up with pitch kept; Gemini on its own is a
-  little slow for Shorts.
-- Changing `VOICE`, `STYLE` or `SPEED` changes the cache key, so every scene
-  of every episode is synthesised again on its next build.
+  explainer, fast overall, whose pace follows the content (rattling through
+  the story, easing off only slightly on the question, the twist and the
+  point), moderate emphasis, no acting. It must ask for a fast overall pace:
+  told only to "slow down on the key point", Gemini read whole videos at about
+  3 syllables per second. Strong emotion prompts made it sound over-acted, so
+  change it only with the user listening, and keep feeling in the script's
+  wording instead.
+- No fixed speed-up: a constant `atempo` made the whole video uniformly fast
+  and stiff. If an episode runs long, cut words rather than speeding it up.
+- Changing `VOICE` or `STYLE` changes the cache key, so every scene of every
+  episode is synthesised again on its next build.
+- Gemini leaves silence around the words, sometimes seconds of it: the build
+  trims each take to its sound (keeping 80 ms before and 200 ms after) into a
+  `.trimmed.wav` next to the raw take in `.cache/tts`.
+- Gemini sometimes reads a line twice. The build catches it (whisper hears
+  far more words than the script has) and synthesises again, like a babble.
 - The Gemini voices run on Vertex AI: `aiplatform.googleapis.com` must be
   enabled on `mazino2d-as-se1-sigma` (everything-as-code) and the caller needs
   Vertex AI User. A build locally uses `GOOGLE_ACCESS_TOKEN`.
@@ -68,10 +77,40 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
   (printed by the build) shows it; below ~80 %, read whisper's words for that
   scene.
 
+## Music and sound effects
+
+- **Music beds** are listed in `src/music.ts` by mood (`curious`, `playful`,
+  `tense`, `story`, `news`): the source path on the FreePD mirror
+  (archive.org/details/freepd; freepd.com closed), its sha256 and `start` to
+  skip a slow intro. Only CC0 tracks. The audio is never committed: the build
+  downloads the one an episode uses, checks the hash, trims it to 100 s
+  (Remotion's bundled ffmpeg has no `afade`) and levels it into `.cache/music` (cached in CI with the rest of
+  `.cache`) and copies it to `public/build/<id>/music.mp3`. To add a track,
+  pick it from the mirror, send the user a 15 s clip, and add its path and
+  sha256 to `src/music.ts` once they like it.
+- **Mixing** (`MusicBed` in `src/Episode.tsx`): the bed loops under the whole
+  video at `music.volume` (0.12) while words are spoken and about 1.8× that in
+  pauses, gliding over a third of a second; it fades in over 0.8 s and out
+  over 1.5 s; at `music.drop` it cuts out for 1.2 s and comes back. The final
+  mix is then normalised to −14 LUFS by `scripts/render.ts`, so check that the
+  voice still sits clearly on top: if whisper's coverage drops or the voice
+  sounds buried, lower `volume`.
+- **Sound effects** are synthesised by `scripts/sfx.sh` (no third-party
+  audio). Shots play theirs on entry, scene changes whoosh, Sigma's moods
+  boing/ding/laugh; a scene's `sfx` cues more on a phrase (`riser` is timed
+  to end on it). The build fails on a cue whose phrase is not in the
+  narration. To add a sound, add a `gen` line to `scripts/sfx.sh`, run it,
+  and add the name to `SOUNDS` in `src/schema.ts`.
+- When you listen by proxy, also check the mix: music level under the voice,
+  the drop on the twist, effects not covering a word.
+
 ## Fix sound
 
 - **Mispronounced term**: add it to `pronunciations.yaml` (as written → how a
   Vietnamese reader would spell the sound). Rebuild and confirm with whisper.
+  A key in capitals (`AI`, `OTP`) matches only in capitals; any other key
+  matches regardless of case, so never add a lower-case key that is also a
+  Vietnamese word (`ai`, `model` is fine).
 - **Glitch** (babble, strange sounds): the build retries and then fails with
   the sentence. Reword it (avoid repeating the same word across a comma) and
   propose the new wording to the user; narration is the episode skill's
@@ -102,6 +141,7 @@ Remotion still) and show the user; build it once they agree.
 ## Don'ts
 
 - Don't change narration or on-screen wording without the user's agreement.
-- Don't add fonts, music or images you can't show a licence for.
+- Don't add fonts, music or images you can't show a licence for; music is
+  CC0 only.
 - Don't commit without showing the user a summary first; use `pr-open` for
   the PR.
