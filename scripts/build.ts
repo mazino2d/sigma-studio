@@ -40,7 +40,10 @@ const STYLE =
   "The overall pace is fast and energetic, as in a TikTok video, with no long pauses between phrases. " +
   "Within that, let the pace follow the content: rattle through setup and lists; ease off only slightly on a question, the twist or the key line, and stress it. " +
   "Moderate emphasis, confident and engaging. Don't act it out or exaggerate emotions. " +
-  "Say English acronyms as English letters, clearly: \"AI\" is always \"ây-ai\", never the Vietnamese word \"ai\".";
+  "Say English acronyms as English letters, clearly: \"AI\" is always \"ây-ai\", never the Vietnamese word \"ai\". " +
+  "Say English words the English way, as a Vietnamese speaker fluent in English would: \"husky\" is \"HUS-kee\", never Vietnamised. " +
+  "Keep every Vietnamese tone exact; a wrong tone makes a different word (\"chỗ\" is a place, \"chó\" is a dog). " +
+  "Say the last word of every sentence fully and clearly, never clipped or swallowed.";
 const SAMPLE_RATE = 24000;
 const SCENE_GAP_MS = 250;
 // No spoken word takes this long; one that does is covering for a glitch.
@@ -136,12 +139,37 @@ async function synthesise(text: string): Promise<string> {
   };
   const raw = path.join(cacheDir, "tts", `${sha(request)}.wav`);
   const file = raw.replace(/\.wav$/, ".trimmed.wav");
-  if (existsSync(file)) return file;
-  if (existsSync(raw)) {
+  // A cached take that was cut off (from before this check) is synthesised again.
+  const cut = existsSync(raw) && endsMidWord(readFileSync(raw));
+  if (existsSync(file) && !cut) return file;
+  if (existsSync(raw) && !cut) {
     writeFileSync(file, trimSilence(readFileSync(raw)));
     return file;
   }
 
+  let audio: Buffer = Buffer.alloc(0);
+  for (let take = 1; take <= TTS_ATTEMPTS; take++) {
+    audio = await requestSpeech(request);
+    if (!endsMidWord(audio)) break;
+    console.warn(`Text-to-speech take cut off mid-word ("${text.slice(-30)}"); synthesising again`);
+  }
+  if (endsMidWord(audio)) throw new Error(`Text-to-speech keeps cutting off "${text.slice(-40)}"; reword the end of that sentence.`);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(raw, audio);
+  writeFileSync(file, trimSilence(audio));
+  return file;
+}
+
+// Gemini sometimes stops a take in the middle of its last word: the audio
+// ends while still loud instead of fading to silence.
+function endsMidWord(wav: Buffer): boolean {
+  const tail = Math.round(SAMPLE_RATE / 100);
+  let peak = 0;
+  for (let i = Math.max(44, wav.length - tail * 2); i + 1 < wav.length; i += 2) peak = Math.max(peak, Math.abs(wav.readInt16LE(i)));
+  return peak > 1000;
+}
+
+async function requestSpeech(request: object): Promise<Buffer> {
   let audioContent = "";
   for (let attempt = 1; ; attempt++) {
     const response = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
@@ -162,10 +190,7 @@ async function synthesise(text: string): Promise<string> {
     console.warn(`${error.slice(0, 200)}; retrying`);
     await new Promise((resolve) => setTimeout(resolve, API_RETRY_MS));
   }
-  mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(raw, Buffer.from(audioContent, "base64"));
-  writeFileSync(file, trimSilence(readFileSync(raw)));
-  return file;
+  return Buffer.from(audioContent, "base64");
 }
 
 // Gemini voices sometimes leave seconds of silence before or after the words.
