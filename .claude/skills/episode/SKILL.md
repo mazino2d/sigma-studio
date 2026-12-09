@@ -114,9 +114,9 @@ Steps:
 3. Split the chosen shape into scenes. `beat` labels each scene's job (see
    `src/schema.ts` for the values); a format may use them in any order, skip
    some or repeat one.
-4. Write the narration to length. The voice (a Gemini voice, sped up to a
-   short-video pace; see `render`) runs at about **4.5 syllables per second**
-   including pauses, so 20–60 s is **90–270 syllables** (count
+4. Write the narration to length. The voice (a Gemini voice whose pace
+   follows the content; see `render`) runs at about **4 syllables per second**
+   on average, including pauses, so 20–60 s is **80–240 syllables** (count
    space-separated words, without the `|` marks). Count, don't guess, and
    report the count.
 5. Write for the ear, like a creator telling a friend something gripping:
@@ -130,6 +130,10 @@ Steps:
      không…", "Nhưng… lại nói một câu ngược đời"). The voice reads phrasing
      and punctuation, so `?`, `!`, `…` and commas shape the delivery; don't
      write stage directions, the voice prompt is fixed in the build.
+   - **Pace comes from the writing.** The voice runs brisk through story and
+     lists and slows on questions, twists and the point, so pace is set by
+     what each sentence does: keep setup moving in long flowing sentences, and
+     give the moment that matters its own short sentence.
    - Numbers rounded and said the way people say them ("gần một phần trăm"),
      no parentheses, no symbols the voice would read out.
 6. Add every English term in the narration that the voice might mispronounce
@@ -155,10 +159,26 @@ Steps:
    peaks so Sigma springs out larger for a moment.
    The closing follow scene uses a `follow` shot (the channel card, its
    button tapped at `tap_at`, on the words "theo dõi").
-9. Save to `episodes/<id>.yaml` in the format below, run `review` on it,
+9. Plan the sound, so the video pulls the viewer along. Sound is part of
+   the story, not decoration:
+   - **Music bed** (`music`): one track for the whole video, chosen by its
+     feeling (see the moods in `src/music.ts`): curious for an explainer,
+     playful for a joke, tense for a mystery or a bias that bites, a story
+     track for a real case. It sits quiet under the voice and lifts in the
+     pauses by itself. Leave it out only when silence serves the idea better.
+   - **The drop** (`music.drop: <scene id>`): the music cuts out for a beat
+     right where the twist starts, so the line that turns the story lands in
+     near silence. One per video, on the twist, never on the hook.
+   - **Cued effects** (`sfx` in a scene, on a phrase): `riser` builds up and
+     ends on the phrase just before a reveal; `impact` hits on the reveal or
+     the big number; `scratch` stops the story short ("Khoan đã…", "Nhưng…");
+     `ding` for a right answer, `tick` for a countdown. Shots, scene changes
+     and Sigma's moods already make their own sounds, so cue only the two or
+     three moments that matter; a sound on every line is noise.
+10. Save to `episodes/<id>.yaml` in the format below, run `review` on it,
    and show the user the narration read straight through, with the syllable
    count and estimated duration.
-10. Review the wording with the user (below) before anything is rendered for
+11. Review the wording with the user (below) before anything is rendered for
     real, and again whenever the narration changes.
 
 ### Wording review
@@ -203,6 +223,10 @@ category: misleading         # CATEGORIES in src/schema.ts
 disclaimer: false
 captions:
   burn_in: [portrait]        # [] | [portrait] | [landscape] | both; a .srt is always produced
+music:                       # optional: a bed from src/music.ts under the whole video
+  track: curious
+  volume: 0.12               # under the voice; it lifts in pauses by itself
+  drop: twist                # optional: the music cuts out as this scene starts
 sources: []                  # URLs backing any factual claim
 scenes:
   - id: hook
@@ -214,6 +238,9 @@ scenes:
         sub: "Một nửa có chưa tới 8 triệu"
     mascot:                  # Sigma's mood: the first from the start, others at their cue
       - mood: surprised        # neutral | curious | surprised | worried | aha | happy | laugh
+    sfx:                     # optional: two or three cued sounds per video
+      - sound: impact          # riser (ends on the phrase) | impact | scratch | ding | tick | ...
+        at: "tỷ phú"
     narration: >-
       Mười người trong quán cà phê, mỗi người kiếm *mười triệu* một tháng. |
       Rồi một tỷ phú bước vào. | Giờ *trung bình* mỗi người kiếm bao nhiêu?

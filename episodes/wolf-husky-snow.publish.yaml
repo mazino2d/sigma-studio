@@ -1,0 +1,10 @@
+title: "Độ chính xác trên tập test cao chưa chắc AI đã giỏi: case study sói và husky"
+description: |-
+  Một mô hình phân biệt sói và husky đúng 8/10 ảnh trên tập test, nhiều sinh viên ngành data tin nó dùng được. Nhưng khi tô màu vùng mô hình dựa vào để đoán, mới thấy nó nhìn tuyết chứ không nhìn con vật.
+  Case study từ nghiên cứu LIME (Ribeiro và cộng sự, 2016): độ chính xác cao chưa đủ, còn phải biết mô hình đúng vì đâu.
+keywords: [data science, AI, machine learning, giải thích AI]
+schedule: "2026-12-10 19:30"
+comments:
+  - text: Trước khi xem đáp án, bạn nghĩ mô hình đang dựa vào đâu để đoán? 👇
+  - at: +1d
+    text: "Một case tương tự 🏥 Nghiên cứu của Zech và cộng sự (2018) thấy mô hình đọc X-quang học được cả dấu hiệu riêng của từng bệnh viện. Bệnh viện lớn nhận nhiều ca nặng hơn, nên dấu hiệu đó thành một 'mẹo' để đoán bệnh. Trên dữ liệu cùng bệnh viện thì kết quả rất đẹp, sang bệnh viện khác thì giảm rõ rệt."

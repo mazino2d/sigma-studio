@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
 import { findPhrase } from "./lib/text";
@@ -31,6 +32,7 @@ export const Episode = ({ format, timeline }: EpisodeProps) => {
   return (
     <AbsoluteFill style={{ fontFamily, color: colors.ink, background: colors.paper }}>
       <Backdrop />
+      {timeline.music && <MusicBed timeline={timeline} />}
 
       {scenes.map((scene, i) => {
         const from = frames(scene.startMs);
@@ -41,6 +43,7 @@ export const Episode = ({ format, timeline }: EpisodeProps) => {
             <Audio src={staticFile(scene.audio)} />
             {i > 0 && <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />}
             {i === scenes.length - 1 && <Audio src={staticFile("sfx/chime.wav")} volume={0.4} />}
+            <SceneSfx scene={scene} />
 
             <AbsoluteFill
               style={{ top: height * l.stageTop, height: height * (l.stageBottom - l.stageTop), bottom: "auto", left: width * l.left, right: width * l.right, width: "auto" }}
@@ -89,6 +92,53 @@ export const Episode = ({ format, timeline }: EpisodeProps) => {
         </div>
       )}
     </AbsoluteFill>
+  );
+};
+
+// The music bed: looped under the whole video, quiet under the voice and a
+// little louder in the gaps (ducking), faded in and out. At `drop` it cuts out
+// for a beat of silence before the twist, then comes back.
+const MusicBed = ({ timeline }: { timeline: Timeline }) => {
+  const { fps, durationInFrames } = useVideoConfig();
+  const music = timeline.music!;
+  const volumes = useMemo(() => {
+    const speaking = new Uint8Array(durationInFrames);
+    for (const w of timeline.scenes.flatMap((s) => s.words)) {
+      const from = Math.max(0, Math.floor((w.startMs / 1000) * fps));
+      const to = Math.min(durationInFrames, Math.ceil((w.endMs / 1000) * fps));
+      speaking.fill(1, from, to);
+    }
+    const drop = timeline.scenes.find((s) => s.id === music.drop);
+    const dropAt = drop ? Math.round((drop.startMs / 1000) * fps) : -1;
+    const out = new Float32Array(durationInFrames);
+    let level = 1;
+    for (let f = 0; f < durationInFrames; f++) {
+      // Glide towards the target: about a third of a second either way.
+      level += ((speaking[f] ? 1 : 1.8) - level) * 0.12;
+      const fade = Math.min(1, f / (fps * 0.8), (durationInFrames - f) / (fps * 1.5));
+      const cut = dropAt < 0 ? 1 : interpolate(f, [dropAt - 4, dropAt, dropAt + fps * 1.2, dropAt + fps * 2], [1, 0, 0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      out[f] = music.volume * level * Math.max(0, fade) * cut;
+    }
+    return out;
+  }, [timeline, durationInFrames, fps, music]);
+  return <Audio src={staticFile(`build/${timeline.id}/music.mp3`)} loop volume={(f) => volumes[f] ?? 0} />;
+};
+
+// Sounds a scene cues by hand (`sfx`): on the phrase, except a riser, which
+// builds up to it and ends there.
+const SceneSfx = ({ scene }: { scene: TimelineScene }) => {
+  const { fps } = useVideoConfig();
+  const texts = scene.words.map((w) => w.text);
+  return (
+    <>
+      {(scene.sfx ?? []).map((cue, i) => {
+        const index = findPhrase(texts, cue.at);
+        if (index < 0) return null;
+        const at = Math.round(((scene.words[index]!.startMs - scene.startMs) / 1000) * fps);
+        const delay = cue.sound === "riser" ? Math.max(0, at - Math.round(1.2 * fps)) : at;
+        return <Sfx key={i} name={cue.sound} delay={delay} volume={cue.volume} />;
+      })}
+    </>
   );
 };
 

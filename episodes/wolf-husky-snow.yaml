@@ -1,0 +1,198 @@
+id: wolf-husky-snow
+title: "AI gọi husky là sói, vì nhìn… tuyết"
+category: ml
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - "Ribeiro, Singh & Guestrin (2016), \"Why Should I Trust You?\": Explaining the Predictions of Any Classifier, KDD 2016, section 6.4 and table 2"
+  - https://arxiv.org/abs/1602.04938
+cover:
+  text: "AI nhìn *đâu*?"
+  sub: "Husky bị gọi là sói"
+music:
+  track: curious
+  drop: twist
+# A real study retold. The model was trained on 20 photos in which every wolf
+# stood on snow and no husky did, on purpose; 10 test photos, 8 right; 27
+# people who had taken a graduate machine-learning course ("sinh viên ngành data"
+# on screen and in the narration): 10 trusted the
+# model before seeing what it looked at, 3 after. The photos are drawn
+# (`photos` shot), not the study's.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "First the task: a wolf and a husky on plain white cards, named. Then a husky sitting on snow; the AI's stamp lands on it: 'AI: SÓI' with a red cross; then the question"
+    shots:
+      - type: photos
+        items:
+          - { animal: wolf, ground: none, label: "SÓI", at: "sói với" }
+          - { animal: husky, ground: none, label: "HUSKY", at: "chó husky" }
+      - type: photos
+        at: "Vậy mà"
+        guess_at: "gọi chú"
+        items:
+          - { animal: husky, ground: snow, guess: wolf }
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "là sói"
+    sfx:
+      - sound: scratch
+        at: "Vậy mà"
+    hold: 0.6
+    narration: >-
+      Có một AI chuyên phân biệt sói với chó husky, | mười tấm ảnh thì đoán đúng tám, nghe cũng ra gì đấy chứ. |
+      Vậy mà nó vừa gọi chú husky này *là sói*… | bạn đoán xem, nó đã nhìn vào đâu?
+  - id: situation
+    beat: situation
+    visual: "Ten photos pop in a grid and the AI stamps them: eight ticks, two crosses (a wolf on grass called husky, a husky on snow called wolf); then 10 out of 27 people trust it"
+    shots:
+      - type: photos
+        guess_at: "đoán đúng"
+        weight: 2
+        items:
+          - { animal: wolf, ground: snow, guess: wolf }
+          - { animal: husky, ground: grass, guess: husky }
+          - { animal: wolf, ground: snow, guess: wolf }
+          - { animal: husky, ground: snow, guess: wolf }
+          - { animal: husky, ground: grass, guess: husky }
+          - { animal: wolf, ground: snow, guess: wolf }
+          - { animal: husky, ground: grass, guess: husky }
+          - { animal: wolf, ground: grass, guess: husky }
+          - { animal: husky, ground: grass, guess: husky }
+          - { animal: wolf, ground: snow, guess: wolf }
+      - type: headline
+        at: "mười người"
+        text: "10/27 sinh viên ngành data"
+        sub: "tin AI khi được hỏi"
+    mascot:
+      - mood: neutral
+    narration: >-
+      Chuyện có thật, từ một nghiên cứu năm hai nghìn mười sáu: |
+      AI được chấm trên mười tấm ảnh và *đoán đúng tám*, | rồi hỏi hai mươi bảy *sinh viên ngành data*: có tin nó không? |
+      và *mười người* gật đầu tin.
+  - id: twist
+    beat: concept
+    visual: "The husky photo again; the heat map fades in over the snow on the ground, the dog itself dimmed and cold; then one word: TUYẾT"
+    shots:
+      - type: photos
+        heat_at: "tô màu"
+        weight: 2
+        items:
+          - { animal: husky, ground: snow, guess: wolf }
+      - type: headline
+        at: "Nó nhìn tuyết"
+        text: "TUYẾT"
+        sub: "không phải con vật"
+        icon: snowflake
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "Nó nhìn tuyết"
+        big: true
+    sfx:
+      - sound: riser
+        at: "Nó nhìn tuyết"
+      - sound: impact
+        at: "tuyết"
+        volume: 0.6
+    narration: >-
+      Rồi họ bật một công cụ *tô màu* đúng chỗ AI đang nhìn trong bức ảnh, |
+      và hóa ra nó chẳng thèm nhìn con chó. | Nó nhìn *tuyết*.
+  - id: why
+    beat: concept
+    visual: "The twenty training photos in a grid: every wolf on snow, every husky on grass; then the lazy rule the AI learned"
+    shots:
+      - type: photos
+        items:
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+          - { animal: husky, ground: grass }
+          - { animal: wolf, ground: snow }
+        weight: 2
+      - type: photos
+        at: "thấy tuyết"
+        title: "Mẹo lười của AI"
+        arrow: true
+        items:
+          - { ground: snow, label: "CÓ TUYẾT" }
+          - { animal: wolf, ground: none, label: "SÓI", at: "hô sói" }
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "thấy tuyết"
+    narration: >-
+      Vì trong hai mươi tấm ảnh lúc học, | con sói nào cũng đứng trên tuyết còn husky thì không, |
+      nên AI học được một mẹo rất lười: *thấy tuyết là hô sói*, | mà mẹo đó lại đúng gần hết, nên chẳng ai nghi ngờ.
+  - id: reveal
+    beat: concept
+    visual: "Before and after seeing where the AI looked: 10 people trusting it count down to 3"
+    shots:
+      - type: versus
+        items:
+          - { label: "Trước", count: 10, suffix: "/27", sub: "tin AI" }
+          - { label: "Sau", count: 3, suffix: "/27", sub: "còn tin" }
+        sign: "→"
+        sign_at: "tụt từ"
+    mascot:
+      - mood: surprised
+      - mood: aha
+        at: "chỉ còn ba"
+        big: true
+    sfx:
+      - sound: impact
+        at: "chỉ còn ba"
+        volume: 0.5
+    narration: >-
+      Thật ra họ *cố tình* dạy sai như vậy để kiểm tra con người, | và khi được xem AI nhìn vào đâu, |
+      số người còn tin nó tụt từ mười xuống *chỉ còn ba*.
+  - id: takeaway
+    beat: takeaway
+    visual: "A husky on grass with the heat map on the dog itself (looking at the right place), and the question to ask any model"
+    shots:
+      - type: photos
+        heat_at: "nhìn đúng chỗ"
+        heat_on: animal
+        items:
+          - { animal: husky, ground: grass, guess: husky }
+        guess_at: "đoán trúng"
+      - type: headline
+        at: "hay chỉ"
+        text: "Đúng vì nhìn đúng chỗ?"
+        sub: "hay vì một cái mẹo"
+        icon: target
+    mascot:
+      - mood: happy
+    narration: >-
+      Nên lần sau thấy một mô hình đoán trúng ào ào, đừng vội vỗ tay, | hãy hỏi xem nó trúng vì *nhìn đúng chỗ*, |
+      hay chỉ vì vớ được một cái mẹo may mắn.
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Muốn biết AI đang thật sự nhìn vào đâu, | thì *theo dõi Sigma* nha!

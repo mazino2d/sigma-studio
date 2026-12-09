@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -387,6 +387,39 @@ const Sun = ({ t }: { t: number }) => {
   );
 };
 
+// Snow: a big six-armed flake spins in, small flakes drift down around it.
+const Snowflake = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame: t, fps, config: { damping: 10, stiffness: 140 } });
+  const spin = interpolate(t, [0, 20], [-120, 0], clamp) + t * 0.6;
+  const arm = (deg: number) => (
+    <g key={deg} transform={`rotate(${deg})`}>
+      <line x1="0" y1="0" x2="0" y2="-34" />
+      <path d="M0 -14 L-9 -22 M0 -14 L9 -22 M0 -24 L-7 -31 M0 -24 L7 -31" />
+    </g>
+  );
+  const flakes: [number, number, number][] = [
+    [14, 0, 5],
+    [84, 14, 4],
+    [24, 40, 3.5],
+    [80, 58, 5],
+    [10, 72, 4],
+  ];
+  return (
+    <g>
+      {flakes.map(([x, delay, r], i) => {
+        const y = ((t * 1.2 + delay * 3 + i * 17) % 110) - 8;
+        return <circle key={i} cx={x + Math.sin((t + i * 9) * 0.12) * 4} cy={y} r={r} fill={colors.white} stroke={ink} strokeWidth="2" opacity={pop} />;
+      })}
+      <g transform={`translate(50 50) rotate(${spin}) scale(${pop})`} stroke={ink} strokeLinecap="round" fill="none">
+        <g strokeWidth="11" stroke={ink}>{[0, 60, 120, 180, 240, 300].map(arm)}</g>
+        <g strokeWidth="6" stroke={colors.white}>{[0, 60, 120, 180, 240, 300].map(arm)}</g>
+        <circle r="7" fill={colors.white} stroke={ink} strokeWidth="3" />
+      </g>
+    </g>
+  );
+};
+
 // A swimmer: waves roll, a head bobs and an arm strokes over the water.
 const Swim = ({ t }: { t: number }) => {
   const { fps } = useVideoConfig();
@@ -476,11 +509,11 @@ const useWin = (t: number) => {
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

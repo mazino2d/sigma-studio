@@ -1,7 +1,7 @@
 // Builds everything an episode's render needs, from its script:
 //   episodes/<id>.yaml
-//     → narration per scene (Google Cloud Text-to-Speech, Gemini voice, sped up
-//       to a short-video pace; cached by content hash)
+//     → narration per scene (Google Cloud Text-to-Speech, Gemini voice; cached
+//       by content hash)
 //     → word timings (whisper.cpp on the narration, cached; text from the script)
 //     → public/build/<id>/timeline.json + one .wav per scene (read by the composition)
 //     → out/<id>/<id>.srt
@@ -25,18 +25,22 @@ import {
   type WhisperModel,
 } from "@remotion/install-whisper-cpp";
 import { captionChunks } from "../src/lib/captions";
-import { normalise, stripPunctuation } from "../src/lib/text";
+import { MUSIC, type MusicTrack } from "../src/music";
+import { findPhrase, normalise, stripPunctuation } from "../src/lib/text";
 import { episodeSchema, type Episode, type Timeline, type TimelineScene, type Word } from "../src/schema";
 
-// A Gemini voice reads with natural rises and falls; the prompt keeps it to a
-// short-video explainer instead of a performance. Gemini speaks a little slowly
-// for Shorts, so the audio is sped up (pitch kept) by SPEED.
+// A Gemini voice reads with natural rises and falls. The prompt sets the
+// delivery: a short-video explainer whose pace follows the content (brisk
+// through the story, slower on the question, the twist and the point) with
+// moderate emphasis, never a performance. No fixed speed-up: the pace is the
+// voice's own.
 const VOICE = { languageCode: "vi-VN", name: "Charon", modelName: "gemini-2.5-flash-tts" };
 const STYLE =
-  "Đọc như một người làm video giải thích kiến thức trên TikTok tiếng Việt đang nói chuyện tự nhiên với người xem. " +
-  "Nhịp nhanh, gọn, tự tin, liền mạch, không ngắt quãng dài. Giọng đều đặn, chỉ nhấn nhẹ vào vài từ quan trọng. " +
-  "Không diễn kịch, không cường điệu cảm xúc, không lên giọng xuống giọng quá mức.";
-const SPEED = 1.18;
+  "Read this in Vietnamese like a creator of short explainer videos on TikTok, telling a story naturally to the viewer. " +
+  "The overall pace is fast and energetic, as in a TikTok video, with no long pauses between phrases. " +
+  "Within that, let the pace follow the content: rattle through setup and lists; ease off only slightly on a question, the twist or the key line, and stress it. " +
+  "Moderate emphasis, confident and engaging. Don't act it out or exaggerate emotions. " +
+  "Say English acronyms as English letters, clearly: \"AI\" is always \"ây-ai\", never the Vietnamese word \"ai\".";
 const SAMPLE_RATE = 24000;
 const SCENE_GAP_MS = 250;
 // No spoken word takes this long; one that does is covering for a glitch.
@@ -66,13 +70,17 @@ function findEpisode(id: string): string {
 
 // Replaces single-word terms with how the voice should say them, keeping the
 // punctuation around each word.
+// An acronym written in capitals (AI, OTP) only matches in capitals, so "AI"
+// does not catch the Vietnamese "ai" (who).
 function forSpeech(text: string, pronunciations: Record<string, string>): string {
-  const lookup = new Map(Object.entries(pronunciations).map(([k, v]) => [normalise(k), v]));
+  const isAcronym = (k: string) => /^[A-Z0-9]+$/.test(k);
+  const acronyms = new Map(Object.entries(pronunciations).filter(([k]) => isAcronym(k)));
+  const lookup = new Map(Object.entries(pronunciations).filter(([k]) => !isAcronym(k)).map(([k, v]) => [normalise(k), v]));
   return text
     .split(/\s+/)
     .map((word) => {
       const core = stripPunctuation(word);
-      const spoken = lookup.get(normalise(core));
+      const spoken = acronyms.get(core) ?? lookup.get(normalise(core));
       return spoken && core ? word.replace(core, spoken) : word;
     })
     .join(" ");
@@ -126,8 +134,13 @@ async function synthesise(text: string): Promise<string> {
     voice: VOICE,
     audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: SAMPLE_RATE },
   };
-  const file = path.join(cacheDir, "tts", `${sha({ request, speed: SPEED })}.wav`);
+  const raw = path.join(cacheDir, "tts", `${sha(request)}.wav`);
+  const file = raw.replace(/\.wav$/, ".trimmed.wav");
   if (existsSync(file)) return file;
+  if (existsSync(raw)) {
+    writeFileSync(file, trimSilence(readFileSync(raw)));
+    return file;
+  }
 
   let audioContent = "";
   for (let attempt = 1; ; attempt++) {
@@ -150,11 +163,51 @@ async function synthesise(text: string): Promise<string> {
     await new Promise((resolve) => setTimeout(resolve, API_RETRY_MS));
   }
   mkdirSync(path.dirname(file), { recursive: true });
-  const raw = `${file}.raw.wav`;
   writeFileSync(raw, Buffer.from(audioContent, "base64"));
-  execFileSync("npx", ["remotion", "ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", `atempo=${SPEED}`, "-ar", String(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", file]);
-  unlinkSync(raw);
+  writeFileSync(file, trimSilence(readFileSync(raw)));
   return file;
+}
+
+// Gemini voices sometimes leave seconds of silence before or after the words.
+// Cuts a 16-bit PCM WAV down to its sound, keeping a short breath either side.
+function trimSilence(wav: Buffer, keepBeforeMs = 80, keepAfterMs = 200): Buffer {
+  let offset = 12;
+  let channels = 1;
+  let rate = SAMPLE_RATE;
+  while (offset + 8 <= wav.length) {
+    const id = wav.toString("ascii", offset, offset + 4);
+    const size = wav.readUInt32LE(offset + 4);
+    if (id === "fmt ") {
+      channels = wav.readUInt16LE(offset + 10);
+      rate = wav.readUInt32LE(offset + 12);
+    }
+    if (id === "data") {
+      const start = offset + 8;
+      const frameBytes = 2 * channels;
+      const frames = Math.floor(Math.min(size, wav.length - start) / frameBytes);
+      // Loud enough to be speech: about -40 dBFS, over a 10 ms window.
+      const window = Math.round(rate / 100);
+      const loud = (f: number) => {
+        let peak = 0;
+        for (let i = f; i < Math.min(frames, f + window); i++) peak = Math.max(peak, Math.abs(wav.readInt16LE(start + i * frameBytes)));
+        return peak > 330;
+      };
+      let first = 0;
+      while (first < frames && !loud(first)) first += window;
+      let last = frames - window;
+      while (last > first && !loud(last)) last -= window;
+      if (first >= frames) return wav;
+      const from = Math.max(0, first - Math.round((keepBeforeMs / 1000) * rate));
+      const to = Math.min(frames, last + window + Math.round((keepAfterMs / 1000) * rate));
+      const data = wav.subarray(start + from * frameBytes, start + to * frameBytes);
+      const head = Buffer.from(wav.subarray(0, start));
+      head.writeUInt32LE(data.length, offset + 4);
+      head.writeUInt32LE(head.length - 8 + data.length, 4);
+      return Buffer.concat([head, data]);
+    }
+    offset += 8 + size + (size % 2);
+  }
+  return wav;
 }
 
 // Length of a PCM WAV file, from its fmt and data chunks.
@@ -170,6 +223,29 @@ function wavDurationMs(file: string): number {
     offset += 8 + size + (size % 2);
   }
   throw new Error(`No data chunk in ${file}`);
+}
+
+// ---------------------------------------------------------------------------
+// Music
+
+// The bed an episode uses (src/music.ts): downloaded from the FreePD mirror
+// once, checked, trimmed to 100 s (it loops; videos are shorter) and levelled,
+// then cached. Remotion's bundled ffmpeg has no afade, so the cut is plain.
+async function musicBed(track: MusicTrack): Promise<string> {
+  const { source, sha256, start } = MUSIC[track];
+  const file = path.join(cacheDir, "music", `${track}-${sha256.slice(0, 12)}.mp3`);
+  if (existsSync(file)) return file;
+  const response = await fetch(`https://archive.org/download/freepd/${encodeURIComponent(source).replace(/%2F/g, "/")}.mp3`);
+  if (!response.ok) throw new Error(`Music ${track} (${source}): ${response.status}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const got = createHash("sha256").update(bytes).digest("hex");
+  if (got !== sha256) throw new Error(`Music ${track} (${source}): sha256 ${got}, expected ${sha256}`);
+  mkdirSync(path.dirname(file), { recursive: true });
+  const raw = `${file}.src.mp3`;
+  writeFileSync(raw, bytes);
+  execFileSync("npx", ["remotion", "ffmpeg", "-loglevel", "error", "-y", "-ss", String(start), "-i", raw, "-t", "100", "-af", "loudnorm=I=-16:TP=-1.5", "-ac", "2", "-ar", "44100", "-b:a", "128k", file]);
+  unlinkSync(raw);
+  return file;
 }
 
 // ---------------------------------------------------------------------------
@@ -303,6 +379,10 @@ async function build(id: string) {
   if (episode.id !== id) throw new Error(`Script id ${episode.id} does not match ${id}`);
   const pronunciations: Record<string, string> = parse(readFileSync(path.join(root, "pronunciations.yaml"), "utf8")) ?? {};
 
+  if (episode.music?.drop && !episode.scenes.some((s) => s.id === episode.music!.drop)) {
+    throw new Error(`music.drop: no scene ${episode.music.drop}`);
+  }
+
   const publicDir = path.join(root, "public", "build", id);
   const outDir = path.join(root, "out", id);
   mkdirSync(publicDir, { recursive: true });
@@ -313,6 +393,9 @@ async function build(id: string) {
   for (const scene of episode.scenes) {
     const parsed = parseNarration(scene.narration);
     const display = parsed.map((w) => w.text);
+    for (const cue of scene.sfx ?? []) {
+      if (findPhrase(display, cue.at) < 0) throw new Error(`${scene.id}: sfx ${cue.sound} at "${cue.at}" is not in the narration`);
+    }
     const narration = display.join(" ");
     // The voice sometimes babbles a few seconds of nonsense mid-sentence. That
     // shows up as one script word stretched over the babble: synthesise again,
@@ -325,23 +408,30 @@ async function build(id: string) {
       heard = await whisperWords(audio);
       times = align(display, heard, wavDurationMs(audio));
       const glitch = display.findIndex((_, i) => times[i]!.endMs - times[i]!.startMs > MAX_WORD_MS);
-      if (glitch < 0) break;
-      const where = `${scene.id}: "${display.slice(Math.max(0, glitch - 3), glitch + 1).join(" ")}" lasts ${times[glitch]!.endMs - times[glitch]!.startMs} ms`;
+      // Gemini now and then says a line twice: whisper hears far more words than the script has.
+      const repeated = heard.length > display.length * 1.5 + 3;
+      if (glitch < 0 && !repeated) break;
+      const where = repeated
+        ? `${scene.id}: whisper heard ${heard.length} words for ${display.length} (read twice?)`
+        : `${scene.id}: "${display.slice(Math.max(0, glitch - 3), glitch + 1).join(" ")}" lasts ${times[glitch]!.endMs - times[glitch]!.startMs} ms`;
       if (attempt >= TTS_ATTEMPTS) throw new Error(`Text-to-speech glitch in ${where}; reword that sentence.`);
       console.warn(`Text-to-speech glitch in ${where}; synthesising again`);
       unlinkSync(audio);
+      unlinkSync(audio.replace(/\.trimmed\.wav$/, ".wav")); // the raw take, so the next try is a new one
     }
     // The picture stays `hold` seconds after the voice ends.
     const durationMs = wavDurationMs(audio) + Math.round(scene.hold * 1000);
     copyFileSync(audio, path.join(publicDir, `${scene.id}.wav`));
     const words: Word[] = parsed.map((w, i) => ({ ...w, startMs: cursor + times[i]!.startMs, endMs: cursor + times[i]!.endMs }));
 
-    scenes.push({ id: scene.id, beat: scene.beat, audio: `build/${id}/${scene.id}.wav`, startMs: cursor, durationMs, words, shots: scene.shots, ...(scene.mascot ? { mascot: scene.mascot } : {}) });
+    scenes.push({ id: scene.id, beat: scene.beat, audio: `build/${id}/${scene.id}.wav`, startMs: cursor, durationMs, words, shots: scene.shots, ...(scene.mascot ? { mascot: scene.mascot } : {}), ...(scene.sfx ? { sfx: scene.sfx } : {}) });
     console.log(
       `${scene.id}: ${(durationMs / 1000).toFixed(1)} s, ${display.length} words, ${Math.round(coverage(display, heard) * 100)} % heard by whisper`,
     );
     cursor += durationMs + SCENE_GAP_MS;
   }
+
+  if (episode.music) copyFileSync(await musicBed(episode.music.track), path.join(publicDir, "music.mp3"));
 
   const timeline: Timeline = {
     id,
@@ -350,6 +440,7 @@ async function build(id: string) {
     burnIn: episode.captions.burn_in,
     category: episode.category,
     cover: episode.cover ?? { text: episode.title, characters: [] },
+    ...(episode.music ? { music: episode.music } : {}),
     durationMs: cursor,
     scenes,
   };
