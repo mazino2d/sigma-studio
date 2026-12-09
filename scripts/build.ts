@@ -1,6 +1,7 @@
 // Builds everything an episode's render needs, from its script:
 //   episodes/<id>.yaml
-//     → narration per scene (Google Cloud Text-to-Speech, cached by content hash)
+//     → narration per scene (Google Cloud Text-to-Speech, Gemini voice, sped up
+//       to a short-video pace; cached by content hash)
 //     → word timings (whisper.cpp on the narration, cached; text from the script)
 //     → public/build/<id>/timeline.json + one .wav per scene (read by the composition)
 //     → out/<id>/<id>.srt
@@ -27,7 +28,15 @@ import { captionChunks } from "../src/lib/captions";
 import { normalise, stripPunctuation } from "../src/lib/text";
 import { episodeSchema, type Episode, type Timeline, type TimelineScene, type Word } from "../src/schema";
 
-const VOICE = { languageCode: "vi-VN", name: "vi-VN-Chirp3-HD-Orus" };
+// A Gemini voice reads with natural rises and falls; the prompt keeps it to a
+// short-video explainer instead of a performance. Gemini speaks a little slowly
+// for Shorts, so the audio is sped up (pitch kept) by SPEED.
+const VOICE = { languageCode: "vi-VN", name: "Charon", modelName: "gemini-2.5-flash-tts" };
+const STYLE =
+  "Đọc như một người làm video giải thích kiến thức trên TikTok tiếng Việt đang nói chuyện tự nhiên với người xem. " +
+  "Nhịp nhanh, gọn, tự tin, liền mạch, không ngắt quãng dài. Giọng đều đặn, chỉ nhấn nhẹ vào vài từ quan trọng. " +
+  "Không diễn kịch, không cường điệu cảm xúc, không lên giọng xuống giọng quá mức.";
+const SPEED = 1.18;
 const SAMPLE_RATE = 24000;
 const SCENE_GAP_MS = 250;
 // No spoken word takes this long; one that does is covering for a glitch.
@@ -107,28 +116,44 @@ function accessToken(): Promise<string> {
   return tokenPromise;
 }
 
+// Gemini voices answer 429 or 5xx now and then; those are worth waiting out.
+const API_ATTEMPTS = 5;
+const API_RETRY_MS = 15000;
+
 async function synthesise(text: string): Promise<string> {
   const request = {
-    input: { text },
+    input: { text, prompt: STYLE },
     voice: VOICE,
     audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: SAMPLE_RATE },
   };
-  const file = path.join(cacheDir, "tts", `${sha(request)}.wav`);
+  const file = path.join(cacheDir, "tts", `${sha({ request, speed: SPEED })}.wav`);
   if (existsSync(file)) return file;
 
-  const response = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${await accessToken()}`,
-      "x-goog-user-project": PROJECT,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(request),
-  });
-  if (!response.ok) throw new Error(`Text-to-Speech ${response.status}: ${await response.text()}`);
-  const { audioContent } = (await response.json()) as { audioContent: string };
+  let audioContent = "";
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${await accessToken()}`,
+        "x-goog-user-project": PROJECT,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    });
+    if (response.ok) {
+      ({ audioContent } = (await response.json()) as { audioContent: string });
+      break;
+    }
+    const error = `Text-to-Speech ${response.status}: ${await response.text()}`;
+    if ((response.status !== 429 && response.status < 500) || attempt >= API_ATTEMPTS) throw new Error(error);
+    console.warn(`${error.slice(0, 200)}; retrying`);
+    await new Promise((resolve) => setTimeout(resolve, API_RETRY_MS));
+  }
   mkdirSync(path.dirname(file), { recursive: true });
-  writeFileSync(file, Buffer.from(audioContent, "base64"));
+  const raw = `${file}.raw.wav`;
+  writeFileSync(raw, Buffer.from(audioContent, "base64"));
+  execFileSync("npx", ["remotion", "ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", `atempo=${SPEED}`, "-ar", String(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", file]);
+  unlinkSync(raw);
   return file;
 }
 

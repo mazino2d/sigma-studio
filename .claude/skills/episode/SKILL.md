@@ -114,14 +114,24 @@ Steps:
 3. Split the chosen shape into scenes. `beat` labels each scene's job (see
    `src/schema.ts` for the values); a format may use them in any order, skip
    some or repeat one.
-4. Write the narration to length. The voice (`vi-VN-Chirp3-HD-Orus`) runs at
-   about **3.5 syllables per second** including pauses, so 20–60 s is
-   **70–210 syllables** (count
+4. Write the narration to length. The voice (a Gemini voice, sped up to a
+   short-video pace; see `render`) runs at about **4.5 syllables per second**
+   including pauses, so 20–60 s is **90–270 syllables** (count
    space-separated words, without the `|` marks). Count, don't guess, and
    report the count.
-5. Write for the ear: short sentences, one idea each, numbers rounded and said
-   the way people say them ("gần một phần trăm"), no parentheses, no symbols
-   the voice would read out.
+5. Write for the ear, like a creator telling a friend something gripping:
+   - **Flowing sentences, not fragments.** Join a thought into one sentence
+     that runs with spoken links ("vì", "nên", "mà", "thì", "để mà", "chỉ là")
+     instead of three clipped ones; choppy lines sound like a list being read.
+     Most sentences are 12–30 words, with a short one now and then for a punch.
+   - **Feeling in the words.** Talk to the viewer as "bạn", put them in the
+     story ("Nếu bạn là chỉ huy…, bạn sẽ…?"), give stakes ("để cứu mạng phi
+     công của mình"), let surprise and doubt show ("Vậy thì quá dễ rồi đúng
+     không…", "Nhưng… lại nói một câu ngược đời"). The voice reads phrasing
+     and punctuation, so `?`, `!`, `…` and commas shape the delivery; don't
+     write stage directions, the voice prompt is fixed in the build.
+   - Numbers rounded and said the way people say them ("gần một phần trăm"),
+     no parentheses, no symbols the voice would read out.
 6. Add every English term in the narration that the voice might mispronounce
    to `pronunciations.yaml` (term → how to say it in Vietnamese spelling, e.g.
    `model: "mô đồ"`). Captions keep the original term.

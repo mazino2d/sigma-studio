@@ -45,6 +45,29 @@ is ready:
 4. Send the user a 720p preview to watch on their phone, and say what you
    could not check (timing feel, mouth sync, music).
 
+## Voice
+
+Narration comes from Google Cloud Text-to-Speech with a Gemini voice
+(`gemini-2.5-flash-tts`, `Charon`), set in `scripts/build.ts`:
+
+- `STYLE` is the prompt that sets the delivery: a natural short-video
+  explainer, light emphasis, no acting. Strong emotion prompts made it sound
+  over-acted, so change it only with the user listening, and keep feeling in
+  the script's wording instead.
+- `SPEED` (1.18) speeds the audio up with pitch kept; Gemini on its own is a
+  little slow for Shorts.
+- Changing `VOICE`, `STYLE` or `SPEED` changes the cache key, so every scene
+  of every episode is synthesised again on its next build.
+- The Gemini voices run on Vertex AI: `aiplatform.googleapis.com` must be
+  enabled on `mazino2d-as-se1-sigma` (everything-as-code) and the caller needs
+  Vertex AI User. A build locally uses `GOOGLE_ACCESS_TOKEN`.
+- It is billed (about 1–2 US cents per minute of audio, no free tier) under a
+  small monthly budget with a kill switch: rebuild a scene when it needs it,
+  don't loop rebuilds to fish for a better take.
+- Gemini may now and then skip or change a word. Whisper's coverage per scene
+  (printed by the build) shows it; below ~80 %, read whisper's words for that
+  scene.
+
 ## Fix sound
 
 - **Mispronounced term**: add it to `pronunciations.yaml` (as written → how a
