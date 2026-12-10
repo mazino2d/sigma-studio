@@ -60,16 +60,23 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
   wording instead.
 - No fixed speed-up: a constant `atempo` made the whole video uniformly fast
   and stiff. If an episode runs long, cut words rather than speeding it up.
-- Changing `VOICE` or `STYLE` changes the cache key, so every scene of every
-  episode is synthesised again on its next build.
+- Every take is kept in the `mazino2d-as-se1-sigma-voice` bucket once
+  accepted (`docs/ci.md#narration-takes`): previews and local builds create
+  the missing ones, the release build only downloads (`VOICE_TAKES=stored`),
+  so the released voice is the one reviewed. A local build needs the user's
+  gcloud token and stores its takes too. To replace a bad take, raise the
+  scene's `take` (`take: 2`); stored takes are never overwritten.
+- Changing `VOICE` or `STYLE` changes the key, so every scene of an episode is
+  synthesised again on its next build (and needs reviewing again).
 - Gemini leaves silence around the words, sometimes seconds of it: the build
   trims each take to its sound (keeping 80 ms before and 200 ms after) into a
   `.trimmed.wav` next to the raw take in `.cache/tts`.
 - Gemini sometimes stops a take in the middle of its last word (the audio
   ends while still loud; it sounded like "tuyết" was swallowed). The build
   checks the last 10 ms of every take and synthesises a cut one again.
-- Gemini sometimes reads a line twice. The build catches it (whisper hears
-  far more words than the script has) and synthesises again, like a babble.
+- Gemini sometimes reads a line, or just its end, twice. The build catches it
+  (whisper hears more than a few words beyond the script) and synthesises
+  again, like a babble.
 - The Gemini voices run on Vertex AI: `aiplatform.googleapis.com` must be
   enabled on `mazino2d-as-se1-sigma` (everything-as-code) and the caller needs
   Vertex AI User. A build locally uses `GOOGLE_ACCESS_TOKEN`.

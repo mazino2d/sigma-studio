@@ -20,7 +20,7 @@ git tag bayes-fraud-alert && git push origin bayes-fraud-alert
 
 | Job | Does | Environment, secret | Attaches |
 | --- | --- | --- | --- |
-| `render` | Renders the episode at 1080p | | |
+| `render` | Renders the episode at 1080p, with the narration takes its pull request preview stored (never synthesised again) | | |
 | `release` | Creates the GitHub Release with the video, `.srt` and cover | | |
 | `youtube` | Uploads it as a Short with Vietnamese captions and the cover as thumbnail | `youtube`, `YOUTUBE_OAUTH` | `youtube.json` |
 | `facebook` | Posts it as a Reel on the Page, with the cover as thumbnail | `facebook`, `FACEBOOK_PAGE` | `facebook.json` |
@@ -58,4 +58,8 @@ A whole release run, from the tag to the two posts, takes a few minutes on CI.
 
 - **Content-hash caches.** TTS audio and Whisper timings are keyed by their inputs: text, voice and pronunciation dictionary. Editing one scene redoes only that scene. `.cache/` is kept between runs with `actions/cache`.
 - **Cheap previews.** Pull requests render at half resolution; the full 1080p render runs only on a tag.
-- **Skipping.** Docs-only pull requests render nothing.
+- **Skipping.** Docs-only pull requests render nothing; a pull request that changes only episode files renders only those episodes.
+
+## Narration takes
+
+Gemini voices give a different take on every call, even for the same text and prompt, and have no seed. So every take is kept once made, in the `mazino2d-as-se1-sigma-voice` bucket (everything-as-code), under its content hash. A pull request preview (or a local build) synthesises only the takes missing there and stores those it accepts; the release build sets `VOICE_TAKES=stored` and only downloads, failing if a take is missing. The released video therefore has exactly the voice of the preview that was reviewed. To replace a scene's take that came out wrong, raise its `take` in the script (`take: 2`) in a pull request; stored takes are never overwritten.

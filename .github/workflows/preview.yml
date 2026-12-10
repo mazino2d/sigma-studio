@@ -27,8 +27,11 @@ jobs:
       pull-requests: read
     outputs:
       render: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.render }}
+      episodes: ${{ steps.episodes.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -44,6 +47,26 @@ jobs:
               - "remotion.config.ts"
               - ".github/workflows/**"
 
+      # The episodes to render: those whose files the pull request changes,
+      # or every episode (empty) when it changes anything else that renders.
+      - id: episodes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE"...HEAD)
+          ids=""
+          if ! echo "$changed" | grep -qvE '^(episodes/|docs/|README|\.claude/)'; then
+            for f in $(echo "$changed" | grep -E '^episodes/[^/]+\.yaml$'); do
+              id=$(basename "$f" .yaml); id=${id%.publish}
+              if [ -f "episodes/$id.yaml" ]; then ids="$ids $id"; fi
+            done
+          fi
+          # shellcheck disable=SC2086 # split into words on purpose
+          ids=$(printf '%s\n' $ids | sort -u | xargs)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Episodes: ${ids:-all}"
+
   render:
     needs: changes
     if: needs.changes.outputs.render == 'true'
@@ -51,7 +74,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      id-token: write # Workload Identity Federation to GCP, for Text-to-Speech
+      id-token: write # Workload Identity Federation to GCP: Text-to-Speech and the voice bucket
     steps:
       - uses: actions/checkout@v4
 
@@ -78,10 +101,15 @@ jobs:
           key: build-${{ hashFiles('episodes/**', 'pronunciations.yaml', 'scripts/build.ts') }}
           restore-keys: build-
 
+      # Synthesises only the narration takes missing from the voice bucket
+      # and stores them; the release build uses exactly these (scripts/build.ts).
       - name: Render previews
-        run: npm run render -- --preview
+        run: |
+          # shellcheck disable=SC2086 # one argument per episode id
+          npm run render -- $EPISODES --preview
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          EPISODES: ${{ needs.changes.outputs.episodes }}
 
       - uses: actions/upload-artifact@v4
         with:

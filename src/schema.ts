@@ -272,6 +272,9 @@ export const sceneSchema = z.object({
   // What the scene should show, in prose, for whoever designs the shots.
   visual: z.string(),
   narration: z.string().min(1),
+  // Which take of the narration to use. Every take is kept once made (build.ts),
+  // so a scene whose voice came out wrong gets a new one by raising this.
+  take: z.number().int().min(1).default(1),
   shots: z.array(shotSchema).min(1),
   // Sigma's mood through the scene: the first applies from the start, each
   // other one from its cue. Defaults to one mood per beat (src/Mascot.tsx).
