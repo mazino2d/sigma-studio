@@ -6,9 +6,12 @@ Both workflows authenticate to GCP with Workload Identity Federation, using the 
 
 ## Preview: `.github/workflows/preview.yml`
 
-This workflow runs on pull requests that touch episodes or the pipeline. It renders every episode at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact.
+This workflow runs on pull requests that touch episodes or the pipeline. It typechecks, renders the **unreleased** episodes at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact.
 
-The `gate` job passes when every other job passed or was skipped; docs-only pull requests skip rendering. Branch protection on `main` requires `gate`.
+- **Released episodes are never rendered again.** An episode is released once a tag of its id exists. A pull request that changes an episode renders that episode; one that changes the pipeline renders every unreleased episode, or nothing (typecheck only) when all are released.
+- **Released scripts are frozen.** A pull request that edits `episodes/<id>.yaml` of a released episode fails: new narration would be billed for a video already posted. `<id>.publish.yaml` stays editable. For a deliberate edit (say, pinning a field so the takes stay the same), add the `edit-released` label to the pull request.
+
+The `gate` job passes when every other job passed or was skipped; docs-only pull requests skip everything. Branch protection on `main` requires `gate`.
 
 ## Release: `.github/workflows/release.yml`
 
