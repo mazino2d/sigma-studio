@@ -12,7 +12,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bayes and base rates | A 99%-accurate fraud alarm flags you, yet the chance you are a fraudster is only about 9%: fraud is that rare | Đố bạn, story with a twist | xác suất, bayes, nghịch lý | |
 | 2 | The birthday paradox | 23 people are enough for better than even odds that two share a birthday | Đố bạn, live experiment | xác suất, nghịch lý | |
-| 3 | Monty Hall | After the host opens an empty door, switching doubles your chance of winning | Đố bạn, two sides, live experiment | xác suất, nghịch lý | |
+| 3 | Monty Hall | After the host opens an empty door, switching doubles your chance of winning | Đố bạn, two sides, live experiment | xác suất, nghịch lý | monty-hall-doors |
 | 4 | The gambler's fallacy | After five heads in a row, tails is still 50/50: the coin has no memory | Myth-buster, live experiment | xác suất, ngộ nhận | |
 | 5 | The law of large numbers | One person is a gamble, a million are a near-certainty: how insurers never lose | Live experiment, story with a twist | xác suất, thống kê | |
 

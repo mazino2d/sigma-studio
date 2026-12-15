@@ -249,6 +249,58 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // A game show's doors (Monty Hall), numbered from 1: a row, or a 10-wide
+    // grid past 6. The player's `pick` lights up at pick_at (at once without
+    // it); at open_at the doors in `open` swing open on goats (or, with
+    // `keep`, every door but the pick and that one); at switch_at an arrow
+    // offers `switch_to`. odds_at puts "1/3" over the pick and "2/3" over the
+    // rest; at odds_slide_at the "2/3" slides onto the door left shut.
+    // `player` and `host` stand under a row, labelled "Bạn" and "MC".
+    type: z.literal("doors"),
+    count: z.number().int().min(2).max(100),
+    pick: z.number().int().min(1),
+    pick_at: cue,
+    open: z.array(z.number().int().min(1)).default([]),
+    keep: z.number().int().min(1).optional(),
+    open_at: cue,
+    switch_to: z.number().int().min(1).optional(),
+    switch_at: cue,
+    odds_at: cue,
+    odds_slide_at: cue,
+    player: character.optional(),
+    host: character.optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The prizes behind the doors (Monty Hall): a car at car_at, two goats at
+    // goats_at, then the rule in a banner at rule_at.
+    type: z.literal("prizes"),
+    car_label: z.string().default("1 xe hơi"),
+    goat_label: z.string().default("con dê"),
+    car_at: cue,
+    goats_at: cue,
+    rule: z.string().optional(),
+    rule_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A computer playing Monty Hall `total` times from start_at to end_at:
+    // a game counter, three mini doors per game, and two tallies growing.
+    // A fixed, seeded run in which keeping wins exactly keep_wins times.
+    type: z.literal("games"),
+    total: z.number().int().min(10).max(10000),
+    keep_wins: z.number().int().nonnegative(),
+    keep: z.object({ label: z.string(), character: character.optional() }),
+    switch: z.object({ label: z.string(), character: character.optional() }),
+    start_at: cue,
+    end_at: cue,
+    double_at: cue, // a "×2 GẤP ĐÔI" stamp over the tallies
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

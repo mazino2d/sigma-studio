@@ -6,6 +6,8 @@ import { IconTile, type Icon } from "../Icons";
 import { box, colors } from "../theme";
 import { Fork, Lines, Scatter } from "./Causal";
 import { Countdown, Follow, Shout } from "./Moments";
+import { Doors, Prizes } from "./Doors";
+import { Games } from "./Games";
 import { Photos } from "./Photos";
 import { Plane } from "./Plane";
 import { Days, Dots, Meter, Versus } from "./Charts";
@@ -497,6 +499,12 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Plane shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "photos":
       return <Photos shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "doors":
+      return <Doors shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prizes":
+      return <Prizes shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "games":
+      return <Games shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

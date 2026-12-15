@@ -1,0 +1,166 @@
+id: monty-hall-doors
+title: "Ba cánh cửa: đổi hay giữ?"
+category: probability
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - "Selvin, S. (1975), \"A Problem in Probability\" (letter), The American Statistician 29(1): 67"
+  - "vos Savant, M. (1990), \"Ask Marilyn\", Parade, 9 September 1990"
+  - "Granberg, D. & Brown, T. A. (1995), \"The Monty Hall Dilemma\", Personality and Social Psychology Bulletin 21(7): 711-723 (most people stick)"
+  - https://en.wikipedia.org/wiki/Monty_Hall_problem
+cover:
+  text: "Đổi hay *giữ*?"
+  sub: "Ba cánh cửa, một chiếc xe"
+  characters: [an, phat]
+music:
+  track: playful
+  drop: twist
+# The standard rules, stated in the hook so the answer is correct: the host
+# knows where the car is, always opens a door with a goat that the player did
+# not pick, and always offers the switch. Under those rules switching wins
+# 2/3. The 1000 games are a simulation (fake numbers; `games` shot, a seeded
+# run): keep and switch are the same games, so their wins add up to 1000
+# (332 + 668).
+# Needs a `doors` shot (render builds it first): a row of doors, the player's
+# pick, doors opening on goats, an arrow for the switch, the car revealed, and
+# odds brackets ("1/3" over the pick, "2/3" over the others, sliding onto the
+# door left shut). With 100 doors it draws a small grid.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "The rule first: a car pops in, then two goats, and a banner 'Mở trúng xe = lái xe về'. Then the game show stage: three closed doors numbered 1-3, Phát as the host. An picks door 1 (it lights up); Phát opens door 3: a goat. Then the offer: an arrow from door 1 to door 2"
+    shots:
+      - type: prizes
+        car_at: "xe hơi"
+        goats_at: "chỉ có dê"
+        rule: "Mở trúng xe = lái xe về"
+        rule_at: "mang thứ đó về"
+      - type: doors
+        at: "Bạn chọn"
+        count: 3
+        host: phat
+        player: an
+        pick: 1
+        pick_at: "cửa số một"
+        open: [3]
+        open_at: "một con dê"
+        switch_to: 2
+        switch_at: "đổi sang"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "một con dê"
+    sfx:
+      - sound: pop
+        at: "một con dê"
+    narration: >-
+      Một chiếc *xe hơi* đang chờ bạn sau một trong ba cánh cửa, | hai cửa còn lại chỉ có dê, |
+      và bạn mở trúng cửa nào thì *mang thứ đó về*. | Bạn chọn cửa số một, |
+      rồi MC, người biết xe nằm ở đâu, mở cửa số ba ra cho bạn coi… *một con dê*. |
+      Giờ MC hỏi: bạn có muốn *đổi sang cửa số hai* không?
+  - id: situation
+    beat: situation
+    visual: "An shrugs with '50/50?' in a speech bubble; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: shout
+        character: an
+        label: "Người chơi"
+        text: "50/50 mà, giữ!"
+      - type: countdown
+        at: "Còn bạn"
+        question: "Bạn đổi hay giữ?"
+        options: ["Đổi", "Giữ"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Còn bạn"
+    narration: >-
+      Đa số mọi người sẽ giữ nguyên, | vì nghĩ còn hai cửa thì *năm mươi năm mươi*, đổi chi cho mệt. |
+      Còn bạn, *đổi hay giữ*?
+  - id: twist
+    beat: trap
+    visual: "The computer plays: a dark screen with a blinking 'MÁY ĐANG CHƠI' light and a game counter; three mini doors show each game (the pick lit, then the car and goats), 'GIỮ ✓/✗' and 'ĐỔI ✓/✗' under them; slow for the first games, then racing to 1000 with ticking, the progress bar filling and the two tally bars growing to 332 and 668; then a '×2 GẤP ĐÔI' stamp over them"
+    shots:
+      - type: games
+        total: 1000
+        keep_wins: 332
+        keep: { label: "Luôn giữ", character: an }
+        switch: { label: "Luôn đổi", character: binh }
+        start_at: "chơi thử"
+        end_at: "Kết quả"
+        double_at: "gấp đôi"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "gấp đôi"
+        big: true
+    hold: 1
+    narration: >-
+      Để chắc ăn, mình cho máy *chơi thử một nghìn ván* liền, | ván nào máy cũng chọn đại một cửa, |
+      rồi đếm xem luôn giữ thì thắng mấy ván, còn luôn đổi thì thắng mấy ván. |
+      Kết quả: luôn giữ chỉ thắng chừng *ba trăm ba mươi ván*, | còn luôn đổi thắng gần *sáu trăm bảy mươi*, |
+      tức là *gấp đôi*!
+  - id: why
+    beat: concept
+    visual: "The three doors again, all shut. A '1/3' bracket over door 1, a '2/3' bracket over doors 2 and 3 together; Phát opens door 3 on a goat and the whole '2/3' slides onto door 2"
+    shots:
+      - type: doors
+        count: 3
+        host: phat
+        pick: 1
+        odds_at: "một phần ba"
+        open: [3]
+        open_at: "mở giùm"
+        odds_slide_at: "ôm trọn"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "ôm trọn"
+        big: true
+    sfx:
+      - sound: ding
+        at: "ôm trọn"
+    narration: >-
+      Bí mật nằm ở chỗ MC *biết xe ở đâu*, và luôn mở một cửa có dê. |
+      Lúc bạn chọn, cửa của bạn chỉ có *một phần ba* cơ hội, | còn hai phần ba nằm ở hai cửa kia, |
+      mà MC đã mở giùm bạn cửa có dê trong hai cửa đó, | nên đổi là bạn ôm trọn *hai phần ba*.
+  - id: hundred
+    beat: takeaway
+    visual: "A grid of 100 small doors; the player's door 1 lights up; 98 doors flip open on goats in a wave, leaving door 1 and door 37 shut; an arrow from 1 to 37"
+    shots:
+      - type: doors
+        count: 100
+        pick: 1
+        pick_at: "chọn một"
+        keep: 37
+        open_at: "chín mươi tám"
+        switch_to: 37
+        switch_at: "có đổi"
+    mascot:
+      - mood: curious
+      - mood: laugh
+        at: "có đổi"
+        big: true
+    sfx:
+      - sound: riser
+        at: "đúng một cửa"
+    hold: 1
+    narration: >-
+      Vẫn chưa tin hả? | Tưởng tượng có *một trăm* cánh cửa, bạn chọn một, |
+      rồi MC mở *chín mươi tám* cửa toàn dê, chừa lại đúng một cửa… | giờ thì bạn có đổi không?
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Còn nhiều nghịch lý kiểu này lắm, | *theo dõi Sigma* để coi tiếp nha!

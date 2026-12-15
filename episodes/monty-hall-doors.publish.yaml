@@ -1,0 +1,9 @@
+title: "Ba cánh cửa, một chiếc xe: đổi hay giữ mới thắng?"
+description: |-
+  Bạn chọn cửa số 1, MC mở cửa số 3 ra một con dê rồi hỏi: có muốn đổi sang cửa số 2 không? Đa số sẽ giữ, vì nghĩ còn hai cửa thì năm mươi năm mươi.
+  Cho máy chơi thử 1000 ván thì người luôn đổi thắng gấp đôi người luôn giữ. Đây là bài toán Monty Hall, nghịch lý xác suất nổi tiếng: MC biết xe ở đâu, nên cửa còn lại ôm trọn 2/3 cơ hội.
+keywords: [data science, xác suất, nghịch lý, Monty Hall]
+comments:
+  - text: Lúc đầu bạn chọn đổi hay giữ? Thú thật đi nha 😆👇
+  - at: +1d
+    text: "Bạn chưa tin cũng không sao đâu 😄 Nhà toán học lừng danh Paul Erdős cũng không tin đáp án này, tới khi bạn ông cho máy tính chạy mô phỏng y như trong video, ông mới chịu. Còn bạn thì sao, tin chưa? 🚗🐐"
