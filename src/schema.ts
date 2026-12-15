@@ -249,6 +249,30 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // A game show's doors (Monty Hall), numbered from 1: a row, or a 10-wide
+    // grid past 6. The player's `pick` lights up at pick_at (at once without
+    // it); at open_at the doors in `open` swing open on goats (or, with
+    // `keep`, every door but the pick and that one); at switch_at an arrow
+    // offers `switch_to`. odds_at puts "1/3" over the pick and "2/3" over the
+    // rest; at odds_slide_at the "2/3" slides onto the door left shut.
+    // `player` and `host` stand under a row, labelled "Bạn" and "MC".
+    type: z.literal("doors"),
+    count: z.number().int().min(2).max(100),
+    pick: z.number().int().min(1),
+    pick_at: cue,
+    open: z.array(z.number().int().min(1)).default([]),
+    keep: z.number().int().min(1).optional(),
+    open_at: cue,
+    switch_to: z.number().int().min(1).optional(),
+    switch_at: cue,
+    odds_at: cue,
+    odds_slide_at: cue,
+    player: character.optional(),
+    host: character.optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),
