@@ -1,5 +1,9 @@
-# Renders a half-resolution preview of every episode on pull requests and
-# attaches it to the run. See docs/ci.md.
+# Renders a half-resolution preview of the unreleased episodes on pull
+# requests and attaches it to the run. See docs/ci.md.
+#
+# An episode is released once its tag exists. Released episodes are never
+# previewed again, and a pull request may not edit their script (only their
+# <id>.publish.yaml) unless it carries the `edit-released` label.
 #
 # `gate` is the only required check (branch protection in everything-as-code).
 # Rendering is path-filtered and the gate passes when it is skipped, so
@@ -9,6 +13,7 @@ name: CI
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +31,7 @@ jobs:
       contents: read
       pull-requests: read
     outputs:
-      render: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.render }}
+      code: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.code }}
       episodes: ${{ steps.episodes.outputs.ids }}
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +41,7 @@ jobs:
         id: filter
         with:
           filters: |
-            render:
+            code:
               - "episodes/**"
               - "src/**"
               - "scripts/**"
@@ -47,29 +52,78 @@ jobs:
               - "remotion.config.ts"
               - ".github/workflows/**"
 
-      # The episodes to render: those whose files the pull request changes,
-      # or every episode (empty) when it changes anything else that renders.
-      - id: episodes
-        if: github.event_name == 'pull_request'
+      # Released episodes: those with a tag of their id.
+      - id: released
+        run: |
+          ids=$(git ls-remote --tags origin | sed -n 's#.*refs/tags/\([^^]*\)$#\1#p' | sort -u | xargs)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "Released: ${ids:-none}"
+
+      # A released episode's script is frozen: editing it would mean new
+      # narration takes (billed) for a video that is already posted.
+      - name: Released scripts are not edited
+        if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'edit-released')
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
+          RELEASED: ${{ steps.released.outputs.ids }}
         run: |
-          changed=$(git diff --name-only "$BASE"...HEAD)
-          ids=""
-          if ! echo "$changed" | grep -qvE '^(episodes/|docs/|README|\.claude/)'; then
-            for f in $(echo "$changed" | grep -E '^episodes/[^/]+\.yaml$'); do
-              id=$(basename "$f" .yaml); id=${id%.publish}
-              if [ -f "episodes/$id.yaml" ]; then ids="$ids $id"; fi
-            done
+          status=0
+          for f in $(git diff --name-only --diff-filter=M "$BASE"...HEAD -- 'episodes/*.yaml' | grep -v '\.publish\.yaml$'); do
+            id=$(basename "$f" .yaml)
+            if [[ " $RELEASED " == *" $id "* ]]; then
+              echo "::error file=$f::$id is released; its script is frozen (edit $id.publish.yaml instead, or add the edit-released label)"
+              status=1
+            fi
+          done
+          exit $status
+
+      # The episodes to render, never a released one: those whose files the
+      # pull request changes, or every unreleased episode when it changes
+      # anything else that renders. Empty: nothing to render.
+      - id: episodes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          RELEASED: ${{ steps.released.outputs.ids }}
+        run: |
+          candidates=""
+          for f in episodes/*.yaml; do
+            case "$f" in *.publish.yaml) ;; *) candidates="$candidates $(basename "$f" .yaml)" ;; esac
+          done
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            changed=$(git diff --name-only "$BASE"...HEAD)
+            if ! echo "$changed" | grep -qvE '^(episodes/|docs/|README|\.claude/)'; then
+              candidates=""
+              for f in $(echo "$changed" | grep -E '^episodes/[^/]+\.yaml$'); do
+                id=$(basename "$f" .yaml); candidates="$candidates ${id%.publish}"
+              done
+            fi
           fi
+          ids=""
+          for id in $candidates; do
+            if [ -f "episodes/$id.yaml" ] && [[ " $RELEASED " != *" $id "* ]]; then ids="$ids $id"; fi
+          done
           # shellcheck disable=SC2086 # split into words on purpose
           ids=$(printf '%s\n' $ids | sort -u | xargs)
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
-          echo "Episodes: ${ids:-all}"
+          echo "Episodes to render: ${ids:-none}"
+
+  typecheck:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
 
   render:
-    needs: changes
-    if: needs.changes.outputs.render == 'true'
+    needs: [changes, typecheck]
+    if: needs.changes.outputs.episodes != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -84,8 +138,6 @@ jobs:
           cache: npm
 
       - run: npm ci
-
-      - run: npm run typecheck
 
       - uses: google-github-actions/auth@v2
         with:
@@ -123,7 +175,7 @@ jobs:
           retention-days: 14
 
   gate:
-    needs: [changes, render]
+    needs: [changes, typecheck, render]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 2
