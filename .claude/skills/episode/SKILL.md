@@ -6,7 +6,7 @@ argument-hint: "[write <id>|review <id>|publish <id>]"
 
 # Sigma Studio episode writer
 
-Sigma Studio makes 20–60 second vertical videos, narrated in Vietnamese, each
+Sigma Studio makes 20–90 second vertical videos, narrated in Vietnamese, each
 giving one insight from data science, understood in about a minute, as a
 standalone story. There is no shared setting, no season and no episode number: videos are posted and
 taken down in any order. This skill owns what a video *says*. How it looks
@@ -96,8 +96,10 @@ shot and one line asking to follow Sigma, tied to what this video gave the
 viewer ("Muốn khỏi bị số liệu lừa, thì theo dõi Sigma nha!"). Never reuse the
 words of a recent video; check `episodes/` for the last few.
 
-**Length.** 20 to 60 seconds, whatever the idea needs: a sharp quiz can be
-25 s and loop; a story with a setup needs 50. Say why you chose the length.
+**Length.** 20 to 90 seconds, whatever the idea needs (90 s is the Facebook
+Reels limit, so never past it): a sharp quiz can be
+25 s and loop; a story with a setup needs 50; a puzzle explained step by step,
+with its rules and a simulation, may need 80. Say why you chose the length.
 
 **Visual rhythm.** Change the shot or add an element every 2–4 seconds; a
 single picture held for 20 seconds loses people.
@@ -115,8 +117,9 @@ Steps:
    `src/schema.ts` for the values); a format may use them in any order, skip
    some or repeat one.
 4. Write the narration to length. The voice (a Gemini voice whose pace
-   follows the content; see `render`) runs at about **4 syllables per second**
-   on average, including pauses, so 20–60 s is **80–240 syllables** (count
+   follows the content; see `render`) runs at about **3.5 syllables per
+   second** on average, including pauses (the `southern-male` voice, measured
+   on monty-hall-doors), so 20–90 s is **70–300 syllables** (count
    space-separated words, without the `|` marks). Count, don't guess, and
    report the count.
 5. Write for the ear, like a creator telling a friend something gripping:
@@ -266,7 +269,7 @@ id and a concrete fix:
   every 2–4 seconds.
 - **Shape** — the format chosen suits the idea; the tone holds throughout; the
   ending is not a stock phrase repeated from other videos.
-- **Length** — 70–210 syllables, matching the length chosen and its reason;
+- **Length** — 70–300 syllables (at most 90 s with holds), matching the length chosen and its reason;
   flag scenes that run long.
 - **Wording** — the wording review above; list choices, don't apply them.
 - **Ear** — sentences a listener can follow once; terms explained on first use;

@@ -273,6 +273,34 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // The prizes behind the doors (Monty Hall): a car at car_at, two goats at
+    // goats_at, then the rule in a banner at rule_at.
+    type: z.literal("prizes"),
+    car_label: z.string().default("1 xe hơi"),
+    goat_label: z.string().default("con dê"),
+    car_at: cue,
+    goats_at: cue,
+    rule: z.string().optional(),
+    rule_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A computer playing Monty Hall `total` times from start_at to end_at:
+    // a game counter, three mini doors per game, and two tallies growing.
+    // A fixed, seeded run in which keeping wins exactly keep_wins times.
+    type: z.literal("games"),
+    total: z.number().int().min(10).max(10000),
+    keep_wins: z.number().int().nonnegative(),
+    keep: z.object({ label: z.string(), character: character.optional() }),
+    switch: z.object({ label: z.string(), character: character.optional() }),
+    start_at: cue,
+    end_at: cue,
+    double_at: cue, // a "×2 GẤP ĐÔI" stamp over the tallies
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

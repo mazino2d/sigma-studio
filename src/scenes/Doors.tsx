@@ -14,7 +14,7 @@ const door = "#B45309";
 const doorDark = "#7C2D12";
 
 // A goat's head, drawn on a 100×100 viewBox.
-const Goat = ({ size }: { size: number }) => (
+export const Goat = ({ size }: { size: number }) => (
   <svg viewBox="0 0 100 100" width={size} height={size}>
     <g stroke={ink} strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
       <path d="M34 26 Q22 6 10 14" fill="none" />
@@ -29,6 +29,64 @@ const Goat = ({ size }: { size: number }) => (
     </g>
   </svg>
 );
+
+// A red car from the side, drawn on a 100×100 viewBox.
+export const Car = ({ size }: { size: number }) => (
+  <svg viewBox="0 0 100 100" width={size} height={size}>
+    <g stroke={ink} strokeWidth="5" strokeLinejoin="round">
+      <path d="M8 66 L8 52 Q10 44 22 42 L32 28 Q36 24 44 24 L64 24 Q70 24 74 30 L82 42 Q92 44 93 54 L93 66 Z" fill="#EF4444" />
+      <path d="M36 30 L46 30 L46 42 L28 42 Z M52 30 L64 30 Q67 30 69 33 L75 42 L52 42 Z" fill="#7DD3FC" />
+      <circle cx="27" cy="68" r="11" fill={ink} />
+      <circle cx="74" cy="68" r="11" fill={ink} />
+      <circle cx="27" cy="68" r="4" fill={colors.muted} stroke="none" />
+      <circle cx="74" cy="68" r="4" fill={colors.muted} stroke="none" />
+    </g>
+  </svg>
+);
+
+// The prizes and the rule: a car and two goats pop in, then a banner says
+// what opening the right door wins.
+export const Prizes = ({ shot, durationInFrames, unit, cue }: Props<"prizes">) => {
+  const items = [
+    { at: shot.car_at, car: true },
+    { at: shot.goats_at, car: false },
+    { at: shot.goats_at, car: false },
+  ];
+  return (
+    <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 46 * unit }}>
+      <div style={{ display: "flex", gap: 30 * unit, alignItems: "flex-end" }}>
+        {items.map((it, i) => (
+          <Prize key={i} delay={(cue(it.at) ?? Math.round(durationInFrames * 0.1)) + (i === 2 ? 6 : 0)} unit={unit} car={it.car} label={it.car ? shot.car_label : shot.goat_label} />
+        ))}
+      </div>
+      {shot.rule && <Rule text={shot.rule} delay={cue(shot.rule_at) ?? Math.round(durationInFrames * 0.6)} unit={unit} />}
+      <Sfx name="pop" delay={cue(shot.car_at) ?? Math.round(durationInFrames * 0.1)} volume={0.4} />
+      <Sfx name="boing" delay={cue(shot.goats_at) ?? Math.round(durationInFrames * 0.1)} volume={0.3} />
+      {shot.rule && <Sfx name="ding" delay={cue(shot.rule_at) ?? Math.round(durationInFrames * 0.6)} volume={0.35} />}
+    </div>
+  );
+};
+
+const Prize = ({ delay, unit, car, label }: { delay: number; unit: number; car: boolean; label: string }) => {
+  const pop = usePop(delay);
+  return (
+    <div style={{ ...pop, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 * unit }}>
+      <div style={{ ...box(unit), background: car ? colors.main : colors.white, padding: 14 * unit, display: "flex" }}>
+        {car ? <Car size={240 * unit} /> : <Goat size={170 * unit} />}
+      </div>
+      <div style={{ fontSize: 38 * unit, fontWeight: 900 }}>{label}</div>
+    </div>
+  );
+};
+
+const Rule = ({ text, delay, unit }: { text: string; delay: number; unit: number }) => {
+  const pop = usePop(delay);
+  return (
+    <div style={{ ...pop, ...box(unit), background: colors.orange, padding: `${14 * unit}px ${30 * unit}px`, fontSize: 52 * unit, fontWeight: 900, textAlign: "center", transform: `${pop.transform} rotate(-2deg)` }}>
+      {text}
+    </div>
+  );
+};
 
 export const Doors = ({ shot, durationInFrames, unit, cue }: Props<"doors">) => {
   const frame = useCurrentFrame();
