@@ -179,7 +179,9 @@ Steps:
    and show the user the narration read straight through, with the syllable
    count and estimated duration.
 11. Review the wording with the user (below) before anything is rendered for
-    real, and again whenever the narration changes.
+    real, and again whenever the narration changes. The voice is generated
+    only by the PR preview (cost: every Gemini call is billed), so settle the
+    wording first and push it in one go rather than line by line.
 
 ### Wording review
 

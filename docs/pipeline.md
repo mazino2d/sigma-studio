@@ -10,7 +10,7 @@ episode YAML → TTS narration → Whisper word timings → Remotion render → 
 
 ```bash
 npm ci
-export GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)   # Text-to-Speech, billed to mazino2d-as-se1-sigma
+export GOOGLE_ACCESS_TOKEN=$(gcloud auth print-access-token)   # reads stored narration takes from the voice bucket
 npm run render -- bayes-fraud-alert            # → out/bayes-fraud-alert/bayes-fraud-alert-portrait.mp4 and .srt
 npm run render -- bayes-fraud-alert --preview  # half resolution
 npm run studio                         # Remotion Studio, after a build
@@ -18,7 +18,7 @@ npm run brand                          # channel artwork → brand/
 npm run publish:youtube -- bayes-fraud-alert --dry-run   # what a release would post (also publish:facebook)
 ```
 
-Narration and word timings are cached in `.cache/` by content hash, and every narration take is also kept in a bucket so a release uses the take its preview had ([ci.md](ci.md#narration-takes)). Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
+Narration and word timings are cached in `.cache/` by content hash, and every narration take is also kept in a bucket so a release uses the take its preview had ([ci.md](ci.md#narration-takes)). Narration is synthesised only in a pull request preview, to keep Gemini calls (and cost) down: a local build downloads the takes the preview stored and fails on a scene that has none yet, so push script changes to a PR first. Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
 
 ## Choices
 
@@ -26,7 +26,7 @@ Narration and word timings are cached in `.cache/` by content hash, and every na
 | --- | --- |
 | Scripts | One YAML file per video in `episodes/`, validated with the zod schema in `src/schema.ts` |
 | Rendering | [Remotion](https://www.remotion.dev), 9:16 at 1080p |
-| Narration | Google Cloud Text-to-Speech, Gemini voice `Charon` (`gemini-2.5-flash-tts`, a short-video explainer prompt whose pace follows the content), with a pronunciation dictionary (`pronunciations.yaml`) |
+| Narration | Google Cloud Text-to-Speech, Gemini voice `Charon` (`gemini-2.5-flash-tts`; the `voice` in the script picks the prompt: `southern-male`, the default, pins one Southern (Saigon) male narrator for every scene; older videos keep `charon`; both share a short-video explainer delivery whose pace follows the content), with a pronunciation dictionary (`pronunciations.yaml`) |
 | Music and sound | An optional CC0 music bed per episode (FreePD, `src/music.ts`; downloaded and cached at build time, never committed), ducked under the voice and cut at the twist; sound effects synthesised by `scripts/sfx.sh`, cued by shots, moods and a scene's `sfx` |
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |

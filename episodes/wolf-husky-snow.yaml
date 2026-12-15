@@ -1,6 +1,7 @@
 id: wolf-husky-snow
 title: "AI gọi husky là sói, vì nhìn… tuyết"
 category: ml
+voice: charon
 disclaimer: false
 captions:
   burn_in: [portrait]

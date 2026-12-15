@@ -101,14 +101,16 @@ jobs:
           key: build-${{ hashFiles('episodes/**', 'pronunciations.yaml', 'scripts/build.ts') }}
           restore-keys: build-
 
-      # Synthesises only the narration takes missing from the voice bucket
-      # and stores them; the release build uses exactly these (scripts/build.ts).
+      # The only place narration is synthesised (VOICE_TAKES=new): only the
+      # takes missing from the voice bucket, which it stores; local and
+      # release builds only download them (scripts/build.ts).
       - name: Render previews
         run: |
           # shellcheck disable=SC2086 # one argument per episode id
           npm run render -- $EPISODES --preview
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          VOICE_TAKES: new
           EPISODES: ${{ needs.changes.outputs.episodes }}
 
       - uses: actions/upload-artifact@v4

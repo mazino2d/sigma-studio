@@ -27,7 +27,7 @@ import {
 import { captionChunks } from "../src/lib/captions";
 import { MUSIC, type MusicTrack } from "../src/music";
 import { findPhrase, normalise, stripPunctuation } from "../src/lib/text";
-import { episodeSchema, type Episode, type Timeline, type TimelineScene, type Word } from "../src/schema";
+import { episodeSchema, type Episode, type VoiceName, type Timeline, type TimelineScene, type Word } from "../src/schema";
 
 // A Gemini voice reads with natural rises and falls. The prompt sets the
 // delivery: a short-video explainer whose pace follows the content (brisk
@@ -35,7 +35,8 @@ import { episodeSchema, type Episode, type Timeline, type TimelineScene, type Wo
 // moderate emphasis, never a performance. No fixed speed-up: the pace is the
 // voice's own.
 const VOICE = { languageCode: "vi-VN", name: "Charon", modelName: "gemini-2.5-flash-tts" };
-const STYLE =
+// The delivery shared by every voice.
+const DELIVERY =
   "Read this in Vietnamese like a creator of short explainer videos on TikTok, telling a story naturally to the viewer. " +
   "The overall pace is fast and energetic, as in a TikTok video, with no long pauses between phrases. " +
   "Within that, let the pace follow the content: rattle through setup and lists; ease off only slightly on a question, the twist or the key line, and stress it. " +
@@ -44,6 +45,25 @@ const STYLE =
   "Say English words the English way, as a Vietnamese speaker fluent in English would: \"husky\" is \"HUS-kee\", never Vietnamised. " +
   "Keep every Vietnamese tone exact; a wrong tone makes a different word (\"chỗ\" is a place, \"chó\" is a dog). " +
   "Say the last word of every sentence fully and clearly, never clipped or swallowed.";
+// Each episode names its voice (`voice` in the script). A voice's prompt never
+// changes once a video uses it: the prompt is part of every take's key, so a
+// change would synthesise (and bill) every take of those videos again. A new
+// prompt is a new entry here, used by new episodes.
+const VOICES = {
+  // The first prompt, before the narrator was pinned: kept for the videos
+  // already made with it.
+  charon: { voice: VOICE, prompt: DELIVERY },
+  // One Southern (Saigon) male narrator in every scene. Each scene is its own
+  // call, so the prompt pins the speaker before the delivery.
+  "southern-male": {
+    voice: VOICE,
+    prompt:
+      "You are the one narrator of the whole video: a Vietnamese man in his late twenties from Saigon, speaking with a natural Southern Vietnamese accent (giọng nam miền Nam, Sài Gòn). " +
+      "This text is one part of that video; keep exactly the same voice, accent, pitch and energy as in every other part, so the parts sound like one continuous recording. " +
+      "Never switch to a Northern or Central accent. " +
+      DELIVERY,
+  },
+} satisfies Record<VoiceName, { voice: typeof VOICE; prompt: string }>;
 const SAMPLE_RATE = 24000;
 const SCENE_GAP_MS = 250;
 // No spoken word takes this long; one that does is covering for a glitch.
@@ -56,12 +76,12 @@ const PROJECT = process.env.GCP_PROJECT_ID ?? "mazino2d-as-se1-sigma";
 const root = process.cwd();
 const cacheDir = path.join(root, ".cache");
 // Every narration take is kept in this bucket once made, because the Gemini
-// voices give a different take on every call: previews (and local builds)
-// synthesise the takes missing from it and store them; release builds set
-// VOICE_TAKES=stored and only download them, so a released video has the
-// take that was reviewed.
+// voices give a different take on every call. Only the pull request preview
+// (VOICE_TAKES=new) synthesises the takes missing from it and stores them, so
+// each take is paid for once; every other build (local, release) only
+// downloads, so a released video has the take that was reviewed.
 const VOICE_BUCKET = process.env.VOICE_BUCKET ?? `${PROJECT}-voice`;
-const STORED_ONLY = process.env.VOICE_TAKES === "stored";
+const STORED_ONLY = process.env.VOICE_TAKES !== "new";
 
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
@@ -140,10 +160,11 @@ const API_RETRY_MS = 15000;
 
 type Take = { file: string; raw: string; key: string; stored: boolean };
 
-async function synthesise(text: string, take: number): Promise<Take> {
+async function synthesise(text: string, take: number, voiceName: VoiceName): Promise<Take> {
+  const { voice, prompt } = VOICES[voiceName];
   const request = {
-    input: { text, prompt: STYLE },
-    voice: VOICE,
+    input: { text, prompt },
+    voice,
     audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: SAMPLE_RATE },
   };
   // Take 1 keeps the key it had before takes were numbered.
@@ -169,7 +190,7 @@ async function synthesise(text: string, take: number): Promise<Take> {
     return { file, raw, key, stored: true };
   }
   if (STORED_ONLY) {
-    throw new Error(`No stored take for "${text.slice(0, 60)}…" (take ${take}): build the episode in a pull request preview first.`);
+    throw new Error(`No stored take for "${text.slice(0, 60)}…" (take ${take}): push it to a pull request: only its preview synthesises narration (VOICE_TAKES=new).`);
   }
 
   let audio: Buffer = Buffer.alloc(0);
@@ -484,7 +505,7 @@ async function build(id: string) {
     let heard: Awaited<ReturnType<typeof whisperWords>> = [];
     let times: { startMs: number; endMs: number }[] = [];
     for (let attempt = 1; ; attempt++) {
-      take = await synthesise(forSpeech(narration, pronunciations), scene.take);
+      take = await synthesise(forSpeech(narration, pronunciations), scene.take, episode.voice);
       audio = take.file;
       heard = await whisperWords(audio);
       times = align(display, heard, wavDurationMs(audio));

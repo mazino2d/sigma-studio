@@ -299,6 +299,10 @@ export const CATEGORIES = {
 } as const;
 export const categorySchema = z.enum(Object.keys(CATEGORIES) as [keyof typeof CATEGORIES, ...(keyof typeof CATEGORIES)[]]);
 
+export const VOICE_NAMES = ["charon", "southern-male"] as const;
+export const voiceSchema = z.enum(VOICE_NAMES);
+export type VoiceName = z.infer<typeof voiceSchema>;
+
 export const episodeSchema = z.object({
   // A short English slug, e.g. bayes-fraud-alert. It is also the file name
   // (episodes/<id>.yaml) and the release tag. Videos carry no number, so they
@@ -306,6 +310,9 @@ export const episodeSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: z.string(),
   category: categorySchema,
+  // The narrator (VOICES in scripts/build.ts). New videos use southern-male;
+  // a video keeps the voice it was made with, so its takes are never redone.
+  voice: voiceSchema.default("southern-male"),
   // Adds "not financial advice" to the post description (never the video).
   disclaimer: z.boolean().default(false),
   captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),
