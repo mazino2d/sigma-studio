@@ -21,8 +21,11 @@ npm run render -- <id>              # 1080p → out/<id>/<id>-portrait.mp4 + .sr
 npm run render -- <id> --preview    # half resolution, for a quick look
 ```
 
-The token is only needed when narration changed: everything else is cached in
-`.cache/` by content hash. Report the build log: per-scene duration and how
+The token reads the narration takes from the voice bucket; a local build never
+synthesises. A scene whose narration is new or changed has no take until its
+PR preview makes one, so push the script to the PR first, then build locally
+(or use the preview CI attaches). Everything else is cached in `.cache/` by
+content hash. Report the build log: per-scene duration and how
 much of each scene whisper heard (below ~70 % usually means a pronunciation
 problem).
 
@@ -50,7 +53,28 @@ is ready:
 Narration comes from Google Cloud Text-to-Speech with a Gemini voice
 (`gemini-2.5-flash-tts`, `Charon`), set in `scripts/build.ts`:
 
-- `STYLE` is the prompt that sets the delivery: a natural short-video
+- **Voice is generated only in a pull request.** Every Gemini call costs
+  money, so only the PR preview (`VOICE_TAKES=new` in `preview.yml`)
+  synthesises narration; local builds and releases only download stored
+  takes and fail on a missing one. Never set `VOICE_TAKES=new` locally and
+  never call Text-to-Speech by hand to try a line: change the script, push
+  to the PR, and review the preview CI attaches. Batch script edits into one
+  push so each scene is synthesised once, not once per tweak.
+- **One Southern male voice for the whole video.** New episodes use the
+  `southern-male` voice (the default of `voice` in the script): each scene is
+  its own call, so its prompt starts by pinning the speaker, one man in his
+  late twenties from Saigon with a natural Southern accent, the same voice,
+  accent, pitch and energy in every part. When reviewing a preview, listen
+  for a scene whose accent or pitch drifts (Northern tones, a different
+  "person"): raise that scene's `take` in the PR rather than editing a prompt.
+- **Old videos keep their voice.** The prompt is part of every take's key, so
+  editing a voice's prompt would synthesise every video using it again. A
+  voice in `VOICES` (`scripts/build.ts`) is therefore frozen once used; a new
+  prompt is a new entry, and new episodes opt in. Videos made before the
+  Southern narrator have `voice: charon`; never move them to another voice
+  unless the user asks.
+
+- `DELIVERY` is the prompt part that sets the delivery: a natural short-video
   explainer, fast overall, whose pace follows the content (rattling through
   the story, easing off only slightly on the question, the twist and the
   point), moderate emphasis, no acting. It must ask for a fast overall pace:
@@ -61,13 +85,13 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
 - No fixed speed-up: a constant `atempo` made the whole video uniformly fast
   and stiff. If an episode runs long, cut words rather than speeding it up.
 - Every take is kept in the `mazino2d-as-se1-sigma-voice` bucket once
-  accepted (`docs/ci.md#narration-takes`): previews and local builds create
-  the missing ones, the release build only downloads (`VOICE_TAKES=stored`),
-  so the released voice is the one reviewed. A local build needs the user's
-  gcloud token and stores its takes too. To replace a bad take, raise the
-  scene's `take` (`take: 2`); stored takes are never overwritten.
-- Changing `VOICE` or `STYLE` changes the key, so every scene of an episode is
-  synthesised again on its next build (and needs reviewing again).
+  accepted (`docs/ci.md#narration-takes`): the PR preview creates the
+  missing ones, every other build only downloads them, so the released voice
+  is the one reviewed. A local build needs the user's gcloud token to read
+  the bucket. To replace a bad take, raise the scene's `take` (`take: 2`) in
+  the PR; stored takes are never overwritten.
+- `DELIVERY` (the shared pace and pronunciation part) is also the whole
+  `charon` prompt, so it is frozen too.
 - Gemini leaves silence around the words, sometimes seconds of it: the build
   trims each take to its sound (keeping 80 ms before and 200 ms after) into a
   `.trimmed.wav` next to the raw take in `.cache/tts`.
@@ -118,9 +142,9 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
 
 - **Mispronounced term**: add it to `pronunciations.yaml` (as written → how a
   Vietnamese reader would spell the sound). English words a Vietnamese viewer
-  knows in English (husky) are better left as written and covered by `STYLE`:
+  knows in English (husky) are better left as written and covered by the voice prompt:
   a respelling such as "hớt ki" came out as "hớt cây". A wrong tone on a
-  Vietnamese word ("chỗ" heard as "chó") is a `STYLE` issue too. Rebuild and confirm with whisper.
+  Vietnamese word ("chỗ" heard as "chó") is a voice prompt issue too (a fix there is a new `VOICES` entry: used ones are frozen). Rebuild and confirm with whisper.
   A key in capitals (`AI`, `OTP`) matches only in capitals; any other key
   matches regardless of case, so never add a lower-case key that is also a
   Vietnamese word (`ai`, `model` is fine).

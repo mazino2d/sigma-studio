@@ -1,6 +1,7 @@
 id: survivorship-bombers
 title: "Máy bay trúng đạn, bọc thép chỗ nào?"
 category: misleading
+voice: charon
 disclaimer: false
 captions:
   burn_in: [portrait]
