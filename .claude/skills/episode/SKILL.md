@@ -116,23 +116,57 @@ Steps:
 3. Split the chosen shape into scenes. `beat` labels each scene's job (see
    `src/schema.ts` for the values); a format may use them in any order, skip
    some or repeat one.
-4. Write the narration to length. The voice (a Gemini voice whose pace
-   follows the content; see `render`) runs at about **3.5 syllables per
-   second** on average, including pauses (the `southern-male` voice, measured
-   on monty-hall-doors), so 20–90 s is **70–300 syllables** (count
-   space-separated words, without the `|` marks). Count, don't guess, and
-   report the count.
+4. The voice: new videos leave `voice` and `speed` out and get the default,
+   `vieneu-hai-dang` (VieNeu-TTS, a natural Northern male) at speed 1.15, a
+   brisk TikTok pace. It is free, built locally, and reads the inline tags
+   below. Pick another voice only when the user asks (`vieneu-thai-son`, a
+   Southern storyteller; `vieneu-duc-tri`, softer; the Gemini voices
+   `southern-male` and `charon` are only for the videos already made with
+   them). Write the narration to length: the default runs at about **4.5
+   syllables per second** including pauses (monty-hall-remake: 328 syllables,
+   72 s). 20–90 s is **90–380 syllables**, but the best videos stay at
+   60–75 s, **270–330 syllables** (count space-separated words, without the
+   `|` marks and tags). Count, don't guess, and report the count and the
+   estimated length.
 5. Write for the ear, like a creator telling a friend something gripping:
-   - **Flowing sentences, not fragments.** Join a thought into one sentence
-     that runs with spoken links ("vì", "nên", "mà", "thì", "để mà", "chỉ là")
-     instead of three clipped ones; choppy lines sound like a list being read.
-     Most sentences are 12–30 words, with a short one now and then for a punch.
+   - **Whole sentences that flow into each other.** Every sentence has its
+     subject and its verb and says one complete thought; never a clipped
+     fragment ("Thế chiến hai." / "Máy bay về, chi chít vết đạn." → "Hồi Thế
+     chiến thứ hai, mỗi lần máy bay ném bom trở về là thân nó chi chít vết
+     đạn."). Join a thought into one sentence that runs with spoken links
+     ("vì", "nên", "mà", "thì", "rồi", "trong khi", "tức là", "để mà"), and
+     open the next sentence from where the last one ended ("Rồi…", "Nhưng
+     mà…", "Vậy thì…", "Kết quả là…"), so the scene reads as one story told in
+     one breath, not a list. Most sentences are 15–30 words; a short one is
+     allowed only for a punch, and it still is a full sentence ("Vẫn chưa tin
+     hả?").
+   - **The `|` marks are for captions only**, never a pause: don't break a
+     sentence into pieces to fit captions; write the sentence first, then
+     place the marks.
    - **Feeling in the words.** Talk to the viewer as "bạn", put them in the
      story ("Nếu bạn là chỉ huy…, bạn sẽ…?"), give stakes ("để cứu mạng phi
      công của mình"), let surprise and doubt show ("Vậy thì quá dễ rồi đúng
      không…", "Nhưng… lại nói một câu ngược đời"). The voice reads phrasing
      and punctuation, so `?`, `!`, `…` and commas shape the delivery; don't
-     write stage directions, the voice prompt is fixed in the build.
+     write stage directions in words.
+   - **Inline tags (VieNeu voices only).** The voice reads `[cười]` (a soft
+     laugh), `[thở dài]` (a sigh), `[hắng giọng]` (clearing the throat) and
+     `[ừm]` (a hesitation) as sounds, and `[0.5]` is a pause of that many
+     seconds (`[0.3]`–`[1]` is the useful range, at most `[10]`). Captions
+     never show them. Use them like seasoning, two to four per video, each
+     where a person would really make that sound: `[ừm]` before a doubt
+     ("[ừm] Vẫn chưa tin hả?"), `[cười]` after the joke or the punchline,
+     `[thở dài]` before the bad news, `[hắng giọng]` before "now seriously",
+     and a pause `[0.3]`–`[0.5]` right before a reveal or after the question
+     to the viewer. A tag goes after the punctuation of the phrase it colours
+     ("…có đổi không? [cười]"). Any other tag fails the build (`[shh]` and
+     `[suỵt]` are read as noise by the open model). Gemini voices take no
+     tags.
+   - **Pace.** `speed` (0.5–3) speeds the take up or down after it is made,
+     keeping the pitch; left out, the voice's own default applies (1.15 for
+     `vieneu-hai-dang`). Set it on a scene only to change that scene
+     (`speed: 1` for a slow emotional moment). Stay within 0.9–1.3: further
+     out it sounds unnatural.
    - **Pace comes from the writing.** The voice runs brisk through story and
      lists and slows on questions, twists and the point, so pace is set by
      what each sentence does: keep setup moving in long flowing sentences, and
@@ -182,9 +216,11 @@ Steps:
    and show the user the narration read straight through, with the syllable
    count and estimated duration.
 11. Review the wording with the user (below) before anything is rendered for
-    real, and again whenever the narration changes. The voice is generated
-    only by the PR preview (cost: every Gemini call is billed), so settle the
-    wording first and push it in one go rather than line by line.
+    real, and again whenever the narration changes. Then render it locally
+    with `VOICE_TAKES=local npm run render -- <id>` (see `render`), check
+    whisper's coverage per scene, and send the user the 720p preview to
+    listen to before pushing. (A Gemini voice, for the old videos only, is
+    generated only by the PR preview, since every call is billed.)
 
 ### Wording review
 
@@ -202,6 +238,11 @@ Look for:
   not "biểu đồ rõ ràng"); no stiff or bookish phrasing.
 - **Stumbles**: the same word twice in a row ("thứ thứ"), tongue-twisters,
   sounds the voice or whisper got wrong in the last build.
+- **Flow between sentences**: each sentence picks up from the last; a scene
+  that reads like separate facts gets joined with links ("rồi", "nên",
+  "trong khi", "tức là").
+- **Tags**: two to four per video, each where a person would make that
+  sound; none stacked; a pause before a reveal rather than after it.
 - **Complete phrases**: nothing clipped ("đuối nước cũng nhiều" → "cũng lắm vụ
   đuối nước"); small words that make speech natural ("chưa chắc *đã*").
 - **Precise enough**: the word says what the picture shows ("ngang nhau" over
@@ -269,7 +310,7 @@ id and a concrete fix:
   every 2–4 seconds.
 - **Shape** — the format chosen suits the idea; the tone holds throughout; the
   ending is not a stock phrase repeated from other videos.
-- **Length** — 70–300 syllables (at most 90 s with holds), matching the length chosen and its reason;
+- **Length** — 90–380 syllables at the default voice, best 270–330 (at most 90 s with holds), matching the length chosen and its reason;
   flag scenes that run long.
 - **Wording** — the wording review above; list choices, don't apply them.
 - **Ear** — sentences a listener can follow once; terms explained on first use;

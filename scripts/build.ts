@@ -1,7 +1,7 @@
 // Builds everything an episode's render needs, from its script:
 //   episodes/<id>.yaml
-//     → narration per scene (Google Cloud Text-to-Speech, Gemini voice; cached
-//       by content hash)
+//     → narration per scene (Google Cloud Text-to-Speech, Gemini voice, or a
+//       VieNeu-TTS voice run locally; cached by content hash)
 //     → word timings (whisper.cpp on the narration, cached; text from the script)
 //     → public/build/<id>/timeline.json + one .wav per scene (read by the composition)
 //     → out/<id>/<id>.srt
@@ -63,7 +63,17 @@ const VOICES = {
       "Never switch to a Northern or Central accent. " +
       DELIVERY,
   },
-} satisfies Record<VoiceName, { voice: typeof VOICE; prompt: string }>;
+  // VieNeu-TTS presets, run on this machine by scripts/vieneu_take.py: free,
+  // and they read the inline tags ([cười], [0.5]…). `speed` is the pace an
+  // episode gets when it sets none. Hải Đăng (Northern male) is the default
+  // voice; at 1.15 it has a TikTok pace (monty-hall-remake: 72 s).
+  "vieneu-hai-dang": { preset: "Hải Đăng", speed: 1.15 },
+  // Southern male presets.
+  "vieneu-thai-son": { preset: "Thái Sơn" },
+  "vieneu-duc-tri": { preset: "Đức Trí" },
+} satisfies Record<VoiceName, { voice: typeof VOICE; prompt: string } | { preset: string; speed?: number }>;
+// The Python with the vieneu package (scripts/vieneu-requirements.txt).
+const VIENEU_PYTHON = process.env.VIENEU_PYTHON ?? path.join(process.cwd(), ".venv-vieneu", "bin", "python");
 const SAMPLE_RATE = 24000;
 const SCENE_GAP_MS = 250;
 // No spoken word takes this long; one that does is covering for a glitch.
@@ -81,7 +91,11 @@ const cacheDir = path.join(root, ".cache");
 // each take is paid for once; every other build (local, release) only
 // downloads, so a released video has the take that was reviewed.
 const VOICE_BUCKET = process.env.VOICE_BUCKET ?? `${PROJECT}-voice`;
-const STORED_ONLY = process.env.VOICE_TAKES !== "new";
+// VOICE_TAKES=local makes the missing takes on this machine and keeps them only
+// in .cache, never reading or writing the bucket: for trying a free (VieNeu)
+// voice locally. Gemini takes cost money, so leave it to the PR preview.
+const LOCAL_ONLY = process.env.VOICE_TAKES === "local";
+const STORED_ONLY = process.env.VOICE_TAKES !== "new" && !LOCAL_ONLY;
 
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
@@ -115,6 +129,12 @@ function forSpeech(text: string, pronunciations: Record<string, string>): string
     })
     .join(" ");
 }
+
+// Inline tags in the narration: voice cues ([cười], [thở dài], [hắng giọng],
+// [ừm]) and pauses ([0.5] seconds). Only VieNeu voices read them; captions and
+// Gemini voices never see them.
+const TAG = /\[[^\]]*\]/g;
+const withoutTags = (text: string) => text.replace(/\s*\[[^\]]*\]/g, "").replace(/^\s*[,.!?…]\s*/, "");
 
 // Reads the script's markup: *emphasis* (one or more words) and "|" (end the
 // caption here; a scene with no "|" breaks after every sentence). Returns the
@@ -160,33 +180,38 @@ const API_RETRY_MS = 15000;
 
 type Take = { file: string; raw: string; key: string; stored: boolean };
 
-async function synthesise(text: string, take: number, voiceName: VoiceName): Promise<Take> {
-  const { voice, prompt } = VOICES[voiceName];
-  const request = {
-    input: { text, prompt },
-    voice,
-    audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: SAMPLE_RATE },
-  };
+async function synthesise(text: string, take: number, voiceName: VoiceName, speed: number): Promise<Take> {
+  const spec = VOICES[voiceName];
+  const gemini = "voice" in spec;
+  const request = gemini
+    ? {
+        input: { text, prompt: spec.prompt },
+        voice: spec.voice,
+        audioConfig: { audioEncoding: "LINEAR16", sampleRateHertz: SAMPLE_RATE },
+      }
+    : { engine: "vieneu", model: "v3turbo", preset: spec.preset, text };
   // Take 1 keeps the key it had before takes were numbered.
   const key = sha(take > 1 ? { request, take } : request);
   const raw = path.join(cacheDir, "tts", `${key}.wav`);
-  const file = raw.replace(/\.wav$/, ".trimmed.wav");
+  // The pace is applied after the take is made, so changing it never makes a new take.
+  const file = raw.replace(/\.wav$/, speed === 1 ? ".trimmed.wav" : `.x${speed}.trimmed.wav`);
+  const finish = (audio: Buffer) => writeFileSync(file, paced(trimSilence(audio), speed));
   const stored = existsSync(`${raw}.stored`);
   // A cached take that was cut off (from before this check) is synthesised again.
   // A release uses only takes from the bucket, never one only cached here.
-  const cut = existsSync(raw) && (endsMidWord(readFileSync(raw)) || (STORED_ONLY && !stored));
+  const cut = existsSync(raw) && ((gemini && endsMidWord(readFileSync(raw))) || (STORED_ONLY && !stored));
   if (existsSync(file) && !cut) return { file, raw, key, stored };
   if (existsSync(raw) && !cut) {
-    writeFileSync(file, trimSilence(readFileSync(raw)));
+    finish(readFileSync(raw));
     return { file, raw, key, stored };
   }
 
   mkdirSync(path.dirname(file), { recursive: true });
-  const kept = await downloadTake(key);
+  const kept = LOCAL_ONLY ? undefined : await downloadTake(key);
   if (kept) {
     writeFileSync(raw, kept);
     writeFileSync(`${raw}.stored`, "");
-    writeFileSync(file, trimSilence(kept));
+    finish(kept);
     return { file, raw, key, stored: true };
   }
   if (STORED_ONLY) {
@@ -194,15 +219,59 @@ async function synthesise(text: string, take: number, voiceName: VoiceName): Pro
   }
 
   let audio: Buffer = Buffer.alloc(0);
-  for (let attempt = 1; attempt <= TTS_ATTEMPTS; attempt++) {
-    audio = await requestSpeech(request);
-    if (!endsMidWord(audio)) break;
-    console.warn(`Text-to-speech take cut off mid-word ("${text.slice(-30)}"); synthesising again`);
+  if (!gemini) audio = vieneuSpeech(spec.preset, text, key);
+  else {
+    for (let attempt = 1; attempt <= TTS_ATTEMPTS; attempt++) {
+      audio = await requestSpeech(request);
+      if (!endsMidWord(audio)) break;
+      console.warn(`Text-to-speech take cut off mid-word ("${text.slice(-30)}"); synthesising again`);
+    }
+    if (endsMidWord(audio)) throw new Error(`Text-to-speech keeps cutting off "${text.slice(-40)}"; reword the end of that sentence.`);
   }
-  if (endsMidWord(audio)) throw new Error(`Text-to-speech keeps cutting off "${text.slice(-40)}"; reword the end of that sentence.`);
   writeFileSync(raw, audio);
-  writeFileSync(file, trimSilence(audio));
+  finish(audio);
   return { file, raw, key, stored: false };
+}
+
+// One take from a VieNeu preset (scripts/vieneu_take.py), as 16-bit mono WAV at
+// SAMPLE_RATE like the Gemini takes.
+function vieneuSpeech(preset: string, text: string, key: string): Buffer {
+  if (!existsSync(VIENEU_PYTHON)) {
+    throw new Error(
+      `No VieNeu Python at ${VIENEU_PYTHON}: run \`python3.12 -m venv .venv-vieneu && .venv-vieneu/bin/pip install -r scripts/vieneu-requirements.txt\` (or set VIENEU_PYTHON).`,
+    );
+  }
+  const dir = path.join(cacheDir, "tts", "vieneu");
+  mkdirSync(dir, { recursive: true });
+  const input = path.join(dir, `${key}.txt`);
+  const output = path.join(dir, `${key}.48k.wav`);
+  writeFileSync(input, text);
+  execFileSync(VIENEU_PYTHON, [path.join(root, "scripts", "vieneu_take.py"), preset, input, output], { stdio: ["ignore", "ignore", "inherit"] });
+  const converted = path.join(dir, `${key}.wav`);
+  execFileSync("npx", ["remotion", "ffmpeg", "-loglevel", "error", "-y", "-i", output, "-ar", String(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", converted]);
+  const audio = readFileSync(converted);
+  for (const f of [input, output, converted]) unlinkSync(f);
+  return audio;
+}
+
+// Speeds a WAV up or slows it down, keeping the pitch (ffmpeg atempo).
+// The pace of a voice when neither the episode nor the scene sets one.
+function defaultSpeed(voiceName: VoiceName): number {
+  const spec = VOICES[voiceName];
+  return "speed" in spec ? spec.speed : 1;
+}
+
+function paced(wav: Buffer, speed: number): Buffer {
+  if (speed === 1) return wav;
+  const dir = path.join(cacheDir, "tts");
+  const input = path.join(dir, `pace-${process.pid}.in.wav`);
+  const output = path.join(dir, `pace-${process.pid}.out.wav`);
+  writeFileSync(input, wav);
+  execFileSync("npx", ["remotion", "ffmpeg", "-loglevel", "error", "-y", "-i", input, "-af", `atempo=${speed}`, "-c:a", "pcm_s16le", output]);
+  const result = readFileSync(output);
+  unlinkSync(input);
+  unlinkSync(output);
+  return result;
 }
 
 const voiceObject = (key: string) => `tts/${key}.wav`;
@@ -220,7 +289,7 @@ async function downloadTake(key: string): Promise<Buffer | undefined> {
 // Keeps an accepted take. A take already in the bucket is never replaced
 // (ifGenerationMatch=0; CI may not overwrite either).
 async function storeTake(take: Take): Promise<void> {
-  if (take.stored) return;
+  if (take.stored || LOCAL_ONLY) return;
   const response = await fetch(
     `https://storage.googleapis.com/upload/storage/v1/b/${VOICE_BUCKET}/o?uploadType=media&ifGenerationMatch=0&name=${encodeURIComponent(voiceObject(take.key))}`,
     {
@@ -491,12 +560,21 @@ async function build(id: string) {
   const scenes: TimelineScene[] = [];
   let cursor = 0;
   for (const scene of episode.scenes) {
-    const parsed = parseNarration(scene.narration);
+    const tags = scene.narration.match(TAG) ?? [];
+    if (tags.length && !("preset" in VOICES[episode.voice])) {
+      throw new Error(`${scene.id}: ${tags.join(" ")}: inline tags need a vieneu-* voice`);
+    }
+    const parsed = parseNarration(withoutTags(scene.narration));
     const display = parsed.map((w) => w.text);
     for (const cue of scene.sfx ?? []) {
       if (findPhrase(display, cue.at) < 0) throw new Error(`${scene.id}: sfx ${cue.sound} at "${cue.at}" is not in the narration`);
     }
-    const narration = display.join(" ");
+    // What the voice reads: the narration without the caption markup, tags
+    // kept. Without tags it is exactly the caption words, as before tags
+    // existed, so the stored takes keep their keys.
+    const narration = tags.length
+      ? scene.narration.replace(/(^|\s)\|(?=\s|$)/g, " ").replace(/\*/g, "").replace(/\s+/g, " ").trim()
+      : display.join(" ");
     // The voice sometimes babbles a few seconds of nonsense mid-sentence. That
     // shows up as one script word stretched over the babble: synthesise again,
     // and give up after a few tries (rewording the sentence usually helps).
@@ -505,7 +583,7 @@ async function build(id: string) {
     let heard: Awaited<ReturnType<typeof whisperWords>> = [];
     let times: { startMs: number; endMs: number }[] = [];
     for (let attempt = 1; ; attempt++) {
-      take = await synthesise(forSpeech(narration, pronunciations), scene.take, episode.voice);
+      take = await synthesise(forSpeech(narration, pronunciations), scene.take, episode.voice, scene.speed ?? episode.speed ?? defaultSpeed(episode.voice));
       audio = take.file;
       heard = await whisperWords(audio);
       times = align(display, heard, wavDurationMs(audio));

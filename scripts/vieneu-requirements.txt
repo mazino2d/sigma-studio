@@ -1,0 +1,3 @@
+vieneu==3.8.7
+# vieneu 3.8.7 calls Tokenizer.encode, gone in tokenizers 1.0
+tokenizers<1
