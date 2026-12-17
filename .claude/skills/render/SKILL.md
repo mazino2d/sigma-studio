@@ -50,93 +50,49 @@ is ready:
 
 ## Voice
 
-Two engines, picked by the script's `voice`:
+Narration is VieNeu-TTS, picked by the script's `voice`:
+`vieneu-hai-dang` (the voice of every new video, at speed 1.15 unless set),
+`vieneu-thai-son`, `vieneu-duc-tri`. These are open-source v3 Turbo presets run
+on the build machine by `scripts/vieneu_take.py` (CPU, ONNX; about 10 s per
+30 s of speech on an M1), so they cost nothing.
 
-- **VieNeu-TTS** (`vieneu-hai-dang`, the voice of every new video, at speed
-  1.15 unless set; `vieneu-thai-son`, `vieneu-duc-tri`): open-source v3 Turbo
-  presets run on the build machine by `scripts/vieneu_take.py` (CPU, ONNX;
-  about 10 s per 30 s of speech on an M1). Free, so it can be built locally:
-  set up once with `python3.12 -m venv .venv-vieneu &&
-  .venv-vieneu/bin/pip install -r scripts/vieneu-requirements.txt`, then
-  `VOICE_TAKES=local npm run render -- <id>` makes the missing takes and keeps
-  them only in `.cache` (the bucket is neither read nor written). The PR
-  preview still stores the takes it makes, so the release uses the reviewed
-  take. It reads `[cười]`, `[thở dài]`, `[hắng giọng]` and `[ừm]` as sounds;
-  pauses (`[0.5]`) are cut in by the script, since the open model reads a
-  number aloud; any other tag stops the build. Captions drop the tags. Tested
-  on monty-hall-remake: whisper hears 70–100 % of the words, and `[ừm]` comes
-  out as a short "ừ/hừm" sound.
-- **Gemini** (`southern-male`, `charon`): only the videos already made with
-  them, below.
+- **Setup**, once: `python3.12 -m venv .venv-vieneu &&
+  .venv-vieneu/bin/pip install -r scripts/vieneu-requirements.txt`.
+- **Local:** `VOICE_TAKES=local npm run render -- <id>` makes the missing
+  takes and keeps them only in `.cache` (the bucket is neither read nor
+  written). Use it to check a script and send the user a preview.
+- **Takes are kept.** The PR preview (`VOICE_TAKES=new` in `preview.yml`)
+  stores the takes it makes in the `mazino2d-as-se1-sigma-voice` bucket
+  (`docs/ci.md#narration-takes`); the release and plain local builds only
+  download them, so the released voice is the one reviewed. A plain local
+  build needs the user's gcloud token to read the bucket. To replace a bad
+  take, raise the scene's `take` (`take: 2`); stored takes are never
+  overwritten.
+- **Tags.** It reads `[cười]`, `[thở dài]`, `[hắng giọng]` and `[ừm]` as
+  sounds; pauses (`[0.5]`) are cut in by the script, since the open model
+  reads a number aloud; any other tag stops the build. Captions drop the tags.
+  Tested on monty-hall-remake: whisper hears 70–100 % of the words, and `[ừm]`
+  comes out as a short "ừ/hừm" sound.
+- **Speed.** `speed` (a scene's own, else the episode's, else the voice's
+  default in `VOICES`: 1.15 for `vieneu-hai-dang`, 1 for the rest) changes
+  the pace after the take is made (ffmpeg `atempo`, pitch kept), so changing
+  it never makes a new take; the sped-up file is
+  `.cache/tts/<key>.x<speed>.trimmed.wav`.
+- The build trims each take to its sound (keeping 80 ms before and 200 ms
+  after) into a `.trimmed.wav` next to the raw take in `.cache/tts`.
+- A voice sometimes babbles or reads a line twice. The build catches it (one
+  word stretched over seconds, or whisper hearing more words than the script)
+  and makes the take again, up to three times; then reword the sentence.
+- Whisper's coverage per scene (printed by the build) shows skipped or changed
+  words; below ~70 %, read whisper's words for that scene.
 
-`speed` (a scene's own, else the episode's, else the voice's default in
-`VOICES`: 1.15 for `vieneu-hai-dang`, 1 for the rest) changes the pace after
-the take is made (ffmpeg `atempo`, pitch kept), so changing it never makes a
-new take; the sped-up file is `.cache/tts/<key>.x<speed>.trimmed.wav`.
-
-### Gemini (old videos)
-
-The videos made before VieNeu use Google Cloud Text-to-Speech with a Gemini
-voice (`gemini-2.5-flash-tts`, `Charon`), set in `scripts/build.ts`:
-
-- **Voice is generated only in a pull request.** Every Gemini call costs
-  money, so only the PR preview (`VOICE_TAKES=new` in `preview.yml`)
-  synthesises narration; local builds and releases only download stored
-  takes and fail on a missing one. Never set `VOICE_TAKES=new` locally and
-  never call Text-to-Speech by hand to try a line: change the script, push
-  to the PR, and review the preview CI attaches. Batch script edits into one
-  push so each scene is synthesised once, not once per tweak.
-- **One Southern male voice for the whole video.** The `southern-male`
-  voice (monty-hall-doors) pins the speaker: each scene is
-  its own call, so its prompt starts by pinning the speaker, one man in his
-  late twenties from Saigon with a natural Southern accent, the same voice,
-  accent, pitch and energy in every part. When reviewing a preview, listen
-  for a scene whose accent or pitch drifts (Northern tones, a different
-  "person"): raise that scene's `take` in the PR rather than editing a prompt.
-- **Old videos keep their voice.** The prompt is part of every take's key, so
-  editing a voice's prompt would synthesise every video using it again. A
-  voice in `VOICES` (`scripts/build.ts`) is therefore frozen once used; a new
-  prompt is a new entry, and new episodes opt in. Videos made before the
-  Southern narrator have `voice: charon`; never move them to another voice
-  unless the user asks.
-
-- `DELIVERY` is the prompt part that sets the delivery: a natural short-video
-  explainer, fast overall, whose pace follows the content (rattling through
-  the story, easing off only slightly on the question, the twist and the
-  point), moderate emphasis, no acting. It must ask for a fast overall pace:
-  told only to "slow down on the key point", Gemini read whole videos at about
-  3 syllables per second. Strong emotion prompts made it sound over-acted, so
-  change it only with the user listening, and keep feeling in the script's
-  wording instead.
-- No speed-up for Gemini: a constant `atempo` made its takes uniformly fast
-  and stiff, since its own pace already varies. If such an episode runs long,
-  cut words. (VieNeu reads at an even pace, so its 1.15 sounds natural.)
-- Every take is kept in the `mazino2d-as-se1-sigma-voice` bucket once
-  accepted (`docs/ci.md#narration-takes`): the PR preview creates the
-  missing ones, every other build only downloads them, so the released voice
-  is the one reviewed. A local build needs the user's gcloud token to read
-  the bucket. To replace a bad take, raise the scene's `take` (`take: 2`) in
-  the PR; stored takes are never overwritten.
-- `DELIVERY` (the shared pace and pronunciation part) is also the whole
-  `charon` prompt, so it is frozen too.
-- Gemini leaves silence around the words, sometimes seconds of it: the build
-  trims each take to its sound (keeping 80 ms before and 200 ms after) into a
-  `.trimmed.wav` next to the raw take in `.cache/tts`.
-- Gemini sometimes stops a take in the middle of its last word (the audio
-  ends while still loud; it sounded like "tuyết" was swallowed). The build
-  checks the last 10 ms of every take and synthesises a cut one again.
-- Gemini sometimes reads a line, or just its end, twice. The build catches it
-  (whisper hears more than a few words beyond the script) and synthesises
-  again, like a babble.
-- The Gemini voices run on Vertex AI: `aiplatform.googleapis.com` must be
-  enabled on `mazino2d-as-se1-sigma` (everything-as-code) and the caller needs
-  Vertex AI User. A build locally uses `GOOGLE_ACCESS_TOKEN`.
-- It is billed (about 1–2 US cents per minute of audio, no free tier) under a
-  small monthly budget with a kill switch: rebuild a scene when it needs it,
-  don't loop rebuilds to fish for a better take.
-- Gemini may now and then skip or change a word. Whisper's coverage per scene
-  (printed by the build) shows it; below ~80 %, read whisper's words for that
-  scene.
+**Old Gemini voices.** The videos made before 2026-12-18 (`charon`,
+`southern-male`) used Google Cloud Text-to-Speech, which was removed to stop
+its cost: the API is disabled on the project and `scripts/build.ts` no longer
+calls it. Those videos still build, from their takes in the bucket (their
+prompts in `VOICES` are frozen, because they are part of the take keys). A
+missing take for them fails the build; never move a released video to another
+voice unless the user asks.
 
 ## Music and sound effects
 

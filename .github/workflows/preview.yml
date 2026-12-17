@@ -128,7 +128,7 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      id-token: write # Workload Identity Federation to GCP: Text-to-Speech and the voice bucket
+      id-token: write # Workload Identity Federation to GCP: the voice bucket
     steps:
       - uses: actions/checkout@v4
 
@@ -161,9 +161,9 @@ jobs:
           key: build-${{ hashFiles('episodes/**', 'pronunciations.yaml', 'scripts/build.ts', 'scripts/vieneu_take.py') }}
           restore-keys: build-
 
-      # The only place narration is synthesised (VOICE_TAKES=new): only the
-      # takes missing from the voice bucket, which it stores; local and
-      # release builds only download them (scripts/build.ts).
+      # The only place takes are stored (VOICE_TAKES=new): it makes the takes
+      # missing from the voice bucket and stores them; release builds only
+      # download them (scripts/build.ts).
       - name: Render previews
         run: |
           # shellcheck disable=SC2086 # one argument per episode id

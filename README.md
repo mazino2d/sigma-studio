@@ -36,7 +36,7 @@ Every video gives one insight from data science, understood in about a minute, a
 | | |
 | --- | --- |
 | **Remotion** | Videos as React components |
-| **Google Cloud Text-to-Speech** | Vietnamese narration |
+| **VieNeu-TTS** | Vietnamese narration, run on the build machine |
 | **whisper.cpp** | Word-level caption timing |
 | **GitHub Actions** | Previews on pull requests, releases on tags |
 | **GitHub Releases** | One release per episode |

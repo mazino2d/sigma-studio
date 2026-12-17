@@ -18,7 +18,7 @@ npm run brand                          # channel artwork → brand/
 npm run publish:youtube -- bayes-fraud-alert --dry-run   # what a release would post (also publish:facebook)
 ```
 
-Narration and word timings are cached in `.cache/` by content hash, and every narration take is also kept in a bucket so a release uses the take its preview had ([ci.md](ci.md#narration-takes)). New videos use a VieNeu voice, which is free and runs on the build machine: `VOICE_TAKES=local npm run render -- <id>` makes its takes locally without touching the bucket. Otherwise narration is synthesised only in a pull request preview, to keep Gemini calls (and cost) down: a plain local build downloads the takes the preview stored and fails on a scene that has none yet. Only scenes whose narration changed call Text-to-Speech again. The first run builds whisper.cpp, which needs `cmake`.
+Narration and word timings are cached in `.cache/` by content hash, and every narration take is also kept in a bucket so a release uses the take its preview had ([ci.md](ci.md#narration-takes)). The voice is VieNeu-TTS, free and run on the build machine: `VOICE_TAKES=local npm run render -- <id>` makes the takes locally without touching the bucket. A pull request preview makes and stores the missing takes; a plain local build or a release only downloads them and fails on a scene that has none yet. Only scenes whose narration changed get a new take. The first run builds whisper.cpp, which needs `cmake`.
 
 ## Choices
 
@@ -26,7 +26,7 @@ Narration and word timings are cached in `.cache/` by content hash, and every na
 | --- | --- |
 | Scripts | One YAML file per video in `episodes/`, validated with the zod schema in `src/schema.ts` |
 | Rendering | [Remotion](https://www.remotion.dev), 9:16 at 1080p |
-| Narration | VieNeu-TTS v3 Turbo for new videos (`vieneu-hai-dang`, at speed 1.15 unless set; scripts name it, since the schema default stays the old Gemini voice for released scripts); the older videos use Google Cloud Text-to-Speech, Gemini voice `Charon` (`gemini-2.5-flash-tts`; the `voice` in the script picks the prompt: `southern-male` pins one Southern (Saigon) male narrator for every scene; older videos keep `charon`; both share a short-video explainer delivery whose pace follows the content), or a VieNeu-TTS v3 Turbo preset run on the build machine (`vieneu-hai-dang` (default for new videos), `vieneu-thai-son`, `vieneu-duc-tri`; free, reads inline tags such as `[cười]` and pauses such as `[0.5]`, `scripts/vieneu_take.py`), with a pronunciation dictionary (`pronunciations.yaml`) and an optional `speed` applied after the take is made |
+| Narration | [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) v3 Turbo presets run on the build machine (`scripts/vieneu_take.py`; free): `vieneu-hai-dang` for new videos at speed 1.15 unless set, also `vieneu-thai-son` and `vieneu-duc-tri`; reads inline tags such as `[cười]` and pauses such as `[0.5]`; a pronunciation dictionary (`pronunciations.yaml`) and an optional `speed` applied after the take is made. Videos made before 2026-12-18 keep their Gemini takes (`charon`, `southern-male`) from the bucket; Google Text-to-Speech is no longer called |
 | Music and sound | An optional CC0 music bed per episode (FreePD, `src/music.ts`; downloaded and cached at build time, never committed), ducked under the voice and cut at the twist; sound effects synthesised by `scripts/sfx.sh`, cued by shots, moods and a scene's `sfx` |
 | Captions | Timing comes from Whisper word timings (whisper.cpp, `small` model) on the narration audio; the text comes from the script. Every render ships a `.srt`. Burning captions into the video is a per-episode option |
 | Storage | GitHub Releases, one tag per episode |
@@ -37,7 +37,7 @@ Narration and word timings are cached in `.cache/` by content hash, and every na
 
 The [episode skill](../.claude/skills/episode/SKILL.md) explains how to write a script; `src/schema.ts` is the reference.
 
-- **Narration** is split per scene. Text-to-Speech reads it with `pronunciations.yaml` applied; captions show it as written.
+- **Narration** is split per scene. VieNeu-TTS reads it with `pronunciations.yaml` applied; captions show it as written.
 - **Markup:**
   - `*words*` are emphasised, with a yellow marker in the captions.
   - ` | ` ends a caption, so each caption carries one idea. A scene without any `|` breaks captions after every sentence.
