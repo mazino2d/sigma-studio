@@ -1,0 +1,160 @@
+id: birthday-23
+title: "23 người, có ai trùng ngày sinh?"
+category: probability
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Birthday_problem
+  - "Feller, W. (1968), An Introduction to Probability Theory and Its Applications, vol. 1, 3rd ed., §II.3"
+cover:
+  text: "23 người, *trùng* ngày sinh?"
+  sub: "Đoán thử bao nhiêu phần trăm"
+  characters: [an, binh]
+music:
+  track: curious
+  drop: twist
+# The standard simplification: 365 equally likely birthdays, no 29 February.
+# (Real birthdays are not uniform, which only makes a match more likely.)
+# Exact figures: 23 people 50.7 %, 50 people 97.0 %, 70 people 99.9 %.
+# 23 people make 23·22/2 = 253 pairs; matching *your own* birthday with odds
+# of at least a half needs 253 other people (1 − (364/365)^253 ≈ 0.50).
+# The 1000 classes are a simulation (fake numbers; `classes` shot, a seeded
+# run in which exactly 507 classes have a shared birthday).
+# Needs two shots that `render` builds first:
+# - `birthdays`: a class of `people` drawn students in a grid; at dates_at a
+#   date tile flips in over each; at match_at the two in `match` glow with
+#   their shared date; at pairs_at lines join every pair, fast, with a counter
+#   running up to `pairs`.
+# - `classes`: a computer making `total` classes of `size` random birthdays
+#   from start_at to end_at: a class counter, a mini calendar per class with a
+#   red ring on a shared date, and a tally of classes with a match growing to
+#   `matches`; at half_at a "HƠN 1/2" stamp over the tally.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A classroom of 23 drawn students in a grid; date tiles flip in over every head; then two of them light up with the same date '14/02' and a question mark"
+    shots:
+      - type: headline
+        text: "23 người"
+        sub: "Có ai trùng ngày sinh không?"
+        weight: 0.6
+      - type: birthdays
+        at: "hai người trùng ngày sinh"
+        people: 23
+        dates_at: "hai người trùng ngày sinh"
+        match: [4, 17]
+        match_date: "14/02"
+        match_at: "bao nhiêu phần trăm"
+    mascot:
+      - mood: curious
+    sfx:
+      - sound: pop
+        at: "bao nhiêu phần trăm"
+    narration: >-
+      Lớp bạn có *hai mươi ba* người, | vậy bạn đoán thử xem, khả năng trong lớp có *hai người trùng ngày sinh* là bao nhiêu phần trăm? |
+      Chừng năm phần trăm, một nửa, hay là gần như chắc chắn?
+  - id: situation
+    beat: situation
+    visual: "A big calendar of 365 days with only 23 small dots on it; An shrugs 'Sao mà trùng được!'; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: shout
+        character: an
+        label: "Ai cũng nghĩ"
+        text: "365 ngày lận, sao mà trùng!"
+      - type: countdown
+        at: "Còn bạn"
+        question: "Khả năng có cặp trùng?"
+        options: ["~5%", "~50%", "~99%"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Còn bạn"
+    narration: >-
+      Đa số mọi người sẽ đoán là thấp lắm, | vì một năm có tới *ba trăm sáu mươi lăm ngày*, mà lớp chỉ có hai mươi ba người thì làm sao mà trùng cho được. |
+      [0.3] Còn bạn, bạn chọn đáp án nào?
+  - id: twist
+    beat: trap
+    visual: "The computer plays: 'MÁY ĐANG TẠO LỚP', a class counter racing to 1000, a mini calendar per class with a red ring on a shared date when there is one, the tally 'Có cặp trùng' growing to 507; then a 'HƠN 1/2' stamp"
+    shots:
+      - type: classes
+        total: 1000
+        size: 23
+        matches: 507
+        start_at: "một nghìn lớp học"
+        end_at: "kết quả"
+        half_at: "hơn năm trăm lớp"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "hơn năm trăm lớp"
+        big: true
+    hold: 1
+    narration: >-
+      Để khỏi đoán mò, mình cho máy tạo ra *một nghìn lớp học*, | lớp nào cũng hai mươi ba bạn với ngày sinh bốc thăm ngẫu nhiên, |
+      rồi đếm xem có bao nhiêu lớp có ít nhất một cặp trùng ngày sinh. |
+      [0.4] Và kết quả là… *hơn năm trăm lớp*, | tức là cứ hai lớp thì đã có một lớp có hai bạn thổi nến chung một ngày rồi đó!
+  - id: why
+    beat: concept
+    visual: "First 'you': one student lit, lines only from them, and a versus card '253 người' to match you vs '23 người' for any pair; then all lines between every pair of the 23 draw in fast with a counter running to 253 cặp"
+    shots:
+      - type: versus
+        items:
+          - { label: "Trùng với bạn", character: an, count: 253, suffix: " người" }
+          - { label: "Hai người bất kỳ", character: binh, count: 23, suffix: " người" }
+        sign: "vs"
+        sign_at: "hai người bất kỳ"
+      - type: birthdays
+        at: "bắt cặp"
+        people: 23
+        pairs: 253
+        pairs_at: "bắt cặp"
+    mascot:
+      - mood: worried
+      - mood: aha
+        at: "hai trăm năm mươi ba cặp"
+        big: true
+    sfx:
+      - sound: ding
+        at: "hai trăm năm mươi ba cặp"
+    narration: >-
+      [ừm] Nghe vô lý đúng không? | Mình thấy vô lý là vì mình hay nghĩ tới *chính mình*: |
+      muốn có người trùng đúng ngày sinh với bạn thì phải gom tới khoảng hai trăm năm mươi ba người mới được một nửa cơ hội. |
+      Nhưng câu hỏi là *hai người bất kỳ*, | mà hai mươi ba người thì bắt cặp được với nhau tới *hai trăm năm mươi ba cặp*, |
+      nên mỗi cặp tuy chỉ có chút xíu cơ hội trùng, nhưng gom nhiều cặp như vậy lại thì thành ra hơn một nửa.
+  - id: more
+    beat: takeaway
+    visual: "Three dials 'Khả năng có cặp trùng', from 'Không' to 'Chắc chắn': 23 người swings to 50%, 50 người to 97%, 70 người almost to the end"
+    shots:
+      - type: meter
+        left: "0%"
+        right: "100%"
+        items:
+          - { label: "23 người", value: 0.507, text: "50%" }
+          - { label: "50 người", value: 0.97, text: "97%", at: "năm mươi người" }
+          - { label: "70 người", value: 0.999, text: "99,9%", at: "bảy mươi người" }
+    mascot:
+      - mood: curious
+      - mood: laugh
+        at: "bình luận"
+        big: true
+    hold: 1
+    narration: >-
+      Lớp *năm mươi người* thì khả năng có cặp trùng đã lên tới *chín mươi bảy phần trăm*, | còn *bảy mươi người* thì gần như chắc chắn luôn. |
+      [cười] Vậy lớp bạn có ai trùng ngày sinh không, kể cho mình nghe dưới phần bình luận nha!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Thấy hay thì *theo dõi Sigma* nha, | để lần tới gặp chuyện trùng hợp, bạn biết nó chưa chắc đã là trùng hợp đâu!
