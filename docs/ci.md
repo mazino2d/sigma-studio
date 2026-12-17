@@ -9,7 +9,8 @@ Both workflows authenticate to GCP with Workload Identity Federation, using the 
 This workflow runs on pull requests that touch episodes or the pipeline. It typechecks, renders the **unreleased** episodes at half resolution and attaches the videos and `.srt` files to the run as the `previews` artifact.
 
 - **Released episodes are never rendered again.** An episode is released once a tag of its id exists. A pull request that changes an episode renders that episode; one that changes the pipeline renders every unreleased episode, or nothing (typecheck only) when all are released.
-- **Released scripts are frozen.** A pull request that edits `episodes/<id>.yaml` of a released episode fails: new narration would be billed for a video already posted. `<id>.publish.yaml` stays editable. For a deliberate edit (say, pinning a field so the takes stay the same), add the `edit-released` label to the pull request.
+- **Previews go to Telegram.** Each preview video is sent to the owner on Telegram with the pull request's title and link, for review on the phone (the `TELEGRAM` secret, `{token, chat_id}`, set in everything-as-code; fork PRs get no secrets and send nothing). A failed send is a warning, not a failed run.
+- **Released scripts are frozen.** A pull request that edits `episodes/<id>.yaml` of a released episode fails: its video is already posted, and new narration would change it. `<id>.publish.yaml` stays editable. For a deliberate edit (say, pinning a field so the takes stay the same), add the `edit-released` label to the pull request.
 
 The `gate` job passes when every other job passed or was skipped; docs-only pull requests skip everything. Branch protection on `main` requires `gate`.
 

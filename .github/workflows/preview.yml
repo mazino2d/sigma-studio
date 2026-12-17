@@ -182,6 +182,33 @@ jobs:
             out/**/*-cover.jpg
           retention-days: 14
 
+      # Sends each preview to the owner on Telegram for review, with the pull
+      # request's link. TELEGRAM ({token, chat_id}) comes from
+      # everything-as-code; fork PRs get no secrets and skip this.
+      - name: Send previews to Telegram
+        if: github.event_name == 'pull_request'
+        env:
+          TELEGRAM: ${{ secrets.TELEGRAM }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [ -z "$TELEGRAM" ]; then echo "No TELEGRAM secret; skipping"; exit 0; fi
+          token=$(jq -r .token <<<"$TELEGRAM")
+          chat=$(jq -r .chat_id <<<"$TELEGRAM")
+          echo "::add-mask::$token"
+          for video in out/*/*-preview.mp4; do
+            [ -f "$video" ] || continue
+            id=$(basename "$(dirname "$video")")
+            seconds=$(npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "$video" | cut -d. -f1)
+            caption=$(printf '🎬 %s (%s s)\n%s\n%s\n\nỔn thì merge PR rồi gắn tag %s.' "$id" "$seconds" "$PR_TITLE" "$PR_URL" "$id")
+            curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot${token}/sendVideo" \
+              --form-string "chat_id=${chat}" \
+              --form-string "caption=${caption}" \
+              --form-string "supports_streaming=true" \
+              -F "video=@${video}" \
+              && echo "Sent $id" || echo "::warning::Telegram did not take the preview of $id"
+          done
+
   gate:
     needs: [changes, typecheck, render]
     if: always()
