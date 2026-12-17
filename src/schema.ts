@@ -367,10 +367,11 @@ export const episodeSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: z.string(),
   category: categorySchema,
-  // The narrator (VOICES in scripts/build.ts). New videos use vieneu-hai-dang;
-  // a video keeps the voice it was made with, so its takes are never redone
-  // (older scripts name theirs: charon or southern-male).
-  voice: voiceSchema.default("vieneu-hai-dang"),
+  // The narrator (VOICES in scripts/build.ts). New videos write
+  // `voice: vieneu-hai-dang`. The default stays southern-male because released
+  // scripts are frozen and some rely on it: a video keeps the voice it was
+  // made with, so its takes are never redone.
+  voice: voiceSchema.default("southern-male"),
   // Pace of the narration: the take is sped up or slowed down after it is
   // made, keeping the pitch (0.5–3, 1 = the voice's own pace). Left out, the
   // voice's default applies (1.15 for vieneu-hai-dang, 1 for the others).

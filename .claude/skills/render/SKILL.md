@@ -52,8 +52,8 @@ is ready:
 
 Two engines, picked by the script's `voice`:
 
-- **VieNeu-TTS** (`vieneu-hai-dang`, the default for new videos at speed
-  1.15; `vieneu-thai-son`, `vieneu-duc-tri`): open-source v3 Turbo
+- **VieNeu-TTS** (`vieneu-hai-dang`, the voice of every new video, at speed
+  1.15 unless set; `vieneu-thai-son`, `vieneu-duc-tri`): open-source v3 Turbo
   presets run on the build machine by `scripts/vieneu_take.py` (CPU, ONNX;
   about 10 s per 30 s of speech on an M1). Free, so it can be built locally:
   set up once with `python3.12 -m venv .venv-vieneu &&

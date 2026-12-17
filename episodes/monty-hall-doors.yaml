@@ -2,7 +2,6 @@ id: monty-hall-doors
 title: "Ba cánh cửa: đổi hay giữ?"
 category: probability
 disclaimer: false
-voice: southern-male
 captions:
   burn_in: [portrait]
 sources:

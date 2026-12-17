@@ -6,7 +6,7 @@ argument-hint: "[write <id>|review <id>|publish <id>]"
 
 # Sigma Studio episode writer
 
-Sigma Studio makes 20–90 second vertical videos, narrated in Vietnamese, each
+Sigma Studio makes 20–120 second vertical videos, narrated in Vietnamese, each
 giving one insight from data science, understood in about a minute, as a
 standalone story. There is no shared setting, no season and no episode number: videos are posted and
 taken down in any order. This skill owns what a video *says*. How it looks
@@ -96,10 +96,12 @@ shot and one line asking to follow Sigma, tied to what this video gave the
 viewer ("Muốn khỏi bị số liệu lừa, thì theo dõi Sigma nha!"). Never reuse the
 words of a recent video; check `episodes/` for the last few.
 
-**Length.** 20 to 90 seconds, whatever the idea needs (90 s is the Facebook
-Reels limit, so never past it): a sharp quiz can be
-25 s and loop; a story with a setup needs 50; a puzzle explained step by step,
-with its rules and a simulation, may need 80. Say why you chose the length.
+**Length.** 20 to 120 seconds, whatever the idea needs: a sharp quiz can be
+25 s and loop; a story with a setup needs 60; a puzzle explained step by step,
+with its rules and a simulation, may need 100. Never clip sentences to save
+seconds: whole, flowing, feeling sentences come first, and the length follows
+from them. If a video runs long, drop a beat or an example, not the words that
+make a sentence whole. Say why you chose the length.
 
 **Visual rhythm.** Change the shot or add an element every 2–4 seconds; a
 single picture held for 20 seconds loses people.
@@ -116,17 +118,17 @@ Steps:
 3. Split the chosen shape into scenes. `beat` labels each scene's job (see
    `src/schema.ts` for the values); a format may use them in any order, skip
    some or repeat one.
-4. The voice: new videos leave `voice` and `speed` out and get the default,
-   `vieneu-hai-dang` (VieNeu-TTS, a natural Northern male) at speed 1.15, a
-   brisk TikTok pace. It is free, built locally, and reads the inline tags
+4. The voice: every new video writes `voice: vieneu-hai-dang` (VieNeu-TTS, a
+   natural Northern male) and leaves `speed` out, so it reads at 1.15, a brisk
+   TikTok pace. Never leave `voice` out: the schema's default is still the old
+   Gemini voice, which released scripts rely on. It is free, built locally, and reads the inline tags
    below. Pick another voice only when the user asks (`vieneu-thai-son`, a
    Southern storyteller; `vieneu-duc-tri`, softer; the Gemini voices
    `southern-male` and `charon` are only for the videos already made with
    them). Write the narration to length: the default runs at about **4.5
    syllables per second** including pauses (monty-hall-remake: 328 syllables,
-   72 s). 20–90 s is **90–380 syllables**, but the best videos stay at
-   60–75 s, **270–330 syllables** (count space-separated words, without the
-   `|` marks and tags). Count, don't guess, and report the count and the
+   72 s). 20–120 s is **90–520 syllables** (count space-separated words,
+   without the `|` marks and tags). Count, don't guess, and report the count and the
    estimated length.
 5. Write for the ear, like a creator telling a friend something gripping:
    - **Whole sentences that flow into each other.** Every sentence has its
@@ -266,6 +268,7 @@ sketch.
 id: billionaire-cafe
 title: "Tỷ phú vào quán, cả quán thành triệu phú?"   # Vietnamese, shown on screen
 category: misleading         # CATEGORIES in src/schema.ts
+voice: vieneu-hai-dang       # always; speed defaults to 1.15 for it
 disclaimer: false
 captions:
   burn_in: [portrait]        # [] | [portrait] | [landscape] | both; a .srt is always produced
@@ -310,7 +313,7 @@ id and a concrete fix:
   every 2–4 seconds.
 - **Shape** — the format chosen suits the idea; the tone holds throughout; the
   ending is not a stock phrase repeated from other videos.
-- **Length** — 90–380 syllables at the default voice, best 270–330 (at most 90 s with holds), matching the length chosen and its reason;
+- **Length** — 90–520 syllables at the default voice (at most 120 s with holds); no sentence clipped to fit, matching the length chosen and its reason;
   flag scenes that run long.
 - **Wording** — the wording review above; list choices, don't apply them.
 - **Ear** — sentences a listener can follow once; terms explained on first use;
