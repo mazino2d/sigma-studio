@@ -1,0 +1,151 @@
+id: billionaire-cafe
+title: "Tỷ phú vào quán, cả quán giàu lên?"
+category: misleading
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Median
+  - https://en.wikipedia.org/wiki/Arithmetic_mean
+  - "Wheelan, C. (2013), Naked Statistics, ch. 2 (the classic 'Bill Gates walks into a bar' illustration of mean vs median)"
+cover:
+  text: "Tỷ phú vào quán, | cả quán *giàu lên*?"
+  sub: "Trung bình 1 tỷ, đúng với mấy người?"
+  icon: median
+  characters: [an, binh, phat, dung, cuong]
+music:
+  track: playful
+  drop: twist
+# Invented monthly incomes, in millions of đồng: An 8, Bình 11, Dũng 9,
+# Cường 12 (the four friends: mean 10, "khoảng mười triệu"), Phát 4,960.
+# Total 8 + 11 + 9 + 12 + 4960 = 5000, so the mean of the five is 1,000
+# million = "một tỷ", which nobody in the café earns. Sorted: 8, 9, 11, 12,
+# 4960; the median is the third, 11 million (Bình). Ten times richer (49,600)
+# the median is still 11. Phát earns 4.96 tỷ: "gần năm tỷ".
+scenes:
+  - id: hook
+    beat: hook
+    visual: "Four friends' bars pop up in a row, all tiny and about equal; then the billionaire Phát's bar shoots up to the top of the frame; a dashed mean line draws across with the tag 'Trung bình: 1 tỷ'"
+    shots:
+      - type: values
+        mean: { label: "Trung bình: 1 tỷ", at: "một tỷ một tháng" }
+        items:
+          - { label: "An", character: an, value: 8, display: "8 triệu" }
+          - { label: "Bình", character: binh, value: 11, display: "11 triệu" }
+          - { label: "Dũng", character: dung, value: 9, display: "9 triệu" }
+          - { label: "Cường", character: cuong, value: 12, display: "12 triệu" }
+          - { label: "Phát", character: phat, value: 4960, display: "4,96 tỷ", at: "tỷ phú" }
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "một tỷ một tháng"
+    sfx:
+      - sound: impact
+        at: "một tỷ một tháng"
+    narration: >-
+      Bốn người bạn đang ngồi uống cà phê, mỗi người kiếm *khoảng mười triệu* một tháng, | thì có một *tỷ phú* bước vào quán, |
+      và chỉ trong một giây, thu nhập trung bình của cả quán vọt lên *một tỷ một tháng*!
+  - id: situation
+    beat: situation
+    visual: "A question for the viewer, 'Trung bình 1 tỷ, đúng với mấy người?', three answers and a 3-2-1 countdown"
+    shots:
+      - type: countdown
+        question: "Trung bình 1 tỷ, đúng với mấy người?"
+        options: ["Cả 5 người", "Chỉ 1 người", "Không ai"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: curious
+    narration: >-
+      Nghe thì như cả quán vừa giàu lên trông thấy, | nhưng bạn đoán thử xem, con số một tỷ đó đúng với *mấy người* trong quán? |
+      [0.3] Cả năm người, chỉ một người, hay là không ai hết?
+  - id: twist
+    beat: trap
+    visual: "Back to the café chart with the mean line: all five bars pour into one level at the line, each tagged '1 tỷ'; then they spring back to where they were, four tiny bars far below the line and Phát's far above it, and no bar touches the line"
+    shots:
+      - type: values
+        grow: false
+        even_at: "chia đều"
+        back_at: "trả mỗi người"
+        mean: { label: "Trung bình: 1 tỷ", each: "1 tỷ" }
+        items:
+          - { label: "An", character: an, value: 8, display: "8 triệu" }
+          - { label: "Bình", character: binh, value: 11, display: "11 triệu" }
+          - { label: "Dũng", character: dung, value: 9, display: "9 triệu" }
+          - { label: "Cường", character: cuong, value: 12, display: "12 triệu" }
+          - { label: "Phát", character: phat, value: 4960, display: "4,96 tỷ" }
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "không một ai"
+        big: true
+    sfx:
+      - sound: scratch
+        at: "Nhưng mà"
+      - sound: impact
+        at: "không một ai"
+    narration: >-
+      Trung bình là cộng hết thu nhập lại, rồi *chia đều* cho năm người, | nên trên giấy thì ai cũng kiếm một tỷ thật. |
+      Nhưng mà trả mỗi người về đúng chỗ của mình thì… [0.4] *không một ai* kiếm được một tỷ cả, |
+      vì bốn người vẫn chỉ khoảng mười triệu, còn ông tỷ phú thì kiếm *gần năm tỷ*.
+  - id: median
+    beat: concept
+    visual: "The five shuffle into order from least to most; the one in the middle, Bình, lights up orange with the tag 'Trung vị: 11 triệu'; then two boxes: 'Trung bình: bị kéo lên' and 'Trung vị: đứng yên'"
+    shots:
+      - type: values
+        grow: false
+        mean: { label: "Trung bình: 1 tỷ" }
+        sort_at: "xếp mọi người"
+        median: { label: "Trung vị: 11 triệu", at: "trung vị" }
+        items:
+          - { label: "An", character: an, value: 8, display: "8 triệu" }
+          - { label: "Bình", character: binh, value: 11, display: "11 triệu" }
+          - { label: "Dũng", character: dung, value: 9, display: "9 triệu" }
+          - { label: "Cường", character: cuong, value: 12, display: "12 triệu" }
+          - { label: "Phát", character: phat, value: 4960, display: "4,96 tỷ" }
+      - type: boxes
+        at: "gấp mười lần"
+        items:
+          - { text: "Trung bình: bị kéo lên", icon: balance }
+          - { text: "Trung vị: đứng yên", icon: median, at: "đứng yên" }
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "trung vị"
+        big: true
+    sfx:
+      - sound: ding
+        at: "mười một triệu"
+    narration: >-
+      [ừm] Vậy muốn biết người bình thường trong quán kiếm bao nhiêu thì làm sao? |
+      Bạn *xếp mọi người* từ ít đến nhiều, rồi nhìn vào *người đứng giữa*, |
+      con số đó gọi là *trung vị*, và nó vẫn chỉ là *mười một triệu*, |
+      tức là ông tỷ phú có giàu gấp mười lần nữa thì người đứng giữa vẫn *đứng yên* ở đó.
+  - id: takeaway
+    beat: takeaway
+    visual: "A headline with the median icon: 'Người đứng giữa kiếm bao nhiêu?'"
+    shots:
+      - type: headline
+        text: "Người đứng giữa kiếm bao nhiêu?"
+        sub: "Hỏi câu này mỗi khi nghe 'trung bình'"
+        icon: median
+    mascot:
+      - mood: happy
+    hold: 0.5
+    narration: >-
+      Thế nên lần sau đọc tin *lương trung bình* của ngành nào đó cao chót vót, |
+      bạn nhớ hỏi thêm một câu: *người đứng giữa* kiếm được bao nhiêu?
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Nhớ *theo dõi Sigma* nha, | để lần sau không còn bị một ông tỷ phú làm lóa mắt nữa! [cười]
