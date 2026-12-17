@@ -1,0 +1,9 @@
+title: "Lớp 23 người, khả năng có hai bạn trùng ngày sinh là bao nhiêu?"
+description: |-
+  Một năm có 365 ngày mà lớp chỉ có 23 người, nên ai cũng nghĩ chuyện trùng ngày sinh hiếm lắm. Cho máy tạo thử 1000 lớp thì hơn 500 lớp có hai bạn thổi nến cùng một ngày.
+  Đây là nghịch lý ngày sinh: 23 người bắt cặp được tới 253 cặp, mỗi cặp một chút cơ hội, gom lại thành hơn một nửa.
+keywords: [data science, xác suất, nghịch lý, nghịch lý ngày sinh]
+comments:
+  - text: Lớp bạn có ai trùng ngày sinh không? Kể nghe với 🎂👇
+  - at: +1d
+    text: "Muốn có người trùng đúng ngày sinh với chính bạn thì cần khoảng 253 người, đúng bằng số cặp trong một lớp 23 người. Trùng hợp hay không trùng hợp? 😄"

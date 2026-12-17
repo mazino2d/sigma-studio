@@ -301,6 +301,37 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // A class of drawn students (the birthday paradox): a date tile flips in
+    // over each at dates_at; the two in `match` (0-based) light up with
+    // `match_date` ("dd/mm") at match_at; at pairs_at a line joins every pair,
+    // drawn fast, with a counter running up to `pairs`.
+    type: z.literal("birthdays"),
+    people: z.number().int().min(2).max(30),
+    dates_at: cue,
+    match: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).optional(),
+    match_date: z.string().regex(/^\d{2}\/\d{2}$/).optional(),
+    match_at: cue,
+    pairs: z.number().int().positive().optional(),
+    pairs_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A computer making `total` classes of `size` random birthdays from
+    // start_at to end_at: a class counter, the class on a mini calendar (a red
+    // ring on a shared date) and two tallies. A fixed, seeded run in which
+    // exactly `matches` classes share a birthday; half_at stamps "HƠN 1/2".
+    type: z.literal("classes"),
+    total: z.number().int().min(10).max(10000),
+    size: z.number().int().min(2).max(60),
+    matches: z.number().int().nonnegative(),
+    start_at: cue,
+    end_at: cue,
+    half_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

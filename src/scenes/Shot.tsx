@@ -8,6 +8,7 @@ import { Fork, Lines, Scatter } from "./Causal";
 import { Countdown, Follow, Shout } from "./Moments";
 import { Doors, Prizes } from "./Doors";
 import { Games } from "./Games";
+import { Birthdays, Classes } from "./Birthdays";
 import { Photos } from "./Photos";
 import { Plane } from "./Plane";
 import { Days, Dots, Meter, Versus } from "./Charts";
@@ -505,6 +506,10 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Prizes shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "games":
       return <Games shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "birthdays":
+      return <Birthdays shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "classes":
+      return <Classes shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

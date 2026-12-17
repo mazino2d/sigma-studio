@@ -295,13 +295,13 @@ const MeanTag = ({ label, at, unit }: { label: string; at: number; unit: number 
 export const Meter = ({ shot, durationInFrames, unit, cue }: Props<"meter">) => (
   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "space-around" }}>
     {shot.items.map((item, i) => (
-      <Dial key={i} {...item} left={shot.left} right={shot.right} delay={when(cue, item.at, i, shot.items.length, durationInFrames)} unit={unit} />
+      <Dial key={i} {...item} count={shot.items.length} left={shot.left} right={shot.right} delay={when(cue, item.at, i, shot.items.length, durationInFrames)} unit={unit} />
     ))}
   </div>
 );
 
-const Dial = ({ label, character, value, text, left, right, delay, unit }: {
-  label: string; character?: Character; value: number; text: string; left: string; right: string; delay: number; unit: number;
+const Dial = ({ label, character, value, text, count, left, right, delay, unit }: {
+  label: string; character?: Character; value: number; text: string; count: number; left: string; right: string; delay: number; unit: number;
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -318,7 +318,7 @@ const Dial = ({ label, character, value, text, left, right, delay, unit }: {
   };
   const word = usePop(delay + 18);
   return (
-    <div style={{ ...appear, width: "46%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 * unit }}>
+    <div style={{ ...appear, width: count > 2 ? "31%" : "46%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 * unit }}>
       <svg viewBox={`0 0 ${2 * r + 40} ${r + 40}`} style={{ width: "100%", overflow: "visible" }}>
         <path d={arc(0, 1)} stroke={colors.ink} strokeWidth={52} fill="none" />
         <path d={arc(0.005, 0.33)} stroke={colors.sky} strokeWidth={38} fill="none" />
@@ -333,7 +333,11 @@ const Dial = ({ label, character, value, text, left, right, delay, unit }: {
         <span>{left}</span>
         <span>{right}</span>
       </div>
-      <Person label={label} character={character} size={80 * unit} unit={unit} font={36} />
+      {character || count <= 2 ? (
+        <Person label={label} character={character} size={80 * unit} unit={unit} font={36} />
+      ) : (
+        <div style={{ fontSize: 36 * unit, fontWeight: 900 }}>{label}</div>
+      )}
       <div style={{ ...word, ...box(unit, 8), background: value > 0.5 ? colors.orange : colors.sky, padding: `${6 * unit}px ${20 * unit}px`, fontSize: 40 * unit, fontWeight: 900 }}>
         {text}
       </div>
