@@ -335,6 +335,8 @@ export const sceneSchema = z.object({
   // Seconds of silence after the narration, the picture held: time for the
   // viewer to think or for a joke to land.
   hold: z.number().min(0).max(4).default(0),
+  // Pace of this scene's narration, over the episode's `speed`.
+  speed: z.number().min(0.5).max(3).optional(),
   sfx: z.array(z.object({ sound: soundSchema, at: z.string(), volume: z.number().min(0).max(1).default(0.5) })).optional(),
 });
 
@@ -351,7 +353,10 @@ export const CATEGORIES = {
 } as const;
 export const categorySchema = z.enum(Object.keys(CATEGORIES) as [keyof typeof CATEGORIES, ...(keyof typeof CATEGORIES)[]]);
 
-export const VOICE_NAMES = ["charon", "southern-male"] as const;
+// charon and southern-male are Gemini voices (billed per call); the vieneu-*
+// voices are VieNeu-TTS presets run on the build machine (free), which also
+// read the inline tags in the narration (scripts/vieneu_take.py).
+export const VOICE_NAMES = ["charon", "southern-male", "vieneu-thai-son", "vieneu-duc-tri", "vieneu-hai-dang"] as const;
 export const voiceSchema = z.enum(VOICE_NAMES);
 export type VoiceName = z.infer<typeof voiceSchema>;
 
@@ -362,9 +367,15 @@ export const episodeSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: z.string(),
   category: categorySchema,
-  // The narrator (VOICES in scripts/build.ts). New videos use southern-male;
-  // a video keeps the voice it was made with, so its takes are never redone.
+  // The narrator (VOICES in scripts/build.ts). New videos write
+  // `voice: vieneu-hai-dang`. The default stays southern-male because released
+  // scripts are frozen and some rely on it: a video keeps the voice it was
+  // made with, so its takes are never redone.
   voice: voiceSchema.default("southern-male"),
+  // Pace of the narration: the take is sped up or slowed down after it is
+  // made, keeping the pitch (0.5–3, 1 = the voice's own pace). Left out, the
+  // voice's default applies (1.15 for vieneu-hai-dang, 1 for the others).
+  speed: z.number().min(0.5).max(3).optional(),
   // Adds "not financial advice" to the post description (never the video).
   disclaimer: z.boolean().default(false),
   captions: z.object({ burn_in: z.array(formatSchema).default([]) }).default({ burn_in: [] }),

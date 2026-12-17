@@ -3,3 +3,6 @@ node_modules/
 .cache/
 public/build/
 out/
+# VieNeu-TTS (scripts/vieneu-requirements.txt)
+.venv-vieneu/
+__pycache__/

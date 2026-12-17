@@ -50,8 +50,34 @@ is ready:
 
 ## Voice
 
-Narration comes from Google Cloud Text-to-Speech with a Gemini voice
-(`gemini-2.5-flash-tts`, `Charon`), set in `scripts/build.ts`:
+Two engines, picked by the script's `voice`:
+
+- **VieNeu-TTS** (`vieneu-hai-dang`, the voice of every new video, at speed
+  1.15 unless set; `vieneu-thai-son`, `vieneu-duc-tri`): open-source v3 Turbo
+  presets run on the build machine by `scripts/vieneu_take.py` (CPU, ONNX;
+  about 10 s per 30 s of speech on an M1). Free, so it can be built locally:
+  set up once with `python3.12 -m venv .venv-vieneu &&
+  .venv-vieneu/bin/pip install -r scripts/vieneu-requirements.txt`, then
+  `VOICE_TAKES=local npm run render -- <id>` makes the missing takes and keeps
+  them only in `.cache` (the bucket is neither read nor written). The PR
+  preview still stores the takes it makes, so the release uses the reviewed
+  take. It reads `[cười]`, `[thở dài]`, `[hắng giọng]` and `[ừm]` as sounds;
+  pauses (`[0.5]`) are cut in by the script, since the open model reads a
+  number aloud; any other tag stops the build. Captions drop the tags. Tested
+  on monty-hall-remake: whisper hears 70–100 % of the words, and `[ừm]` comes
+  out as a short "ừ/hừm" sound.
+- **Gemini** (`southern-male`, `charon`): only the videos already made with
+  them, below.
+
+`speed` (a scene's own, else the episode's, else the voice's default in
+`VOICES`: 1.15 for `vieneu-hai-dang`, 1 for the rest) changes the pace after
+the take is made (ffmpeg `atempo`, pitch kept), so changing it never makes a
+new take; the sped-up file is `.cache/tts/<key>.x<speed>.trimmed.wav`.
+
+### Gemini (old videos)
+
+The videos made before VieNeu use Google Cloud Text-to-Speech with a Gemini
+voice (`gemini-2.5-flash-tts`, `Charon`), set in `scripts/build.ts`:
 
 - **Voice is generated only in a pull request.** Every Gemini call costs
   money, so only the PR preview (`VOICE_TAKES=new` in `preview.yml`)
@@ -60,8 +86,8 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
   never call Text-to-Speech by hand to try a line: change the script, push
   to the PR, and review the preview CI attaches. Batch script edits into one
   push so each scene is synthesised once, not once per tweak.
-- **One Southern male voice for the whole video.** New episodes use the
-  `southern-male` voice (the default of `voice` in the script): each scene is
+- **One Southern male voice for the whole video.** The `southern-male`
+  voice (monty-hall-doors) pins the speaker: each scene is
   its own call, so its prompt starts by pinning the speaker, one man in his
   late twenties from Saigon with a natural Southern accent, the same voice,
   accent, pitch and energy in every part. When reviewing a preview, listen
@@ -82,8 +108,9 @@ Narration comes from Google Cloud Text-to-Speech with a Gemini voice
   3 syllables per second. Strong emotion prompts made it sound over-acted, so
   change it only with the user listening, and keep feeling in the script's
   wording instead.
-- No fixed speed-up: a constant `atempo` made the whole video uniformly fast
-  and stiff. If an episode runs long, cut words rather than speeding it up.
+- No speed-up for Gemini: a constant `atempo` made its takes uniformly fast
+  and stiff, since its own pace already varies. If such an episode runs long,
+  cut words. (VieNeu reads at an even pace, so its 1.15 sounds natural.)
 - Every take is kept in the `mazino2d-as-se1-sigma-voice` bucket once
   accepted (`docs/ci.md#narration-takes`): the PR preview creates the
   missing ones, every other build only downloads them, so the released voice
