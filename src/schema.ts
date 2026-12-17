@@ -353,7 +353,8 @@ export const CATEGORIES = {
 } as const;
 export const categorySchema = z.enum(Object.keys(CATEGORIES) as [keyof typeof CATEGORIES, ...(keyof typeof CATEGORIES)[]]);
 
-// charon and southern-male are Gemini voices (billed per call); the vieneu-*
+// charon and southern-male are the old Gemini voices, no longer called (their
+// videos build from stored takes); the vieneu-*
 // voices are VieNeu-TTS presets run on the build machine (free), which also
 // read the inline tags in the narration (scripts/vieneu_take.py).
 export const VOICE_NAMES = ["charon", "southern-male", "vieneu-thai-son", "vieneu-duc-tri", "vieneu-hai-dang"] as const;

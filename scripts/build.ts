@@ -1,16 +1,16 @@
 // Builds everything an episode's render needs, from its script:
 //   episodes/<id>.yaml
-//     → narration per scene (Google Cloud Text-to-Speech, Gemini voice, or a
-//       VieNeu-TTS voice run locally; cached by content hash)
+//     → narration per scene (a VieNeu-TTS voice run on this machine, or a
+//       stored take of an old Gemini voice; cached by content hash)
 //     → word timings (whisper.cpp on the narration, cached; text from the script)
 //     → public/build/<id>/timeline.json + one .wav per scene (read by the composition)
 //     → out/<id>/<id>.srt
 //
 // Usage: npm run build:episode -- <id>
 //
-// Auth: Application Default Credentials (google-github-actions/auth in CI), or
-// GOOGLE_ACCESS_TOKEN (e.g. `gcloud auth print-access-token`) locally. Requests
-// are billed to GCP_PROJECT_ID.
+// Auth (for the voice bucket): Application Default Credentials
+// (google-github-actions/auth in CI), or GOOGLE_ACCESS_TOKEN (e.g.
+// `gcloud auth print-access-token`) locally. Not needed with VOICE_TAKES=local.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
@@ -29,13 +29,11 @@ import { MUSIC, type MusicTrack } from "../src/music";
 import { findPhrase, normalise, stripPunctuation } from "../src/lib/text";
 import { episodeSchema, type Episode, type VoiceName, type Timeline, type TimelineScene, type Word } from "../src/schema";
 
-// A Gemini voice reads with natural rises and falls. The prompt sets the
-// delivery: a short-video explainer whose pace follows the content (brisk
-// through the story, slower on the question, the twist and the point) with
-// moderate emphasis, never a performance. No fixed speed-up: the pace is the
-// voice's own.
+// The old Gemini voices (Google Cloud Text-to-Speech) are no longer called:
+// it was removed on 2026-12-18 to stop its cost, and its API is disabled. The
+// videos made with them build from their takes in the voice bucket, whose keys
+// are the request below, so VOICE and the prompts stay exactly as they were.
 const VOICE = { languageCode: "vi-VN", name: "Charon", modelName: "gemini-2.5-flash-tts" };
-// The delivery shared by every voice.
 const DELIVERY =
   "Read this in Vietnamese like a creator of short explainer videos on TikTok, telling a story naturally to the viewer. " +
   "The overall pace is fast and energetic, as in a TikTok video, with no long pauses between phrases. " +
@@ -45,16 +43,11 @@ const DELIVERY =
   "Say English words the English way, as a Vietnamese speaker fluent in English would: \"husky\" is \"HUS-kee\", never Vietnamised. " +
   "Keep every Vietnamese tone exact; a wrong tone makes a different word (\"chỗ\" is a place, \"chó\" is a dog). " +
   "Say the last word of every sentence fully and clearly, never clipped or swallowed.";
-// Each episode names its voice (`voice` in the script). A voice's prompt never
-// changes once a video uses it: the prompt is part of every take's key, so a
-// change would synthesise (and bill) every take of those videos again. A new
-// prompt is a new entry here, used by new episodes.
+// Each episode names its voice (`voice` in the script). An entry never changes
+// once a video uses it: it is part of every take's key.
 const VOICES = {
-  // The first prompt, before the narrator was pinned: kept for the videos
-  // already made with it.
+  // Gemini, stored takes only (see VOICE above).
   charon: { voice: VOICE, prompt: DELIVERY },
-  // One Southern (Saigon) male narrator in every scene. Each scene is its own
-  // call, so the prompt pins the speaker before the delivery.
   "southern-male": {
     voice: VOICE,
     prompt:
@@ -85,15 +78,13 @@ const PROJECT = process.env.GCP_PROJECT_ID ?? "mazino2d-as-se1-sigma";
 
 const root = process.cwd();
 const cacheDir = path.join(root, ".cache");
-// Every narration take is kept in this bucket once made, because the Gemini
-// voices give a different take on every call. Only the pull request preview
-// (VOICE_TAKES=new) synthesises the takes missing from it and stores them, so
-// each take is paid for once; every other build (local, release) only
-// downloads, so a released video has the take that was reviewed.
+// Every narration take is kept in this bucket once made, so a released video
+// has exactly the take reviewed in its pull request. Only the preview
+// (VOICE_TAKES=new) makes the takes missing from it and stores them; every
+// other build (release, plain local) only downloads.
 const VOICE_BUCKET = process.env.VOICE_BUCKET ?? `${PROJECT}-voice`;
 // VOICE_TAKES=local makes the missing takes on this machine and keeps them only
-// in .cache, never reading or writing the bucket: for trying a free (VieNeu)
-// voice locally. Gemini takes cost money, so leave it to the PR preview.
+// in .cache, never reading or writing the bucket: for trying a script locally.
 const LOCAL_ONLY = process.env.VOICE_TAKES === "local";
 const STORED_ONLY = process.env.VOICE_TAKES !== "new" && !LOCAL_ONLY;
 
@@ -174,10 +165,6 @@ function accessToken(): Promise<string> {
   return tokenPromise;
 }
 
-// Gemini voices answer 429 or 5xx now and then; those are worth waiting out.
-const API_ATTEMPTS = 5;
-const API_RETRY_MS = 15000;
-
 type Take = { file: string; raw: string; key: string; stored: boolean };
 
 async function synthesise(text: string, take: number, voiceName: VoiceName, speed: number): Promise<Take> {
@@ -197,9 +184,8 @@ async function synthesise(text: string, take: number, voiceName: VoiceName, spee
   const file = raw.replace(/\.wav$/, speed === 1 ? ".trimmed.wav" : `.x${speed}.trimmed.wav`);
   const finish = (audio: Buffer) => writeFileSync(file, paced(trimSilence(audio), speed));
   const stored = existsSync(`${raw}.stored`);
-  // A cached take that was cut off (from before this check) is synthesised again.
   // A release uses only takes from the bucket, never one only cached here.
-  const cut = existsSync(raw) && ((gemini && endsMidWord(readFileSync(raw))) || (STORED_ONLY && !stored));
+  const cut = existsSync(raw) && STORED_ONLY && !stored;
   if (existsSync(file) && !cut) return { file, raw, key, stored };
   if (existsSync(raw) && !cut) {
     finish(readFileSync(raw));
@@ -207,34 +193,29 @@ async function synthesise(text: string, take: number, voiceName: VoiceName, spee
   }
 
   mkdirSync(path.dirname(file), { recursive: true });
-  const kept = LOCAL_ONLY ? undefined : await downloadTake(key);
+  // Gemini takes exist only in the bucket, so they are fetched even locally.
+  const kept = LOCAL_ONLY && !gemini ? undefined : await downloadTake(key);
   if (kept) {
     writeFileSync(raw, kept);
     writeFileSync(`${raw}.stored`, "");
     finish(kept);
     return { file, raw, key, stored: true };
   }
+  if (gemini) {
+    throw new Error(`No stored take for "${text.slice(0, 60)}…" (take ${take}): ${voiceName} is an old Gemini voice, which is no longer called; use a vieneu-* voice.`);
+  }
   if (STORED_ONLY) {
     throw new Error(`No stored take for "${text.slice(0, 60)}…" (take ${take}): push it to a pull request: only its preview synthesises narration (VOICE_TAKES=new).`);
   }
 
-  let audio: Buffer = Buffer.alloc(0);
-  if (!gemini) audio = vieneuSpeech(spec.preset, text, key);
-  else {
-    for (let attempt = 1; attempt <= TTS_ATTEMPTS; attempt++) {
-      audio = await requestSpeech(request);
-      if (!endsMidWord(audio)) break;
-      console.warn(`Text-to-speech take cut off mid-word ("${text.slice(-30)}"); synthesising again`);
-    }
-    if (endsMidWord(audio)) throw new Error(`Text-to-speech keeps cutting off "${text.slice(-40)}"; reword the end of that sentence.`);
-  }
+  const audio = vieneuSpeech(spec.preset, text, key);
   writeFileSync(raw, audio);
   finish(audio);
   return { file, raw, key, stored: false };
 }
 
 // One take from a VieNeu preset (scripts/vieneu_take.py), as 16-bit mono WAV at
-// SAMPLE_RATE like the Gemini takes.
+// SAMPLE_RATE like the stored Gemini takes.
 function vieneuSpeech(preset: string, text: string, key: string): Buffer {
   if (!existsSync(VIENEU_PYTHON)) {
     throw new Error(
@@ -304,40 +285,7 @@ async function storeTake(take: Take): Promise<void> {
   writeFileSync(`${take.raw}.stored`, "");
 }
 
-// Gemini sometimes stops a take in the middle of its last word: the audio
-// ends while still loud instead of fading to silence.
-function endsMidWord(wav: Buffer): boolean {
-  const tail = Math.round(SAMPLE_RATE / 100);
-  let peak = 0;
-  for (let i = Math.max(44, wav.length - tail * 2); i + 1 < wav.length; i += 2) peak = Math.max(peak, Math.abs(wav.readInt16LE(i)));
-  return peak > 1000;
-}
-
-async function requestSpeech(request: object): Promise<Buffer> {
-  let audioContent = "";
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${await accessToken()}`,
-        "x-goog-user-project": PROJECT,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(request),
-    });
-    if (response.ok) {
-      ({ audioContent } = (await response.json()) as { audioContent: string });
-      break;
-    }
-    const error = `Text-to-Speech ${response.status}: ${await response.text()}`;
-    if ((response.status !== 429 && response.status < 500) || attempt >= API_ATTEMPTS) throw new Error(error);
-    console.warn(`${error.slice(0, 200)}; retrying`);
-    await new Promise((resolve) => setTimeout(resolve, API_RETRY_MS));
-  }
-  return Buffer.from(audioContent, "base64");
-}
-
-// Gemini voices sometimes leave seconds of silence before or after the words.
+// A take may have silence before or after the words (Gemini's often had seconds).
 // Cuts a 16-bit PCM WAV down to its sound, keeping a short breath either side.
 function trimSilence(wav: Buffer, keepBeforeMs = 80, keepAfterMs = 200): Buffer {
   let offset = 12;
@@ -588,7 +536,7 @@ async function build(id: string) {
       heard = await whisperWords(audio);
       times = align(display, heard, wavDurationMs(audio));
       const glitch = display.findIndex((_, i) => times[i]!.endMs - times[i]!.startMs > MAX_WORD_MS);
-      // Gemini now and then says a line, or its end, twice: whisper hears more
+      // A voice now and then says a line, or its end, twice: whisper hears more
       // words than the script has. Whisper itself splits a few words (Sigma is
       // heard as two), so a small surplus is allowed.
       const repeated = heard.length > display.length + Math.max(3, Math.round(display.length * 0.1));

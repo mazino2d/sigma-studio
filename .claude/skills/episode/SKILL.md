@@ -121,11 +121,11 @@ Steps:
 4. The voice: every new video writes `voice: vieneu-hai-dang` (VieNeu-TTS, a
    natural Northern male) and leaves `speed` out, so it reads at 1.15, a brisk
    TikTok pace. Never leave `voice` out: the schema's default is still the old
-   Gemini voice, which released scripts rely on. It is free, built locally, and reads the inline tags
-   below. Pick another voice only when the user asks (`vieneu-thai-son`, a
-   Southern storyteller; `vieneu-duc-tri`, softer; the Gemini voices
-   `southern-male` and `charon` are only for the videos already made with
-   them). Write the narration to length: the default runs at about **4.5
+   Gemini voice, which released scripts rely on. It is free, built locally,
+   and reads the inline tags below. Pick another voice only when the user asks (`vieneu-thai-son`, a
+   Southern storyteller; `vieneu-duc-tri`, softer; the old Gemini voices
+   `southern-male` and `charon` are no longer called; they only rebuild the
+   videos already made with them). Write the narration to length: the default runs at about **4.5
    syllables per second** including pauses (monty-hall-remake: 328 syllables,
    72 s). 20–120 s is **90–520 syllables** (count space-separated words,
    without the `|` marks and tags). Count, don't guess, and report the count and the
@@ -162,8 +162,7 @@ Steps:
      and a pause `[0.3]`–`[0.5]` right before a reveal or after the question
      to the viewer. A tag goes after the punctuation of the phrase it colours
      ("…có đổi không? [cười]"). Any other tag fails the build (`[shh]` and
-     `[suỵt]` are read as noise by the open model). Gemini voices take no
-     tags.
+     `[suỵt]` are read as noise by the open model).
    - **Pace.** `speed` (0.5–3) speeds the take up or down after it is made,
      keeping the pitch; left out, the voice's own default applies (1.15 for
      `vieneu-hai-dang`). Set it on a scene only to change that scene
@@ -221,8 +220,7 @@ Steps:
     real, and again whenever the narration changes. Then render it locally
     with `VOICE_TAKES=local npm run render -- <id>` (see `render`), check
     whisper's coverage per scene, and send the user the 720p preview to
-    listen to before pushing. (A Gemini voice, for the old videos only, is
-    generated only by the PR preview, since every call is billed.)
+    listen to before pushing.
 
 ### Wording review
 
