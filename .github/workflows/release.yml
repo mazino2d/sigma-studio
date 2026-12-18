@@ -50,7 +50,13 @@ jobs:
       # Narration comes only from the takes stored by the pull request
       # previews, never made again: a new take can differ, and the video must
       # have the one reviewed.
-      - run: npm run render -- "$ID"
+      # A failed download (whisper.cpp, music) is retried; the rest is cached.
+      - run: |
+          for try in 1 2 3; do
+            npm run render -- "$ID" && break
+            [ "$try" = 3 ] && exit 1
+            echo "::warning::Render failed, trying again"; sleep 30
+          done
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
           VOICE_TAKES: stored

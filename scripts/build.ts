@@ -28,6 +28,7 @@ import { captionChunks } from "../src/lib/captions";
 import { MUSIC, type MusicTrack } from "../src/music";
 import { findPhrase, normalise, stripPunctuation } from "../src/lib/text";
 import { episodeSchema, type Episode, type VoiceName, type Timeline, type TimelineScene, type Word } from "../src/schema";
+import { fetchRetry } from "./lib/retry";
 
 // The old Gemini voices (Google Cloud Text-to-Speech) are no longer called:
 // it was removed on 2026-12-18 to stop its cost, and its API is disabled. The
@@ -258,7 +259,7 @@ function paced(wav: Buffer, speed: number): Buffer {
 const voiceObject = (key: string) => `tts/${key}.wav`;
 
 async function downloadTake(key: string): Promise<Buffer | undefined> {
-  const response = await fetch(
+  const response = await fetchRetry(
     `https://storage.googleapis.com/storage/v1/b/${VOICE_BUCKET}/o/${encodeURIComponent(voiceObject(key))}?alt=media`,
     { headers: { Authorization: `Bearer ${await accessToken()}` } },
   );
@@ -271,7 +272,7 @@ async function downloadTake(key: string): Promise<Buffer | undefined> {
 // (ifGenerationMatch=0; CI may not overwrite either).
 async function storeTake(take: Take): Promise<void> {
   if (take.stored || LOCAL_ONLY) return;
-  const response = await fetch(
+  const response = await fetchRetry(
     `https://storage.googleapis.com/upload/storage/v1/b/${VOICE_BUCKET}/o?uploadType=media&ifGenerationMatch=0&name=${encodeURIComponent(voiceObject(take.key))}`,
     {
       method: "POST",
@@ -352,7 +353,7 @@ async function musicBed(track: MusicTrack): Promise<string> {
   const { source, sha256, start } = MUSIC[track];
   const file = path.join(cacheDir, "music", `${track}-${sha256.slice(0, 12)}.mp3`);
   if (existsSync(file)) return file;
-  const response = await fetch(`https://archive.org/download/freepd/${encodeURIComponent(source).replace(/%2F/g, "/")}.mp3`);
+  const response = await fetchRetry(`https://archive.org/download/freepd/${encodeURIComponent(source).replace(/%2F/g, "/")}.mp3`);
   if (!response.ok) throw new Error(`Music ${track} (${source}): ${response.status}`);
   const bytes = Buffer.from(await response.arrayBuffer());
   const got = createHash("sha256").update(bytes).digest("hex");
