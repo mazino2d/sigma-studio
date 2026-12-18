@@ -28,9 +28,3 @@ gen riser "aevalsrc=0.25*sin(2*PI*t*(200+500*t*t))*(t/1.2)^2+0.35*(random(0)*2-1
 gen impact "aevalsrc=1.0*sin(2*PI*t*(90-60*t))*exp(-4*t)+0.35*(random(0)*2-1)*exp(-9*t):d=1.0,lowpass=f=3000"
 # Record scratch: the story stops short ("khoan đã").
 gen scratch "aevalsrc=0.5*(random(0)*2-1)*sin(2*PI*t*(40-90*t))*exp(-6*t)+0.3*sin(2*PI*t*(900-2200*t))*exp(-8*t):d=0.35,bandpass=f=1500:w=1800"
-# laugh.wav (Sigma laughs) is not synthesised here: it is the narration voice
-# saying "Há há há há há!" (Google Text-to-Speech, vi-VN-Chirp3-HD-Orus),
-# trimmed and pitched up 1.3x for a cartoon voice:
-#   ffmpeg -i tts.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,
-#     silenceremove=start_periods=1:start_threshold=-45dB,areverse,asetrate=48000*1.3,
-#     aresample=48000,afade=t=out:st=1.0:d=0.2" -ac 1 laugh.wav

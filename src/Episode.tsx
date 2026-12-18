@@ -163,10 +163,10 @@ const Backdrop = () => {
 // push-in while it plays, and a fade at the end.
 // Sigma in the header, its mood following the scene's `mascot` cues.
 // The sound of a mood change on a cue (none for the first mood of a scene).
+// A laugh is silent: a recorded "há há" sounded forced.
 const moodSound: Partial<Record<Mood, { name: string; volume: number }>> = {
   surprised: { name: "boing", volume: 0.45 },
   aha: { name: "ding", volume: 0.4 },
-  laugh: { name: "laugh", volume: 0.8 },
 };
 
 const SceneMascot = ({ scene, size }: { scene: TimelineScene; size: number }) => {
@@ -179,8 +179,6 @@ const SceneMascot = ({ scene, size }: { scene: TimelineScene; size: number }) =>
     return { mood: step.mood, at, big: step.big };
   });
   const current = steps.filter((s) => s.at <= frame).pop() ?? steps[0]!;
-  const last = scene.words[scene.words.length - 1];
-  const lastWord = last ? Math.round(((last.endMs - scene.startMs) / 1000) * fps) : 0;
   // A peak: Sigma springs out larger, holds, then settles back into the header.
   const since = frame - current.at;
   const grow = current.big ? spring({ frame: since, fps, config: { damping: 10, stiffness: 160 } }) : 0;
@@ -192,9 +190,7 @@ const SceneMascot = ({ scene, size }: { scene: TimelineScene; size: number }) =>
       {steps.map((step, i) => {
         const sound = i > 0 ? moodSound[step.mood] : undefined;
         if (!sound) return null;
-        // A laugh waits for the narration to finish, so it never covers the words.
-        const at = step.mood === "laugh" ? Math.max(step.at, lastWord) : step.at;
-        return <Sfx key={i} name={sound.name} delay={at} volume={sound.volume} />;
+        return <Sfx key={i} name={sound.name} delay={step.at} volume={sound.volume} />;
       })}
     </div>
   );
