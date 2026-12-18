@@ -20,22 +20,23 @@ music:
 #   Dũng: near 19/20 = 95 %, far 48/80 = 60 %, total 67/100 = 67 %
 # Dũng is better on both kinds of order, An is better overall, because An got
 # mostly near (easy) orders and Dũng mostly far (hard) ones: Simpson's paradox.
-# Every shot exists already; no new shot is needed.
+# The maps are the deliveries shot (src/scenes/Deliveries.tsx).
 scenes:
   - id: hook
     beat: hook
-    visual: "The boss with one bonus envelope; then An and Dũng side by side, their on-time rates counting up to 83% and 67%, a '>' dropping between them"
+    visual: "The boss with one bonus envelope; then An's and Dũng's maps side by side, a hundred parcels each dropping round the shop, turning green or red, their on-time rates counting up to 83% and 67%, a '>' dropping between them"
     shots:
       - type: shout
         character: sep
         label: "Sếp"
         text: "Chỉ còn 1 suất thưởng!"
         weight: 0.8
-      - type: versus
-        at: "An giao đúng giờ"
-        items:
-          - { label: "An", character: an, count: 83, suffix: "%", sub: "đúng giờ" }
-          - { label: "Dũng", character: dung, count: 67, suffix: "%", sub: "đúng giờ" }
+      - type: deliveries
+        at: "bảng số liệu"
+        reveal_at: "An giao đúng giờ"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
         sign: ">"
         sign_at: "Dũng chỉ có"
     mascot:
@@ -72,19 +73,23 @@ scenes:
       [0.3] Nếu bạn là sếp, bạn sẽ thưởng cho ai?
   - id: twist
     beat: trap
-    visual: "Orders split in two: first 'Đơn gần' An 90% vs Dũng 95% with '<'; then 'Đơn xa' An 55% vs Dũng 60% with '<'; then a headline: Dũng wins both kinds, An wins the total"
+    visual: "The same two maps: the outer ring dims, the near orders light up, An 90% vs Dũng 95% with '<'; then the inner ring dims and the far ones light up, 55% vs 60% with '<'; then a headline: Dũng wins both kinds, An wins the total"
     shots:
-      - type: versus
-        items:
-          - { label: "An", character: an, count: 90, suffix: "%", sub: "đơn gần" }
-          - { label: "Dũng", character: dung, count: 95, suffix: "%", sub: "đơn gần" }
+      - type: deliveries
+        focus: near
+        reveal_at: "đơn gần"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
         sign: "<"
         sign_at: "chỉ có chín mươi"
-      - type: versus
+      - type: deliveries
         at: "đơn xa"
-        items:
-          - { label: "An", character: an, count: 55, suffix: "%", sub: "đơn xa" }
-          - { label: "Dũng", character: dung, count: 60, suffix: "%", sub: "đơn xa" }
+        focus: far
+        reveal_at: "đơn xa"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
         sign: "<"
         sign_at: "chỉ được năm mươi lăm"
       - type: headline
@@ -107,12 +112,15 @@ scenes:
       [0.4] Tức là loại đơn nào Dũng cũng *giỏi hơn*, | vậy mà cộng hết lại thì An vẫn thắng!
   - id: why
     beat: concept
-    visual: "Two bars to scale, 'đơn xa' per person: An 20, Dũng 80; then cards: An '80 đơn gần, 20 đơn xa', Dũng '20 đơn gần, 80 đơn xa'"
+    visual: "The maps again, far ring in focus, the counts under them: An 80 near · 20 far, Dũng 20 near · 80 far; then cards: An '80 đơn gần, 20 đơn xa', Dũng '20 đơn gần, 80 đơn xa'"
     shots:
-      - type: values
-        items:
-          - { label: "An", character: an, value: 20, display: "20 đơn xa" }
-          - { label: "Dũng", character: dung, value: 80, display: "80 đơn xa", at: "ôm tới" }
+      - type: deliveries
+        focus: far
+        show: count
+        reveal_at: "Trong một trăm đơn"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
       - type: cards
         at: "Nên con số"
         items:
