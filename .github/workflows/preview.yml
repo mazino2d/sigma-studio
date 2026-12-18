@@ -167,7 +167,12 @@ jobs:
       - name: Render previews
         run: |
           # shellcheck disable=SC2086 # one argument per episode id
-          npm run render -- $EPISODES --preview
+          # A failed download (whisper.cpp, music) is retried; the rest is cached.
+          for try in 1 2 3; do
+            npm run render -- $EPISODES --preview && break
+            [ "$try" = 3 ] && exit 1
+            echo "::warning::Render failed, trying again"; sleep 30
+          done
         env:
           GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
           VOICE_TAKES: new
@@ -182,9 +187,11 @@ jobs:
             out/**/*-cover.jpg
           retention-days: 14
 
-      # Sends each preview to the owner on Telegram for review, with the pull
-      # request's link. TELEGRAM ({token, chat_id}) comes from
-      # everything-as-code; fork PRs get no secrets and skip this.
+      # Sends each preview to the owner on Telegram for review: the video
+      # (with the pull request's link), then what the post will say (title,
+      # description, schedule, comments; scripts/preview-info.ts).
+      # TELEGRAM ({token, chat_id}) comes from everything-as-code; fork PRs get
+      # no secrets and skip this. curl retries a dropped connection.
       - name: Send previews to Telegram
         if: github.event_name == 'pull_request'
         env:
@@ -196,17 +203,22 @@ jobs:
           token=$(jq -r .token <<<"$TELEGRAM")
           chat=$(jq -r .chat_id <<<"$TELEGRAM")
           echo "::add-mask::$token"
+          send() { curl -sS --fail-with-body --retry 4 --retry-all-errors --retry-delay 5 -o /dev/null "https://api.telegram.org/bot${token}/$1" --form-string "chat_id=${chat}" "${@:2}"; }
           for video in out/*/*-preview.mp4; do
             [ -f "$video" ] || continue
             id=$(basename "$(dirname "$video")")
             seconds=$(npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "$video" | cut -d. -f1)
-            caption=$(printf '🎬 %s (%s s)\n%s\n%s\n\nỔn thì merge PR rồi gắn tag %s.' "$id" "$seconds" "$PR_TITLE" "$PR_URL" "$id")
-            curl -sS --fail-with-body -o /dev/null "https://api.telegram.org/bot${token}/sendVideo" \
-              --form-string "chat_id=${chat}" \
-              --form-string "caption=${caption}" \
-              --form-string "supports_streaming=true" \
-              -F "video=@${video}" \
-              && echo "Sent $id" || echo "::warning::Telegram did not take the preview of $id"
+            caption=$(printf '🎬 %s (%s s)\n%s\n%s' "$id" "$seconds" "$PR_TITLE" "$PR_URL")
+            if send sendVideo --form-string "caption=${caption}" --form-string "supports_streaming=true" -F "video=@${video}"; then
+              echo "Sent $id"
+            else
+              echo "::warning::Telegram did not take the preview of $id"
+            fi
+            if info=$(npx tsx scripts/preview-info.ts "$id") && send sendMessage --form-string "text=${info}"; then
+              echo "Sent the post text of $id"
+            else
+              echo "::warning::Telegram did not take the post text of $id"
+            fi
           done
 
   gate:

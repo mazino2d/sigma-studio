@@ -14,6 +14,7 @@ import path from "node:path";
 import { OAuth2Client } from "google-auth-library";
 import { readPublish, root } from "./lib/publish";
 import { commentTime, publishTime, vietnamTime } from "./lib/schedule";
+import { fetchRetry } from "./lib/retry";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 
@@ -61,11 +62,11 @@ const postYoutube = async (text: string, videoId: string) => {
   const client = new OAuth2Client({ clientId: oauth.client_id, clientSecret: oauth.client_secret });
   client.setCredentials({ refresh_token: oauth.refresh_token });
   const { token } = await client.getAccessToken();
-  const response = await fetch("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", {
+  const response = await fetchRetry("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ snippet: { videoId, topLevelComment: { snippet: { textOriginal: text } } } }),
-  });
+  }, { once: true });
   if (!response.ok) throw new Error(`YouTube comment: ${response.status} ${await response.text()}`);
   return ((await response.json()) as { id: string }).id;
 };
@@ -74,10 +75,10 @@ const postFacebook = async (text: string, videoId: string) => {
   const page = JSON.parse(process.env.FACEBOOK_PAGE ?? "null") as { page_token: string } | null;
   if (!page?.page_token) throw new Error("FACEBOOK_PAGE is not set");
   // Commenting as the Page needs pages_manage_engagement (docs/facebook.md).
-  const response = await fetch(`${GRAPH}/${videoId}/comments`, {
+  const response = await fetchRetry(`${GRAPH}/${videoId}/comments`, {
     method: "POST",
     body: new URLSearchParams({ access_token: page.page_token, message: text }),
-  });
+  }, { once: true });
   if (!response.ok) throw new Error(`Facebook comment: ${response.status} ${await response.text()}`);
   return ((await response.json()) as { id: string }).id;
 };

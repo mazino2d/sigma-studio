@@ -13,6 +13,7 @@ import { DISCLAIMER } from "../src/schema";
 import { hashtags } from "./lib/hashtags";
 import { readEpisode, readPublish, root } from "./lib/publish";
 import { publishTime, vietnamTime } from "./lib/schedule";
+import { fetchRetry, type Retry } from "./lib/retry";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 const UPLOAD = "https://rupload.facebook.com/video-upload/v23.0";
@@ -42,9 +43,9 @@ if (process.argv.includes("--dry-run")) {
 const page = JSON.parse(process.env.FACEBOOK_PAGE ?? "null") as { page_id: string; page_token: string } | null;
 if (!page?.page_token) throw new Error("FACEBOOK_PAGE is not set");
 
-const call = async <T>(method: "GET" | "POST", url: string, params: Record<string, string> = {}, init: RequestInit = {}): Promise<T> => {
+const call = async <T>(method: "GET" | "POST", url: string, params: Record<string, string> = {}, init: RequestInit = {}, retry: Retry = {}): Promise<T> => {
   const query = new URLSearchParams({ access_token: page.page_token, ...params });
-  const response = await fetch(`${url}?${query}`, { method, ...init });
+  const response = await fetchRetry(`${url}?${query}`, { method, ...init }, retry);
   const body = await response.json();
   if (!response.ok) throw new Error(`${method} ${url}: ${response.status} ${JSON.stringify(body.error ?? body)}`);
   return body as T;
@@ -62,7 +63,7 @@ if (days < 14) console.log(`::warning::Facebook data access expires in ${Math.fl
 // Three phases: start (get a video id), upload the bytes, finish (publish).
 const { video_id: videoId } = await call<{ video_id: string }>("POST", `${GRAPH}/${page.page_id}/video_reels`, { upload_phase: "start" });
 const size = statSync(video).size;
-const uploaded = await fetch(`${UPLOAD}/${videoId}`, {
+const uploaded = await fetchRetry(`${UPLOAD}/${videoId}`, {
   method: "POST",
   headers: { Authorization: `OAuth ${page.page_token}`, offset: "0", file_size: String(size) },
   body: readFileSync(video),
@@ -75,7 +76,7 @@ await call("POST", `${GRAPH}/${page.page_id}/video_reels`, {
   description,
   ...(publish.facebook.place ? { place: publish.facebook.place } : {}),
   ...(publishAt ? { video_state: "SCHEDULED", scheduled_publish_time: String(Math.floor(publishAt.getTime() / 1000)) } : { video_state: "PUBLISHED" }),
-});
+}, {}, { once: true });
 
 // Publishing is asynchronous; wait until Facebook has processed it (and, for
 // a scheduled Reel, has it queued).
@@ -102,7 +103,7 @@ if (existsSync(cover)) {
   const form = new FormData();
   form.append("source", new Blob([readFileSync(cover)], { type: "image/jpeg" }), "cover.jpg");
   form.append("is_preferred", "true");
-  const response = await fetch(`${GRAPH}/${videoId}/thumbnails?access_token=${encodeURIComponent(page.page_token)}`, { method: "POST", body: form });
+  const response = await fetchRetry(`${GRAPH}/${videoId}/thumbnails?access_token=${encodeURIComponent(page.page_token)}`, { method: "POST", body: form });
   if (response.ok) console.log("Thumbnail set");
   else console.log(`::warning::Facebook thumbnail not set: ${response.status} ${(await response.text()).slice(0, 300)}`);
 }

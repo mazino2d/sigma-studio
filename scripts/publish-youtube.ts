@@ -12,6 +12,7 @@ import { OAuth2Client } from "google-auth-library";
 import { CATEGORIES, DISCLAIMER } from "../src/schema";
 import { hashtags } from "./lib/hashtags";
 import { readEpisode, readPublish, root } from "./lib/publish";
+import { fetchRetry, type Retry } from "./lib/retry";
 import { publishTime, vietnamTime } from "./lib/schedule";
 
 // Refuse to upload anywhere else, e.g. if the wrong account was signed in.
@@ -33,9 +34,9 @@ const captions = path.join(root, "out", id, `${id}.srt`);
 const cover = path.join(root, "out", id, `${id}-cover.jpg`);
 
 
-const api = async <T>(url: string, init: RequestInit = {}): Promise<{ data: T; response: Response }> => {
+const api = async <T>(url: string, init: RequestInit = {}, retry: Retry = {}): Promise<{ data: T; response: Response }> => {
   const { token } = await client.getAccessToken();
-  const response = await fetch(url, { ...init, headers: { Authorization: `Bearer ${token}`, ...init.headers } });
+  const response = await fetchRetry(url, { ...init, headers: { Authorization: `Bearer ${token}`, ...init.headers } }, retry);
   if (!response.ok) throw new Error(`${init.method ?? "GET"} ${url}: ${response.status} ${await response.text()}`);
   const text = await response.text();
   return { data: (text ? JSON.parse(text) : {}) as T, response };
@@ -98,7 +99,7 @@ const { data: uploaded } = await api<{ id: string; status: { privacyStatus: stri
   method: "PUT",
   headers: { "Content-Type": "video/mp4" },
   body: readFileSync(video),
-});
+}, { once: true });
 console.log(`Uploaded https://youtube.com/shorts/${uploaded.id} (${publishAt ? `goes public at ${vietnamTime(publishAt)}` : uploaded.status.privacyStatus})`);
 
 // Captions, a track in the narration's language.
@@ -117,7 +118,7 @@ await api("https://www.googleapis.com/upload/youtube/v3/captions?uploadType=mult
   method: "POST",
   headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
   body,
-});
+}, { also: [404], delayMs: 5000, attempts: 6 }); // right after the upload the video can still be "not found"
 console.log("Captions uploaded");
 
 // The thumbnail. YouTube allows custom thumbnails only on channels verified by
