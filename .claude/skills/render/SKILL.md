@@ -106,7 +106,8 @@ voice unless the user asks.
   pick it from the mirror, send the user a 15 s clip, and add its path and
   sha256 to `src/music.ts` once they like it.
 - **Mixing** (`MusicBed` in `src/Episode.tsx`): the bed loops under the whole
-  video at `music.volume` (0.12) while words are spoken and about 1.8× that in
+  video at `music.volume` (0.02 by default; louder beds sounded noisy)
+  while words are spoken and about 1.8× that in
   pauses, gliding over a third of a second; it fades in over 0.8 s and out
   over 1.5 s; at `music.drop` it cuts out for 1.2 s and comes back. The final
   mix is then normalised to −14 LUFS by `scripts/render.ts`, so check that the
@@ -114,7 +115,7 @@ voice unless the user asks.
   sounds buried, lower `volume`.
 - **Sound effects** are synthesised by `scripts/sfx.sh` (no third-party
   audio). Shots play theirs on entry, scene changes whoosh, Sigma's moods
-  boing/ding/laugh; a scene's `sfx` cues more on a phrase (`riser` is timed
+  boing/ding (a laugh is silent); a scene's `sfx` cues more on a phrase (`riser` is timed
   to end on it). The build fails on a cue whose phrase is not in the
   narration. To add a sound, add a `gen` line to `scripts/sfx.sh`, run it,
   and add the name to `SOUNDS` in `src/schema.ts`.

@@ -1,0 +1,179 @@
+id: simpson-shippers
+title: "Thắng mọi loại đơn mà vẫn thua?"
+category: misleading
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Simpson%27s_paradox
+  - https://plato.stanford.edu/entries/paradox-simpson/
+cover:
+  text: "Thắng *mọi loại đơn* | mà vẫn *thua*?"
+  sub: "Ai mới giao hàng giỏi hơn"
+  characters: [an, dung]
+music:
+  track: curious
+  drop: twist
+# Every person, order and number is invented. Each courier delivered 100 orders:
+#   An:   near 72/80 = 90 %, far 11/20 = 55 %, total 83/100 = 83 %
+#   Dũng: near 19/20 = 95 %, far 48/80 = 60 %, total 67/100 = 67 %
+# Dũng is better on both kinds of order, An is better overall, because An got
+# mostly near (easy) orders and Dũng mostly far (hard) ones: Simpson's paradox.
+# The maps are the deliveries shot (src/scenes/Deliveries.tsx).
+scenes:
+  - id: hook
+    beat: hook
+    visual: "The boss with one bonus envelope; then An's and Dũng's maps side by side, a hundred parcels each dropping round the shop, turning green or red, their on-time rates counting up to 83% and 67%, a '>' dropping between them"
+    shots:
+      - type: shout
+        character: sep
+        label: "Sếp"
+        text: "Chỉ còn 1 suất thưởng!"
+        weight: 0.8
+      - type: deliveries
+        at: "bảng số liệu"
+        reveal_at: "An giao đúng giờ"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
+        sign: ">"
+        sign_at: "Dũng chỉ có"
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "quá hợp lý"
+    narration: >-
+      Sếp chỉ còn đúng *một suất thưởng* cho người giao hàng đúng giờ nhất, | mà bảng số liệu thì ghi rõ: |
+      *An giao đúng giờ tám mươi ba phần trăm*, còn *Dũng chỉ có sáu mươi bảy*. |
+      Vậy thì thưởng cho An là quá hợp lý rồi, đúng không?
+  - id: situation
+    beat: situation
+    visual: "Dũng slams the table, 'Tui chạy giỏi hơn mà!' with a RẦM!; then the question to the viewer with a 3-2-1 countdown: An or Dũng"
+    shots:
+      - type: shout
+        character: dung
+        label: "Dũng"
+        text: "Tui mới chạy giỏi hơn!"
+        slam_at: "đập bàn"
+      - type: countdown
+        at: "Nếu bạn là sếp"
+        question: "Thưởng cho ai?"
+        options: ["An", "Dũng"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "đập bàn"
+      - mood: curious
+        at: "Nếu bạn là sếp"
+    narration: >-
+      Nhưng Dũng thì không chịu, anh đập bàn nói rằng mình mới là người chạy giỏi hơn, | chỉ là con số kia chưa kể hết câu chuyện mà thôi. |
+      [0.3] Nếu bạn là sếp, bạn sẽ thưởng cho ai?
+  - id: twist
+    beat: trap
+    visual: "The same two maps: the outer ring dims, the near orders light up, An 90% vs Dũng 95% with '<'; then the inner ring dims and the far ones light up, 55% vs 60% with '<'; then a headline: Dũng wins both kinds, An wins the total"
+    shots:
+      - type: deliveries
+        focus: near
+        reveal_at: "đơn gần"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
+        sign: "<"
+        sign_at: "chỉ có chín mươi"
+      - type: deliveries
+        at: "đơn xa"
+        focus: far
+        reveal_at: "đơn xa"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
+        sign: "<"
+        sign_at: "chỉ được năm mươi lăm"
+      - type: headline
+        at: "loại đơn nào"
+        text: "Dũng thắng cả hai loại"
+        sub: "mà tổng lại thì An thắng?!"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "giỏi hơn"
+        big: true
+    sfx:
+      - sound: riser
+        at: "loại đơn nào"
+      - sound: scratch
+        at: "vậy mà"
+    narration: >-
+      [hắng giọng] Mình thử tách đơn hàng ra làm hai loại nhé. | Với những *đơn gần* trong nội thành, Dũng đúng giờ *chín mươi lăm phần trăm*, còn An chỉ có chín mươi. |
+      Rồi sang những *đơn xa* ra ngoại thành, Dũng đúng giờ sáu mươi phần trăm, còn An chỉ được năm mươi lăm. |
+      [0.4] Tức là loại đơn nào Dũng cũng *giỏi hơn*, | vậy mà cộng hết lại thì An vẫn thắng!
+  - id: why
+    beat: concept
+    visual: "The maps again, far ring in focus, the counts under them: An 80 near · 20 far, Dũng 20 near · 80 far; then cards: An '80 đơn gần, 20 đơn xa', Dũng '20 đơn gần, 80 đơn xa'"
+    shots:
+      - type: deliveries
+        focus: far
+        show: count
+        reveal_at: "Trong một trăm đơn"
+        couriers:
+          - { label: "An", character: an, near: { count: 80, on_time: 72 }, far: { count: 20, on_time: 11 } }
+          - { label: "Dũng", character: dung, near: { count: 20, on_time: 19 }, far: { count: 80, on_time: 48 } }
+      - type: cards
+        at: "Nên con số"
+        items:
+          - { label: "An", character: an, text: "80 đơn gần · 20 đơn xa → 83%" }
+          - { label: "Dũng", character: dung, text: "20 đơn gần · 80 đơn xa → 67%" }
+    mascot:
+      - mood: worried
+      - mood: aha
+        at: "việc dễ"
+        big: true
+    sfx:
+      - sound: ding
+        at: "việc dễ"
+    narration: >-
+      Bí mật nằm ở chỗ ai được giao loại đơn nào. | Trong một trăm đơn của An, chỉ có *hai mươi đơn xa*, | còn Dũng thì ôm tới *tám mươi đơn xa*, toàn là đường khó. |
+      Nên con số chung của An đẹp là nhờ được giao *việc dễ*, | chứ không phải vì An chạy giỏi hơn Dũng.
+  - id: name
+    beat: takeaway
+    visual: "Headline 'Nghịch lý Simpson'; then a flow: 'Thấy hai con số tổng' → 'Hỏi: bên trong gồm những gì?'; then the boss asks 'Vậy thưởng ai đây?'"
+    shots:
+      - type: headline
+        text: "Nghịch lý Simpson"
+        sub: "Thua từng nhóm, thắng khi gộp lại"
+      - type: flow
+        at: "lần tới"
+        steps:
+          - "Thấy hai con số tổng"
+          - "Hỏi: bên trong gồm những gì?"
+      - type: shout
+        at: "Còn bây giờ"
+        character: sep
+        label: "Sếp"
+        text: "Vậy thưởng ai đây?"
+    mascot:
+      - mood: happy
+      - mood: laugh
+        at: "bình luận"
+        big: true
+    hold: 0.8
+    narration: >-
+      Chuyện này có hẳn một cái tên là *nghịch lý Simpson*, | khi một bên thua ở từng nhóm mà gộp lại vẫn thắng, vì phần việc dễ và việc khó của hai bên chênh nhau quá nhiều. |
+      Nên lần tới thấy hai con số tổng được đem ra so, bạn nhớ hỏi thêm một câu: *bên trong mỗi con số gồm những gì?* |
+      [cười] Còn bây giờ, nếu là sếp thì bạn thưởng cho ai, bình luận cho mình biết nha!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Con số nào cũng có một câu chuyện giấu phía sau, | *theo dõi Sigma* để cùng mình lật nó ra nha!

@@ -1,0 +1,9 @@
+title: "Thắng mọi loại đơn mà vẫn thua? Nghịch lý Simpson"
+description: |-
+  An giao đúng giờ 83%, Dũng chỉ 67%, nên sếp định thưởng cho An. Nhưng tách ra đơn gần và đơn xa thì loại nào Dũng cũng đúng giờ hơn.
+  Bí mật là An được giao toàn đơn gần dễ chạy, còn Dũng ôm phần lớn đơn xa: đó là nghịch lý Simpson. Nhân vật và số liệu trong video là hư cấu.
+keywords: [data science, thống kê, nghịch lý, nghịch lý simpson]
+comments:
+  - text: Nếu là sếp, bạn thưởng cho An hay Dũng? 👇
+  - at: +1d
+    text: "Dũng đúng giờ hơn ở cả đơn gần (95% so với 90%) lẫn đơn xa (60% so với 55%). An chỉ thắng con số tổng vì được giao 80 đơn gần. Lần sau thấy hai con số tổng, hỏi thêm: bên trong gồm những gì? 😄"

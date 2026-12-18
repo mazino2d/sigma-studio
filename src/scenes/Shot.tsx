@@ -12,6 +12,7 @@ import { Birthdays, Classes } from "./Birthdays";
 import { Photos } from "./Photos";
 import { Plane } from "./Plane";
 import { Days, Dots, Meter, Versus } from "./Charts";
+import { Deliveries } from "./Deliveries";
 
 export type Cue = (phrase?: string) => number | undefined;
 export type Props<T extends Shot["type"]> = {
@@ -510,6 +511,8 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Birthdays shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "classes":
       return <Classes shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "deliveries":
+      return <Deliveries shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

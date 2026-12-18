@@ -332,6 +332,32 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // Two couriers' orders on little maps: a shop in the middle, near orders
+    // in the inner ring, far ones in the outer ring, a scooter riding round.
+    // The orders drop in, then turn green (on time) or red (late) at
+    // reveal_at. `focus` dims the other ring; the badge under each map shows
+    // the on-time rate of the focus (`show: rate`) or the order counts
+    // (`show: count`). An optional sign drops between the maps at sign_at.
+    type: z.literal("deliveries"),
+    couriers: z
+      .array(
+        z.object({
+          label: z.string(),
+          character: character.optional(),
+          near: z.object({ count: z.number().int().min(0).max(150), on_time: z.number().int().min(0) }),
+          far: z.object({ count: z.number().int().min(0).max(150), on_time: z.number().int().min(0) }),
+        }),
+      )
+      .length(2),
+    focus: z.enum(["all", "near", "far"]).default("all"),
+    show: z.enum(["rate", "count"]).default("rate"),
+    reveal_at: cue,
+    sign: z.string().optional(),
+    sign_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),
@@ -418,7 +444,7 @@ export const episodeSchema = z.object({
   music: z
     .object({
       track: musicSchema,
-      volume: z.number().min(0).max(0.4).default(0.12),
+      volume: z.number().min(0).max(0.4).default(0.02),
       drop: z.string().optional(),
     })
     .optional(),
