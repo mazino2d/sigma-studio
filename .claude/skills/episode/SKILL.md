@@ -192,8 +192,8 @@ Steps:
    Give Sigma an emotional arc with `mascot` (moods in `src/schema.ts`):
    the viewer feels what Sigma shows, so switch mood on the phrase where the
    feeling turns, e.g. surprised at the surprise, aha at the reveal, laugh at
-   the joke. A cued switch to surprised, aha or laugh plays its sound (boing,
-   ding, a laugh after the narration); add `big: true` to the two or three
+   the joke. A cued switch to surprised or aha plays its sound (boing, ding);
+   laugh is a quiet chuckle with no sound; add `big: true` to the two or three
    peaks so Sigma springs out larger for a moment.
    The closing follow scene uses a `follow` shot (the channel card, its
    button tapped at `tap_at`, on the words "theo dõi").
@@ -202,8 +202,9 @@ Steps:
    - **Music bed** (`music`): one track for the whole video, chosen by its
      feeling (see the moods in `src/music.ts`): curious for an explainer,
      playful for a joke, tense for a mystery or a bias that bites, a story
-     track for a real case. It sits quiet under the voice and lifts in the
-     pauses by itself. Leave it out only when silence serves the idea better.
+     track for a real case. It sits barely audible under the voice (0.02;
+     the user found 0.12 and even 0.06 noisy) and lifts in the pauses by
+     itself. Leave it out only when silence serves the idea better.
    - **The drop** (`music.drop: <scene id>`): the music cuts out for a beat
      right where the twist starts, so the line that turns the story lands in
      near silence. One per video, on the twist, never on the hook.
@@ -272,7 +273,7 @@ captions:
   burn_in: [portrait]        # [] | [portrait] | [landscape] | both; a .srt is always produced
 music:                       # optional: a bed from src/music.ts under the whole video
   track: curious
-  volume: 0.12               # under the voice; it lifts in pauses by itself
+  volume: 0.02               # default; barely there under the voice, lifts in pauses
   drop: twist                # optional: the music cuts out as this scene starts
 sources: []                  # URLs backing any factual claim
 scenes:

@@ -444,7 +444,7 @@ export const episodeSchema = z.object({
   music: z
     .object({
       track: musicSchema,
-      volume: z.number().min(0).max(0.4).default(0.12),
+      volume: z.number().min(0).max(0.4).default(0.02),
       drop: z.string().optional(),
     })
     .optional(),

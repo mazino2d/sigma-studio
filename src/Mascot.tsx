@@ -85,8 +85,8 @@ export const Mascot = ({ size, mood = "neutral", audio, since = 1000, limbs = tr
 
   // Body motion.
   const jump = mood === "surprised" || mood === "aha" ? Math.sin(Math.min(Math.PI, (t / 12) * Math.PI)) * (mood === "surprised" ? 16 : 9) : 0;
-  const shake = mood === "laugh" ? Math.sin(t * 1.1) * 5 : 0;
-  const bounce = mood === "laugh" ? Math.abs(Math.sin(t * 0.55)) * -5 : Math.sin(frame / 9) * 2.5;
+  const shake = mood === "laugh" ? Math.sin(t * 0.35) * 2 : 0;
+  const bounce = mood === "laugh" ? Math.abs(Math.sin(t * 0.3)) * -3 : Math.sin(frame / 9) * 2.5;
   const tilt = { neutral: 0, curious: 9, surprised: -4, worried: -6, aha: 4, happy: 5, laugh: 0 }[mood] + shake + Math.sin(frame / 23) * 1.5;
   const squash = limbs ? 1 + (1 - enter) * 0.12 : 1;
 
@@ -156,7 +156,7 @@ export const Mascot = ({ size, mood = "neutral", audio, since = 1000, limbs = tr
   };
 
   const [lx, ly, rx, ry] = hands(mood, frame);
-  const legKick = mood === "laugh" ? Math.sin(t * 0.55) * 5 : mood === "surprised" ? -jump * 0.4 : 0;
+  const legKick = mood === "laugh" ? Math.sin(t * 0.3) * 2 : mood === "surprised" ? -jump * 0.4 : 0;
 
   return (
     <svg
@@ -205,7 +205,7 @@ const Mouth = ({ mood, open, t }: { mood: Mood; open: number; t: number }) => {
     );
   }
   if (mood === "laugh") {
-    const h = 20 + Math.abs(Math.sin(t * 0.55)) * 6 + open * 3;
+    const h = 16 + Math.abs(Math.sin(t * 0.3)) * 3 + open * 3;
     return (
       <>
         <path d={`M34 38 Q50 36 66 38 Q63 ${38 + h} 50 ${38 + h} Q37 ${38 + h} 34 38 Z`} fill={ink} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
@@ -287,28 +287,6 @@ const Effect = ({ mood, t }: { mood: Mood; t: number }) => {
         strokeWidth="3"
         opacity={1 - slide * 0.6}
       />
-    );
-  }
-  if (mood === "laugh") {
-    const ha = (x: number, y: number, delay: number, r: number) => {
-      const p = spring({ frame: (t - delay) % 24, fps, config: { damping: 8, stiffness: 220 } });
-      return (
-        <text x={x} y={y - p * 6} textAnchor="middle" fontSize="20" fontWeight="900" fontFamily={fontFamily} fill={colors.orange} stroke={ink} strokeWidth="1.5" transform={`rotate(${r} ${x} ${y})`} opacity={p}>
-          HA
-        </text>
-      );
-    };
-    const tear = (x: number, dir: number) => {
-      const p = (t % 18) / 18;
-      return <ellipse cx={x + dir * p * 14} cy={20 + p * p * 22} rx="3" ry="4.5" fill={colors.sky} stroke={ink} strokeWidth="2" opacity={1 - p} />;
-    };
-    return (
-      <>
-        {ha(-12, -6, 0, -14)}
-        {ha(112, -14, 12, 12)}
-        {tear(26, -1)}
-        {tear(80, 1)}
-      </>
     );
   }
   if (mood === "happy")
