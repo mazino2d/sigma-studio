@@ -20,7 +20,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 | # | Idea | The insight | Formats | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
-| 6 | Mean vs median | A billionaire walks into a café and everyone becomes a millionaire on average, while the person in the middle didn't move | Đố bạn, story with a twist | thống kê, trung bình | |
+| 6 | Mean vs median | A billionaire walks into a café and everyone becomes a millionaire on average, while the person in the middle didn't move | Đố bạn, story with a twist | thống kê, trung bình | billionaire-cafe |
 | 7 | Simpson's paradox | A beats B in every group, yet B wins overall, because the groups differ in size | Two sides, Đố bạn | thống kê, nghịch lý | simpson-shippers |
 | 8 | Survivorship bias | The bullet holes on returning bombers show where armour is not needed: the planes hit elsewhere never came back | Story with a twist, classic mistake | thống kê, survivorship bias | survivorship-bombers |
 | 9 | Charts that lie | "Profit tripled!" on a chart whose axis starts at 98%: it rose 2% | Myth-buster, rewind | biểu đồ, thống kê | |
