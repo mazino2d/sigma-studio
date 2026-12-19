@@ -30,7 +30,7 @@ music:
 scenes:
   - id: hook
     beat: hook
-    visual: "A crowd of 1,000 tiny people shuffling in a grid, one of them yellow and tagged 'BẠN'; a scanner beam sweeps across and the alarm flashes red on 'you' alone"
+    visual: "A crowd of 1,000 tiny people shuffling in a grid under a swivelling security camera, one of them yellow and tagged 'BẠN'; a phone alert 'Tài khoản bị khóa!' drops in and shakes; the camera's beam sweeps across and the alarm flashes red on 'you' alone"
     shots:
       - type: suspects
         people: 1000
@@ -40,6 +40,10 @@ scenes:
         scan_at: "chỉ thẳng vào bạn"
         title: "Máy chống lừa đảo · đúng 99%"
         title_at: "chống lừa đảo"
+        alert:
+          text: "Tài khoản bị khóa!"
+          sub: "Nghi gian lận"
+          at: "bị khóa"
     mascot:
       - mood: neutral
       - mood: surprised
@@ -54,12 +58,12 @@ scenes:
       Vậy theo bạn, một người bị máy điểm mặt như thế thì có bao nhiêu phần trăm khả năng *đúng là kẻ gian*?
   - id: situation
     beat: situation
-    visual: "A headline spelling out the 99%: '99/100 kẻ gian bị bắt', '1/100 người ngay bị báo nhầm'; An shouts 'Máy đúng 99% thì chắc là gian rồi!'; then the question with a 3-2-1 countdown: ~99%, ~50%, ~9%"
+    visual: "Two scanner gates side by side: a hundred masked fraudsters walk through the left one and 99 are pulled into the red pile; a hundred honest people walk through the right one and just one is flagged; An shouts 'Máy đúng 99% thì chắc là gian rồi!'; then the question with a 3-2-1 countdown: ~99%, ~50%, ~9%"
     shots:
-      - type: headline
-        text: "Bắt 99/100 kẻ gian"
-        sub: "Báo nhầm 1/100 người ngay"
-        icon: fraud
+      - type: gate
+        lanes:
+          - { label: "100 kẻ gian", kind: thief, count: 100, flagged: 99, start_at: "một trăm kẻ gian", end_at: "người ngay" }
+          - { label: "100 người ngay", kind: honest, count: 100, flagged: 1, start_at: "một trăm người ngay", end_at: "đúng một người" }
       - type: shout
         at: "ai cũng nghĩ"
         character: an
@@ -154,13 +158,12 @@ scenes:
           - { text: "Hỏi: chuyện đó hiếm cỡ nào?", icon: ask, at: "hỏi thêm một câu" }
     mascot:
       - mood: happy
-      - mood: laugh
+      - mood: curious
         at: "bình luận"
-        big: true
     hold: 0.8
     narration: >-
       Vậy lần tới nghe một cái máy hay một bài kiểm tra nào đó *chính xác chín mươi chín phần trăm*, | bạn nhớ hỏi thêm một câu: *chuyện đó vốn hiếm cỡ nào?* |
-      [cười] Còn lúc nãy bạn đoán bao nhiêu phần trăm, bình luận cho mình biết nha!
+      Còn lúc nãy bạn đoán bao nhiêu phần trăm, bình luận cho mình biết nha!
   - id: follow
     beat: takeaway
     visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"

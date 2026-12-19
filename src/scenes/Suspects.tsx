@@ -8,6 +8,8 @@
 // At lineup_at every flagged figure flies out of the crowd into a tray under
 // it, and a badge counts how many of them are real fraudsters ("1/11 ≈ 9%").
 // `settled` starts with every step done, for a scene that continues the picture.
+// A security camera on the crowd's corner swivels all the while, its lens red
+// while the beam sweeps; `alert` drops a phone notification over the crowd.
 import { interpolate, useCurrentFrame } from "remotion";
 import { box, colors } from "../theme";
 import { type Props, Sfx, usePop } from "./Shot";
@@ -232,6 +234,23 @@ export const Suspects = ({ shot, unit, cue }: Props<"suspects">) => {
         {alarmsAt !== scanAt && beam(alarmsAt)}
         {flagged.map(figure)}
         {you}
+        {(() => {
+          // The machine: a security camera on the corner, swivelling.
+          const sweeping = [scanAt, alarmsAt].some((t) => frame >= t && frame <= t + SWEEP);
+          const angle = sweeping ? interpolate(frame, [Math.min(scanAt, alarmsAt) , Math.min(scanAt, alarmsAt) + SWEEP], [70, 5], clamp) : 32 + 18 * Math.sin(frame * 0.06);
+          const blink = sweeping ? Math.floor(frame / 3) % 2 === 0 : Math.floor(frame / 20) % 3 === 0;
+          return (
+            <g transform={`translate(${W + 2} -8) scale(1.5)`} stroke={ink} strokeWidth={1.6} strokeLinejoin="round">
+              <rect x={-2} y={-16} width={4} height={14} fill={colors.muted} />
+              <rect x={-4} y={-4} width={12} height={8} rx={2} fill={colors.muted} />
+              <g transform={`rotate(${180 - angle})`}>
+                <rect x={0} y={-7} width={30} height={14} rx={4} fill={colors.white} />
+                <rect x={26} y={-5.5} width={8} height={11} rx={2} fill={ink} />
+                <circle cx={34} cy={0} r={3.2} fill={blink ? red : "#374151"} />
+              </g>
+            </g>
+          );
+        })()}
         {hasLineup && badge > 0 && (
           <g transform={`translate(${trayW + 8 + 46} ${trayY + TRAY_H / 2}) scale(${badge})`}>
             <rect x={-43} y={-33} width={92} height={72} rx={8} fill={ink} />
@@ -243,6 +262,42 @@ export const Suspects = ({ shot, unit, cue }: Props<"suspects">) => {
           </g>
         )}
       </svg>
+      {shot.alert && (() => {
+        const t = cue(shot.alert.at) ?? 0;
+        const away = interpolate(frame, [t + 60, t + 72], [0, 1], clamp);
+        const p = pop(frame, t, 12);
+        if (frame < t || away >= 1) return null;
+        const shake = frame - t < 18 ? Math.sin((frame - t) * 2.2) * 10 * unit * (1 - (frame - t) / 18) : 0;
+        return (
+          <div
+            style={{
+              ...box(unit, 10),
+              position: "absolute",
+              top: "34%",
+              left: "50%",
+              background: colors.white,
+              display: "flex",
+              alignItems: "center",
+              gap: 18 * unit,
+              padding: `${16 * unit}px ${26 * unit}px`,
+              transform: `translate(calc(-50% + ${shake}px), ${(1 - p) * -200 * unit - away * 260 * unit}px) scale(${0.7 + 0.3 * p})`,
+              opacity: Math.min(1, p * 2) * (1 - away),
+              whiteSpace: "nowrap",
+            }}
+          >
+            <svg viewBox="0 0 40 48" width={58 * unit} height={70 * unit}>
+              <path d="M10 22 V14 Q10 4 20 4 Q30 4 30 14 V22" fill="none" stroke={ink} strokeWidth={5} />
+              <rect x={4} y={20} width={32} height={25} rx={5} fill={red} stroke={ink} strokeWidth={3.5} />
+              <circle cx={20} cy={31} r={3.5} fill={colors.white} />
+            </svg>
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div style={{ fontSize: 42 * unit, fontWeight: 900, color: red }}>{shot.alert.text}</div>
+              {shot.alert.sub && <div style={{ fontSize: 28 * unit, fontWeight: 800 }}>{shot.alert.sub}</div>}
+            </div>
+          </div>
+        );
+      })()}
+      {shot.alert && <Sfx name="thud" delay={cue(shot.alert.at) ?? 0} volume={0.4} />}
       {!settled && thieves.size > 0 && <Sfx name="stamp" delay={thievesAt} volume={0.35} />}
       {!settled && <Sfx name="whoosh" delay={scanAt} volume={0.35} />}
       {!settled && alarmsAt !== scanAt && <Sfx name="whoosh" delay={alarmsAt} volume={0.35} />}
