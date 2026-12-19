@@ -1,0 +1,10 @@
+title: "Máy chống lừa đảo đúng 99% báo bạn gian lận, khả năng thật là bao nhiêu?"
+schedule: "2026-12-21 19:30"   # Monday, a day after billionaire-cafe
+description: |-
+  Một cái máy bắt được 99% kẻ gian và chỉ báo nhầm 1% người ngay vừa chỉ thẳng vào bạn. Đa số sẽ đoán khả năng bạn là kẻ gian thật gần 99%.
+  Nhưng khi kẻ gian chỉ có 1 trong 1.000 người, thì cứ 11 người bị báo đỏ mới có 1 kẻ gian thật: khoảng 9%. Đó là lỗi bỏ qua tỷ lệ nền. Nhân vật và số liệu trong video là hư cấu.
+keywords: [data science, xác suất, bayes, nghịch lý, tỷ lệ nền]
+comments:
+  - text: "Bạn đoán bao nhiêu phần trăm: 99%, 50% hay 9%? 👇"
+  - at: +1d
+    text: "Đáp án là khoảng 9%! Trong 1.000 người chỉ có 1 kẻ gian, máy bắt được người đó nhưng cũng báo nhầm khoảng 10 người ngay, nên 11 người bị báo đỏ chỉ có 1 kẻ gian thật. Lần sau nghe \"chính xác 99%\", hỏi thêm: chuyện đó vốn hiếm cỡ nào? 😄"

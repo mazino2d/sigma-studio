@@ -358,6 +358,59 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // A crowd under a fraud alarm (src/scenes/Suspects.tsx), the base rate made
+    // visible: `people` tiny figures bobbing in a grid. At thieves_at the
+    // `thieves` real fraudsters put on black masks, a red ring closing in on
+    // each; at scan_at a scanner beam sweeps across and flags them (a red glow,
+    // a blinking light); at alarms_at (default: with scan_at) another sweep
+    // flags `false_alarms` innocents too. `you` draws one innocent in yellow,
+    // tagged "BẠN", and makes them the first false alarm. At lineup_at every
+    // flagged figure flies into a tray under the crowd and a badge counts the
+    // real fraudsters among them ("1/11 ≈ 9%"). `settled` starts with every step
+    // done (a scene continuing the picture); `title` is a strip above the crowd.
+    // A security camera on the crowd's corner swivels all the while.
+    type: z.literal("suspects"),
+    people: z.number().int().min(10).max(1000),
+    thieves: z.number().int().nonnegative(),
+    false_alarms: z.number().int().nonnegative(),
+    you: z.boolean().default(false),
+    thieves_at: cue,
+    scan_at: cue,
+    alarms_at: cue,
+    lineup_at: cue,
+    settled: z.boolean().default(false),
+    title: z.string().optional(),
+    title_at: cue,
+    // A phone notification that drops over the crowd at its cue and shakes
+    // ("Tài khoản bị khóa").
+    alert: z.object({ text: z.string(), sub: z.string().optional(), at: cue }).optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A scanner gate per lane (src/scenes/Gate.tsx): a crowd queueing four
+    // abreast walks through an arch from start_at to end_at; whoever is
+    // flagged turns red, the lamp flashes and they are pulled into a "báo đỏ"
+    // pile, the rest walk on. `kind: thief` draws masked figures. The badge
+    // counts flagged / passed ("99/100 báo đỏ").
+    type: z.literal("gate"),
+    lanes: z
+      .array(
+        z.object({
+          label: z.string(),
+          kind: z.enum(["thief", "honest"]),
+          count: z.number().int().min(4).max(100),
+          flagged: z.number().int().nonnegative(),
+          character: character.optional(),
+          start_at: cue,
+          end_at: cue,
+        }),
+      )
+      .length(2),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

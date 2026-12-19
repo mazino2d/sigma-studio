@@ -1,0 +1,179 @@
+id: bayes-fraud-alert
+title: "Máy đúng 99% báo bạn gian lận?"
+category: probability
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Base_rate_fallacy
+  - https://en.wikipedia.org/wiki/Bayes%27_theorem
+  - "Kahneman, D. & Tversky, A. (1973), On the psychology of prediction, Psychological Review 80(4)"
+cover:
+  text: "Máy đúng *99%* | báo bạn *gian lận*?"
+  sub: "Đoán thử: khả năng bạn là kẻ gian thật"
+  icon: fraud
+music:
+  track: tense
+  drop: twist
+# Every person, app and number is invented. "99 % accurate" means the alarm
+# catches 99 % of fraudsters and wrongly flags 1 % of honest people.
+#   1 000 people, 1 fraudster (base rate 0.1 %):
+#     caught 0.99 ≈ 1, false alarms 1 % of 999 = 9.99 ≈ 10, flagged ≈ 11
+#     P(fraud | flagged) = 0.99·0.001 / (0.99·0.001 + 0.01·0.999) = 9.0 %
+#     (the picture rounds to 1 of 11 = 9.1 %, "khoảng chín phần trăm")
+#   100 people, 10 fraudsters (base rate 10 %):
+#     caught 9.9 ≈ 10, false alarms 1 % of 90 = 0.9 ≈ 1, flagged ≈ 11
+#     P(fraud | flagged) = 0.099 / (0.099 + 0.009) = 91.7 % ("hơn chín mươi")
+# False alarms outnumber real fraudsters 10 to 1 in the first crowd.
+# The crowd and the line-up are the suspects shot (src/scenes/Suspects.tsx).
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A crowd of 1,000 tiny people shuffling in a grid under a swivelling security camera, one of them yellow and tagged 'BẠN'; a phone alert 'Tài khoản bị khóa!' drops in and shakes; the camera's beam sweeps across and the alarm flashes red on 'you' alone"
+    shots:
+      - type: suspects
+        people: 1000
+        thieves: 0
+        false_alarms: 1
+        you: true
+        scan_at: "chỉ thẳng vào bạn"
+        title: "Máy chống lừa đảo · đúng 99%"
+        title_at: "chống lừa đảo"
+        alert:
+          text: "Tài khoản bị khóa!"
+          sub: "Nghi gian lận"
+          at: "bị khóa"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "chỉ thẳng vào bạn"
+      - mood: curious
+        at: "Vậy theo bạn"
+    sfx:
+      - sound: impact
+        at: "chỉ thẳng vào bạn"
+    narration: >-
+      Bạn vừa bấm chuyển tiền thì tài khoản bị khóa ngay lập tức, | vì một cái máy chống lừa đảo *đúng tới chín mươi chín phần trăm* vừa chỉ thẳng vào bạn. |
+      Vậy theo bạn, một người bị máy điểm mặt như thế thì có bao nhiêu phần trăm khả năng *đúng là kẻ gian*?
+  - id: situation
+    beat: situation
+    visual: "Two scanner gates side by side: a hundred masked fraudsters walk through the left one and 99 are pulled into the red pile; a hundred honest people walk through the right one and just one is flagged; An shouts 'Máy đúng 99% thì chắc là gian rồi!'; then the question with a 3-2-1 countdown: ~99%, ~50%, ~9%"
+    shots:
+      - type: gate
+        lanes:
+          - { label: "100 kẻ gian", kind: thief, count: 100, flagged: 99, start_at: "một trăm kẻ gian", end_at: "người ngay" }
+          - { label: "100 người ngay", kind: honest, count: 100, flagged: 1, start_at: "một trăm người ngay", end_at: "đúng một người" }
+      - type: shout
+        at: "ai cũng nghĩ"
+        character: an
+        label: "Ai cũng nghĩ"
+        text: "Đúng 99% thì chắc là gian rồi!"
+      - type: countdown
+        at: "Còn bạn"
+        question: "Khả năng là kẻ gian thật?"
+        options: ["~99%", "~50%", "~9%"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Còn bạn"
+    narration: >-
+      Đúng chín mươi chín phần trăm ở đây nghĩa là cứ *một trăm kẻ gian* thì máy bắt được chín mươi chín, | còn cứ *một trăm người ngay* thì máy chỉ báo nhầm đúng một người. |
+      Nghe vậy thì ai cũng nghĩ là chắc chắn gian rồi, đúng không? | [0.3] Còn bạn, bạn đoán khả năng đó là bao nhiêu phần trăm?
+  - id: twist
+    beat: trap
+    visual: "The crowd of 1,000 again: one figure puts on a black mask (the only fraudster); the beam sweeps and the alarm catches him; then ten innocent figures flash red too, 'you' among them; all eleven step out into a line-up tray under the crowd, the badge counting '1/11 ≈ 9%'"
+    shots:
+      - type: suspects
+        people: 1000
+        thieves: 1
+        false_alarms: 10
+        you: true
+        thieves_at: "một kẻ gian"
+        scan_at: "Máy bắt được"
+        alarms_at: "báo nhầm"
+        lineup_at: "mười một người"
+    mascot:
+      - mood: curious
+      - mood: worried
+        at: "báo nhầm"
+      - mood: surprised
+        at: "chín phần trăm"
+        big: true
+    sfx:
+      - sound: riser
+        at: "mười một người"
+      - sound: impact
+        at: "chín phần trăm"
+    hold: 0.6
+    narration: >-
+      [hắng giọng] Thử hình dung có *một nghìn người* cùng chuyển tiền, | mà lừa đảo thì hiếm lắm, nên trong đó chỉ có đúng *một kẻ gian*. |
+      Máy bắt được kẻ đó gần như chắc chắn, | nhưng nó cũng báo nhầm một phần trăm của chín trăm chín mươi chín người ngay, tức là thêm khoảng *mười người vô tội* nữa, và rất có thể bạn là một trong số đó. |
+      [0.4] Vậy là trong mười một người bị báo đỏ, chỉ có một kẻ gian thật, | tức là khả năng chỉ khoảng *chín phần trăm* thôi!
+  - id: why
+    beat: concept
+    visual: "The line-up stays, the ten innocents glowing beside one masked fraudster, and a strip drops in: 'Lỗi: bỏ qua tỷ lệ nền'; then a smaller town of 100 people with ten fraudsters: they put on masks, the beam catches them and one innocent, and the line-up reads '10/11 ≈ 91%'"
+    shots:
+      - type: suspects
+        people: 1000
+        thieves: 1
+        false_alarms: 10
+        you: true
+        settled: true
+        title: "Lỗi: bỏ qua tỷ lệ nền"
+        title_at: "bỏ qua tỷ lệ nền"
+      - type: suspects
+        at: "Còn nếu"
+        people: 100
+        thieves: 10
+        false_alarms: 1
+        thieves_at: "mười kẻ gian"
+        scan_at: "cũng cái máy ấy"
+        alarms_at: "cũng cái máy ấy"
+        lineup_at: "mười một người"
+        title: "Nếu cứ 10 người có 1 kẻ gian"
+    mascot:
+      - mood: worried
+      - mood: aha
+        at: "bỏ qua tỷ lệ nền"
+        big: true
+      - mood: curious
+        at: "Còn nếu"
+    sfx:
+      - sound: ding
+        at: "bỏ qua tỷ lệ nền"
+    narration: >-
+      Mấu chốt là kẻ gian *quá hiếm*, | nên một phần trăm báo nhầm nghe thì nhỏ, nhưng tính trên cả đám đông người ngay thì vẫn đông gấp mười lần kẻ gian thật. |
+      Người ta gọi lỗi này là *bỏ qua tỷ lệ nền*, | tức là chỉ nhìn cái máy chính xác cỡ nào mà quên hỏi chuyện đó vốn hiếm cỡ nào. |
+      Còn nếu cứ một trăm người có tới *mười kẻ gian*, thì cũng cái máy ấy, | trong mười một người bị báo đỏ đã có mười người là gian thật, | tức là *hơn chín mươi phần trăm*.
+  - id: tip
+    beat: takeaway
+    visual: "A flow: 'Nghe: chính xác 99%' → 'Hỏi: chuyện đó hiếm cỡ nào?'"
+    shots:
+      - type: flow
+        steps:
+          - { text: "Nghe: chính xác 99%", icon: target }
+          - { text: "Hỏi: chuyện đó hiếm cỡ nào?", icon: ask, at: "hỏi thêm một câu" }
+    mascot:
+      - mood: happy
+      - mood: curious
+        at: "bình luận"
+    hold: 0.8
+    narration: >-
+      Vậy lần tới nghe một cái máy hay một bài kiểm tra nào đó *chính xác chín mươi chín phần trăm*, | bạn nhớ hỏi thêm một câu: *chuyện đó vốn hiếm cỡ nào?* |
+      Còn lúc nãy bạn đoán bao nhiêu phần trăm, bình luận cho mình biết nha!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Nếu bạn không muốn bị mấy con số chín mươi chín phần trăm đánh lừa nữa, | thì nhớ *theo dõi Sigma* nha!
