@@ -71,6 +71,8 @@ on the build machine by `scripts/vieneu_take.py` (CPU, ONNX; about 10 s per
 - **Tags.** It reads `[cười]`, `[thở dài]`, `[hắng giọng]` and `[ừm]` as
   sounds; pauses (`[0.5]`) are cut in by the script, since the open model
   reads a number aloud; any other tag stops the build. Captions drop the tags.
+  New scripts don't use `[cười]` (the laugh sounds odd); it stays readable for
+  old episodes.
   Tested on monty-hall-remake: whisper hears 70–100 % of the words, and `[ừm]`
   comes out as a short "ừ/hừm" sound.
 - **Speed.** `speed` (a scene's own, else the episode's, else the voice's
