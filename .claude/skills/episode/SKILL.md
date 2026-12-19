@@ -151,18 +151,18 @@ Steps:
      không…", "Nhưng… lại nói một câu ngược đời"). The voice reads phrasing
      and punctuation, so `?`, `!`, `…` and commas shape the delivery; don't
      write stage directions in words.
-   - **Inline tags (VieNeu voices only).** The voice reads `[cười]` (a soft
-     laugh), `[thở dài]` (a sigh), `[hắng giọng]` (clearing the throat) and
-     `[ừm]` (a hesitation) as sounds, and `[0.5]` is a pause of that many
-     seconds (`[0.3]`–`[1]` is the useful range, at most `[10]`). Captions
-     never show them. Use them like seasoning, two to four per video, each
-     where a person would really make that sound: `[ừm]` before a doubt
-     ("[ừm] Vẫn chưa tin hả?"), `[cười]` after the joke or the punchline,
-     `[thở dài]` before the bad news, `[hắng giọng]` before "now seriously",
-     and a pause `[0.3]`–`[0.5]` right before a reveal or after the question
-     to the viewer. A tag goes after the punctuation of the phrase it colours
-     ("…có đổi không? [cười]"). Any other tag fails the build (`[shh]` and
-     `[suỵt]` are read as noise by the open model).
+   - **Inline tags (VieNeu voices only).** The voice reads `[thở dài]` (a
+     sigh), `[hắng giọng]` (clearing the throat) and `[ừm]` (a hesitation) as
+     sounds, and `[0.5]` is a pause of that many seconds (`[0.3]`–`[1]` is the
+     useful range, at most `[10]`). Captions never show them. Use them like
+     seasoning, two to four per video, each where a person would really make
+     that sound: `[ừm]` before a doubt ("[ừm] Vẫn chưa tin hả?"), `[thở dài]`
+     before the bad news, `[hắng giọng]` before "now seriously", and a pause
+     `[0.3]`–`[0.5]` right before a reveal or after the question to the
+     viewer. A tag goes after the punctuation of the phrase it colours. Don't
+     write `[cười]`: the build still reads it for old episodes, but the laugh
+     sounds odd; let the words carry the joke. Any other tag fails the build
+     (`[shh]` and `[suỵt]` are read as noise by the open model).
    - **Pace.** `speed` (0.5–3) speeds the take up or down after it is made,
      keeping the pitch; left out, the voice's own default applies (1.15 for
      `vieneu-hai-dang`). Set it on a scene only to change that scene
