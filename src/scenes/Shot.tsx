@@ -15,6 +15,7 @@ import { Days, Dots, Meter, Versus } from "./Charts";
 import { Deliveries } from "./Deliveries";
 import { Suspects } from "./Suspects";
 import { Gate } from "./Gate";
+import { Billboard } from "./Billboard";
 
 export type Cue = (phrase?: string) => number | undefined;
 export type Props<T extends Shot["type"]> = {
@@ -519,6 +520,8 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Suspects shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "gate":
       return <Gate shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "billboard":
+      return <Billboard shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

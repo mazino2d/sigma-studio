@@ -1,0 +1,10 @@
+title: "Doanh thu tăng gấp ba? Nhìn cái trục bên trái trước đã!"
+schedule: "2026-12-22 19:30"   # a day after bayes-fraud-alert
+description: |-
+  Một quán trà sữa dựng bảng khoe doanh thu tăng gấp ba, và cái cột tháng này cao gấp ba cột tháng trước thật. Nhưng trục của biểu đồ bắt đầu từ 99 triệu chứ không phải từ 0.
+  Kéo trục về 0 thì hai cột gần như bằng nhau: doanh thu chỉ tăng 2%. Lần sau thấy biểu đồ cột tăng vọt, nhìn trục trước. Nhân vật và số liệu trong video là hư cấu.
+keywords: [data science, biểu đồ, thống kê, số liệu]
+comments:
+  - text: "Bạn đã từng bị biểu đồ nào lừa chưa? Kể nghe với 👇"
+  - at: +1d
+    text: "Đáp án: chỉ tăng 2%! Tháng trước 100 triệu, tháng này 102 triệu, nhưng trục bắt đầu từ 99 nên phần cột lộ ra là 1 so với 3, nhìn như gấp ba. Biểu đồ cột thì trục phải bắt đầu từ 0 😄"
