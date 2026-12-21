@@ -411,6 +411,33 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // A street with a shop and a billboard on posts (src/scenes/Billboard.tsx),
+    // the truncated-axis trick acted out: the board shows `title` over a bar
+    // chart whose axis starts at `axis_from`, so a small rise looks huge.
+    // Passers-by walk along the pavement and a scooter rides past all the
+    // while. At crowd_at the walkers stop under the board with "!" over their
+    // heads; at axis_at a ring pulses on the axis' bottom label; at unroll_at
+    // the axis slides down to zero (its label counting down), the bars stretch
+    // to true scale, the "!" turn to "?" and the crowd walks on. `settled`
+    // starts with the axis at zero; then cut_at draws a dashed cut line at
+    // `axis_from`, scissors snipping along it, and shades what lies under it
+    // ("BỊ CẮT MẤT"). `stamp` slams a red stamp onto the board at its cue.
+    type: z.literal("billboard"),
+    shop: z.string().default("TRÀ SỮA"), // the shop's sign
+    title: z.string(),
+    bars: z.array(z.object({ label: z.string(), value: z.number().nonnegative(), display: z.string() })).min(2).max(4),
+    axis_from: z.number().nonnegative().default(0),
+    axis_suffix: z.string().default(""), // after the axis' bottom label, e.g. " tr"
+    settled: z.boolean().default(false),
+    crowd_at: cue,
+    axis_at: cue,
+    unroll_at: cue,
+    cut_at: cue,
+    stamp: z.object({ text: z.string(), at: cue }).optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

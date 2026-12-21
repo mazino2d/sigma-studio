@@ -1,0 +1,170 @@
+id: milk-tea-chart
+title: "Doanh thu tăng gấp ba, hay chỉ 2%?"
+category: misleading
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Misleading_graph
+  - "Huff, D. (1954), How to Lie with Statistics, ch. 5 \"The Gee-Whiz Graph\""
+cover:
+  text: "Doanh thu | *tăng gấp 3*?"
+  sub: "Nhìn kỹ biểu đồ này"
+  characters: [phat]
+music:
+  track: curious
+  drop: twist
+# Every shop, person and number is invented. Revenue last month 100 million
+# đồng, this month 102 million: +2 % (102 / 100 = 1.02).
+# The billboard's axis starts at 99, so the bars show 100 - 99 = 1 and
+# 102 - 99 = 3 above the baseline: the second bar looks three times taller.
+# With the axis from 0 the bars are 100 and 102, almost the same height
+# (102 / 100 = 1.02).
+# Starting a bar chart's axis at zero is the standard advice for bar charts
+# (bar length encodes the value); line charts are another matter, so the tip
+# says "biểu đồ cột".
+# The street, the shop and the billboard are the billboard shot
+# (src/scenes/Billboard.tsx).
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A street with a milk-tea shop and a big billboard on posts: 'DOANH THU TĂNG GẤP 3!' over a bar chart, the 'Tháng 12' bar three times the 'Tháng 11' bar; bulbs blink round the board, passers-by walk along the pavement, a scooter rides past; the walkers stop under the board and '!' bubbles pop over their heads"
+    shots:
+      - type: billboard
+        shop: "TRÀ SỮA MÂY"
+        title: "DOANH THU TĂNG GẤP 3!"
+        bars:
+          - { label: "Tháng 11", value: 100, display: "100 tr" }
+          - { label: "Tháng 12", value: 102, display: "102 tr" }
+        axis_from: 99
+        axis_suffix: " tr"
+        crowd_at: "trầm trồ"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "cao gấp ba"
+    sfx:
+      - sound: impact
+        at: "tăng gấp ba"
+    narration: >-
+      Quán trà sữa đầu ngõ vừa dựng một tấm bảng to đùng, khoe rằng *doanh thu tháng này tăng gấp ba*, |
+      mà nhìn cái cột tháng này thì *cao gấp ba* cột tháng trước thật, | nên ai đi ngang qua cũng phải dừng lại trầm trồ.
+  - id: situation
+    beat: situation
+    visual: "The owner, Phát in sunglasses, beams 'Tháng này gấp ba luôn!'; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: shout
+        character: phat
+        label: "Chủ quán"
+        text: "Tháng này gấp ba luôn!"
+      - type: countdown
+        at: "nhìn kỹ lại"
+        question: "Doanh thu thật tăng bao nhiêu?"
+        options: ["Gấp 3", "Gấp rưỡi", "Chỉ vài %"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: happy
+      - mood: curious
+        at: "nhìn kỹ lại"
+    sfx:
+      - sound: scratch
+        at: "Nhưng khoan đã"
+    narration: >-
+      Ông chủ quán thì cười tươi rói, đi đâu cũng khoe tháng này làm ăn phát đạt gấp ba tháng trước. |
+      Nhưng khoan đã, bạn nhìn kỹ lại tấm bảng đi, | [0.3] rồi đoán xem doanh thu thật sự đã tăng bao nhiêu?
+  - id: twist
+    beat: trap
+    visual: "The billboard again: a ring pulses on the axis' bottom label '99 tr'; then the bottom of the axis slides down to 0, its label counting 99 → 0 while both bars stretch to true scale and end almost the same height; a red stamp 'CHỈ +2%' slams onto the board; the crowd's '!' turns to '?' and they walk on"
+    shots:
+      - type: billboard
+        shop: "TRÀ SỮA MÂY"
+        title: "DOANH THU TĂNG GẤP 3!"
+        bars:
+          - { label: "Tháng 11", value: 100, display: "100 tr" }
+          - { label: "Tháng 12", value: 102, display: "102 tr" }
+        axis_from: 99
+        axis_suffix: " tr"
+        crowd_at: "Bí mật"
+        axis_at: "cái trục bên trái"
+        unroll_at: "kéo trục về số không"
+        stamp: { text: "CHỈ +2%", at: "hai phần trăm" }
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "hai phần trăm"
+        big: true
+    sfx:
+      - sound: riser
+        at: "kéo trục về số không"
+      - sound: impact
+        at: "hai phần trăm"
+    hold: 0.6
+    narration: >-
+      [hắng giọng] Bí mật nằm ở *cái trục bên trái*, vì nó không bắt đầu từ số không mà bắt đầu từ *chín mươi chín triệu*. |
+      Tháng trước quán bán được một trăm triệu, tháng này được một trăm lẻ hai triệu, |
+      nên phần cột lộ ra chỉ là một triệu so với ba triệu, nhìn vào cứ như gấp ba. |
+      [0.4] Còn khi kéo trục về số không, hai cái cột gần như cao bằng nhau, | tức là doanh thu chỉ tăng đúng *hai phần trăm* thôi!
+  - id: why
+    beat: concept
+    visual: "The honest billboard (axis from 0): a dashed red cut line with scissors slides across both bars at the 99 level, everything under it shaded 'bị cắt mất', only the thin tips above it left; then a stamp 'CHIÊU CẮT TRỤC'; passers-by keep walking"
+    shots:
+      - type: billboard
+        shop: "TRÀ SỮA MÂY"
+        title: "DOANH THU TĂNG GẤP 3!"
+        bars:
+          - { label: "Tháng 11", value: 100, display: "100 tr" }
+          - { label: "Tháng 12", value: 102, display: "102 tr" }
+        axis_from: 99
+        axis_suffix: " tr"
+        settled: true
+        cut_at: "cắt bớt phần chân cột"
+        stamp: { text: "CHIÊU CẮT TRỤC", at: "gặp hoài" }
+    mascot:
+      - mood: worried
+      - mood: aha
+        at: "cú nhảy vọt"
+        big: true
+    sfx:
+      - sound: ding
+        at: "cú nhảy vọt"
+    narration: >-
+      Mắt mình so độ cao của hai cái cột chứ đâu có ai ngồi đọc từng con số trên trục, |
+      nên chỉ cần *cắt bớt phần chân cột* là một chút xíu thay đổi cũng hóa thành *một cú nhảy vọt*. |
+      [thở dài] Mà chiêu này thì bạn sẽ còn gặp hoài, trong quảng cáo, trong báo cáo, cả trên mấy bản tin nữa.
+  - id: tip
+    beat: takeaway
+    visual: "The billboard redone honestly: 'DOANH THU TĂNG 2%' over two bars from 0; a ring pulses on the axis' '0' label; the crowd walks by"
+    shots:
+      - type: billboard
+        shop: "TRÀ SỮA MÂY"
+        title: "DOANH THU TĂNG 2%"
+        bars:
+          - { label: "Tháng 11", value: 100, display: "100 tr" }
+          - { label: "Tháng 12", value: 102, display: "102 tr" }
+        axis_from: 99
+        axis_suffix: " tr"
+        settled: true
+        axis_at: "bắt đầu từ số không"
+    mascot:
+      - mood: happy
+      - mood: curious
+        at: "bình luận"
+    hold: 0.8
+    narration: >-
+      Vậy lần tới thấy một biểu đồ cột tăng vọt, bạn nhớ liếc qua *cái trục bên trái* trước, | xem nó có *bắt đầu từ số không* hay không. |
+      Còn bạn đã từng bị biểu đồ nào lừa chưa, kể cho mình nghe dưới phần bình luận nha!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Biểu đồ nào cũng có thể nói dối nếu mình không để ý, | *theo dõi Sigma* để lần sau bạn nhìn ra ngay nha!
