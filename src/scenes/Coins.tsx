@@ -305,7 +305,7 @@ export const Past = ({ shot, durationInFrames, unit, cue }: Props<"past">) => {
           {/* a shrug once asked */}
           <path d={`M-58 222 Q-76 ${232 - bubble * 6} -80 ${250 - bubble * 46}`} fill="none" strokeWidth={6} />
           <path d={`M58 222 Q76 ${232 - bubble * 6} 80 ${250 - bubble * 46}`} fill="none" strokeWidth={6} />
-          <g transform={`translate(0 218) rotate(${sway}) scale(${turn} 1)`}>
+          <g transform={`translate(0 218) rotate(${sway}) scale(${turn < 0 ? Math.min(turn, -0.08) : Math.max(turn, 0.08)} 1)`}>
             <circle r={62} fill={turn < 0 ? colors.sky : colors.main} strokeWidth={5} />
             <circle r={51} fill="none" strokeWidth={2.4} strokeDasharray="7 6" />
             {turn > 0 ? (
