@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -434,6 +434,73 @@ export const shotSchema = z.discriminatedUnion("type", [
     unroll_at: cue,
     cut_at: cue,
     stamp: z.object({ text: z.string(), at: cue }).optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A casino in 1913 (src/scenes/Roulette.tsx), the gambler's fallacy acted
+    // out: a swaying chandelier, a spinning single-zero wheel with its ball, a
+    // chalkboard of results, a croupier, and players in top hats bobbing round
+    // the table. The board starts with `from` blacks; between run_at and
+    // run_end_at the ball lands on black until there are `to` (at most 26). At
+    // bets_at the players shout "ĐỎ!" and chips fly from them onto the red
+    // field (`piled` starts with them there); at sweep_at the croupier's rake
+    // drags every chip away and the players slump; at odds_at a card slides
+    // over the felt: red's chance on spin 1 and on spin `to` + 1, two bars
+    // growing to the same 18/37. At you_at one player lights up, tagged "BẠN".
+    type: z.literal("roulette"),
+    from: z.number().int().min(0).max(26).default(0),
+    to: z.number().int().min(0).max(26),
+    run_at: cue,
+    run_end_at: cue,
+    piled: z.boolean().default(false),
+    bets_at: cue,
+    sweep_at: cue,
+    odds_at: cue,
+    you_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A machine tossing a coin over and over (src/scenes/Coins.tsx): coins ride
+    // a belt, N (ngửa, heads) or S (sấp, tails); a bracket lights up round
+    // `run` heads in a row at streak_at, and the next coin is noted and drops
+    // into its jar at record_at; then it races until `total` are noted at
+    // end_at, the jars filling. half_at stamps "≈ 50/50". A real seeded run.
+    type: z.literal("streaks"),
+    run: z.number().int().min(2).max(5).default(5),
+    total: z.number().int().min(10).max(10000),
+    start_at: cue,
+    streak_at: cue,
+    record_at: cue,
+    end_at: cue,
+    half_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A coin with a face and no memory (src/scenes/Coins.tsx): its five past
+    // heads wait on a shelf, roll into a chest marked "ĐÃ QUA" at past_at and
+    // are locked in at lock_at; at forget_at its thought bubble shows only a
+    // "?"; at flip_at it flips, and two signs give each side its 50 %.
+    type: z.literal("past"),
+    past_at: cue,
+    lock_at: cue,
+    forget_at: cue,
+    flip_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Who remembers (src/scenes/Coins.tsx): a roulette ball, a coin and a
+    // person stand in their panels; at its cue each lights up with a thought
+    // bubble; the first two are empty ("KHÔNG NHỚ"), the person's is full of tumbling past results
+    // ("NHỚ HOÀI").
+    type: z.literal("memory"),
+    character: character.default("an"),
+    ball_at: cue,
+    coin_at: cue,
+    you_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

@@ -1,0 +1,10 @@
+title: "Ra đen 26 lần liên tiếp, lần sau phải là đỏ chứ?"
+schedule: "2026-12-25 19:30"   # a day after milk-tea-chart
+description: |-
+  Năm 1913, bàn roulette ở Monte Carlo ra màu đen 26 lần liên tiếp. Người chơi đổ hàng triệu franc vào màu đỏ vì tin rằng "kiểu gì cũng phải tới đỏ", và mất trắng.
+  Vì sao một chuỗi dài không làm lần tiếp theo dễ đoán hơn chút nào? Cái bẫy này có tên là ngụy biện của con bạc (gambler's fallacy). Video chỉ nói về xác suất, không khuyến khích cờ bạc.
+keywords: [data science, xác suất, ngộ nhận, gambler's fallacy]
+comments:
+  - text: "Tung đồng xu ngửa 5 lần liên tiếp rồi, lần thứ 6 bạn đoán mặt nào? 👇"
+  - at: +1d
+    text: "Đáp án: mặt nào cũng được, vẫn là 50/50! Đồng xu không có trí nhớ, chỉ có mình là nhớ thôi 😄"

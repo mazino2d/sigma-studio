@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -504,16 +504,68 @@ const Shield = ({ t }: { t: number }) => {
   );
 };
 
+// A roulette wheel spins to a stop, its ball dropping into a black pocket.
+const RouletteIcon = ({ t }: { t: number }) => {
+  const settle = interpolate(t, [0, 34], [0, 1], { ...clamp, easing: (x) => 1 - (1 - x) ** 3 });
+  const n = 12;
+  const slice = (i: number) => {
+    const [x1, y1] = polar(50, 50, 38, (i * 360) / n);
+    const [x2, y2] = polar(50, 50, 38, ((i + 1) * 360) / n);
+    return `M50 50 L${x1} ${y1} A38 38 0 0 1 ${x2} ${y2} Z`;
+  };
+  const [bx, by] = polar(50, 50, 40 - 11 * settle, 45 + (1 - settle) * -900);
+  return (
+    <>
+      <circle cx="50" cy="50" r="44" fill="#B45309" stroke={ink} strokeWidth="4" />
+      <g transform={`rotate(${settle * 360} 50 50)`} stroke={ink} strokeWidth="1.5">
+        {Array.from({ length: n }, (_, i) => (
+          <path key={i} d={slice(i)} fill={i % 2 ? ink : "#EF4444"} />
+        ))}
+      </g>
+      <circle cx="50" cy="50" r="17" fill={colors.main} stroke={ink} strokeWidth="4" />
+      <circle cx="50" cy="50" r="5" fill={ink} />
+      <circle cx={bx} cy={by} r="6" fill="#fff" stroke={ink} strokeWidth="3" />
+    </>
+  );
+};
+
+// A lottery drum: numbered balls tumble inside, one rolls out.
+const Lottery = ({ t }: { t: number }) => {
+  const { fps } = useVideoConfig();
+  const out = spring({ frame: t - 22, fps, config: { damping: 9, stiffness: 120 } });
+  const fills = [colors.main, colors.orange, "#fff", "#A7F3D0", "#FBCFE8", colors.main];
+  return (
+    <>
+      <path d="M28 78 L38 62 M72 78 L62 62" stroke={ink} strokeWidth="5" strokeLinecap="round" />
+      <line x1="18" y1="82" x2="82" y2="82" stroke={ink} strokeWidth="6" strokeLinecap="round" />
+      <circle cx="50" cy="40" r="31" fill="#EFF6FF" stroke={ink} strokeWidth="4" />
+      {fills.map((fill, i) => {
+        const a = t * (0.09 + (i % 3) * 0.03) + i * 1.9;
+        const r = 8 + ((i * 5) % 13);
+        return <circle key={i} cx={50 + r * Math.cos(a)} cy={43 + r * Math.sin(a * 1.3)} r="7" fill={fill} stroke={ink} strokeWidth="2.5" />;
+      })}
+      <g transform={`rotate(${t * 7} 84 40)`}>
+        <line x1="84" y1="40" x2="84" y2="28" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+        <circle cx="84" cy="27" r="4" fill={colors.orange} stroke={ink} strokeWidth="2" />
+      </g>
+      <g transform={`translate(50 ${66 + 16 * out}) scale(${out})`}>
+        <circle r="11" fill={colors.main} stroke={ink} strokeWidth="3.5" />
+        <text y="4.5" textAnchor="middle" fontSize="12" fontWeight="900" fill={ink}>?</text>
+      </g>
+    </>
+  );
+};
+
 const useWin = (t: number) => {
   const { fps } = useVideoConfig();
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

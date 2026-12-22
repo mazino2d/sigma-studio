@@ -1,0 +1,190 @@
+id: monte-carlo-26
+title: "Ra đen 26 lần, lần sau phải là đỏ?"
+category: probability
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Gambler%27s_fallacy
+  - https://www.iflscience.com/at-the-monte-carlo-casino-on-august-18-1913-patrons-witnessed-a-1-in-67-million-event-and-lost-millions-in-the-process-84063
+  - https://gizmodo.com/the-night-the-gamblers-fallacy-lost-people-millions-1496890660
+cover:
+  text: "Ra đen 26 lần, | lần sau *phải đỏ*?"
+  sub: "Cả sòng bạc đã tin như vậy"
+  icon: roulette
+music:
+  track: story
+  drop: twist
+# A famous public case retold: Monte Carlo, 18 August 1913, black 26 times in
+# a row; players lost millions of francs betting on red (sources above).
+# A single-zero wheel has 18 red, 18 black and one green pocket, so red has
+# 18/37 = 48.6 % on every spin, the first and the twenty-seventh alike.
+# The coin run is a real simulation (`streaks` shot, seeded): fair tosses, and
+# every time the five before were all heads the next one is noted, until 1000
+# are. "Heads" is ngửa, "tails" is sấp. Overlapping runs count too, which
+# leaves each noted toss a fair one. The seed is picked for an early first run
+# of five and a typical result: 30639 tosses, 504 heads and 496 tails noted.
+# The casino is the `roulette` shot (src/scenes/Roulette.tsx); the coin machine,
+# the forgetful coin and the closing trio are `streaks`, `past` and `memory`
+# (src/scenes/Coins.tsx).
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A casino in 1913: a chandelier, a spinning roulette wheel, a chalkboard full of black results, top-hatted players round the table and a mountain of chips on red; the ball drops on black, the croupier's rake drags every chip away; then one player in the crowd lights up: 'BẠN'"
+    shots:
+      - type: roulette
+        from: 12
+        to: 13
+        run_at: "Có một đêm"
+        run_end_at: "mất trắng"
+        piled: true
+        sweep_at: "mất trắng"
+        you_at: "chính bạn"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "hàng triệu"
+    sfx:
+      - sound: impact
+        at: "mất trắng"
+    narration: >-
+      Có một đêm, những người chơi ở sòng bạc Monte Carlo đã *mất trắng hàng triệu franc*, |
+      chỉ vì cùng tin vào một điều mà có khi chính bạn cũng đang tin.
+  - id: situation
+    beat: situation
+    visual: "The same table: the wheel spins and lands on black again and again, black discs filling the chalkboard; the players shout 'ĐỎ!' and chips fly from the crowd onto red; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: roulette
+        from: 3
+        to: 12
+        run_at: "bàn quay"
+        run_end_at: "đổ tiền"
+        bets_at: "chen nhau"
+      - type: countdown
+        at: "Còn bạn"
+        question: "Màu nào dễ ra hơn?"
+        options: ["Đen", "Đỏ", "Y nhau"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Còn bạn"
+    narration: >-
+      Chuyện là hơn một trăm năm trước, bàn quay ở đó cứ ra *màu đen* hết lần này tới lần khác, |
+      nên người ta chen nhau đổ tiền vào *màu đỏ*, | vì ai cũng nghĩ đen ra nhiều như vậy rồi thì lần sau kiểu gì cũng phải tới đỏ. |
+      [0.3] Còn bạn, theo bạn thì lần quay tiếp theo, màu nào dễ ra hơn?
+  - id: twist
+    beat: trap
+    visual: "The pile on red again; the ball lands on black, and black, the chalkboard filling to 26 as its counter turns orange; the rake drags everything away and the players slump; a card slides over the felt: 'CƠ HỘI RA ĐỎ', the bars of spin 1 and spin 27 growing to the same 48,6 %"
+    shots:
+      - type: roulette
+        from: 12
+        to: 26
+        run_at: "quả bóng"
+        run_end_at: "hai mươi sáu lần"
+        piled: true
+        sweep_at: "bay sạch"
+        odds_at: "cơ hội ra đỏ"
+    mascot:
+      - mood: worried
+      - mood: surprised
+        at: "hai mươi sáu lần"
+        big: true
+      - mood: aha
+        at: "y như lượt đầu tiên"
+    sfx:
+      - sound: riser
+        at: "hai mươi sáu lần"
+      - sound: impact
+        at: "bay sạch"
+    hold: 0.6
+    narration: >-
+      [thở dài] Vậy mà quả bóng lại rơi vào ô đen, rồi lại đen thêm lần nữa, |
+      cho tới khi đủ *hai mươi sáu lần đen liên tiếp*, | và bao nhiêu tiền đặt vào đỏ đều bay sạch. |
+      [0.4] Vì ở mỗi lượt quay, cơ hội ra đỏ vẫn *y như lượt đầu tiên*, | không hề nhích lên một chút nào cả.
+  - id: experiment
+    beat: concept
+    visual: "A coin-tossing machine spits coins onto a belt; five heads in a row light up in a bracket, the next coin is noted and drops into its jar; then it races, the two jars filling side by side to 1000 notes; a stamp '≈ 50/50'"
+    shots:
+      - type: streaks
+        run: 5
+        total: 1000
+        start_at: "tung một đồng xu"
+        streak_at: "năm lần ngửa"
+        record_at: "lần kế tiếp"
+        end_at: "Kết quả"
+        half_at: "một nửa"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "một nửa"
+        big: true
+    hold: 0.6
+    narration: >-
+      [ừm] Vẫn chưa tin hả? | Vậy mình cho máy *tung một đồng xu* liên tục, |
+      cứ hễ thấy *năm lần ngửa liên tiếp* là ghi lại xem lần kế tiếp ra mặt gì, | rồi cứ thế cho tới khi ghi đủ một nghìn lần. |
+      [0.4] Kết quả là sấp với ngửa *chia nhau gần như một nửa*, | nghĩa là năm lần ngửa trước đó chẳng giúp được gì cho mặt sấp cả.
+  - id: why
+    beat: concept
+    visual: "A big coin with a face stands in a room, its five past heads on a shelf above; they roll into a chest marked 'ĐÃ QUA' and the lid shuts; the coin's thought bubble holds only a '?'; it shrugs, flips, and two signs pop up: 'SẤP 50%', 'NGỬA 50%'"
+    shots:
+      - type: past
+        past_at: "những lần đã qua"
+        lock_at: "đã xong rồi"
+        forget_at: "không có trí nhớ"
+        flip_at: "tự động đổi"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "không có trí nhớ"
+        big: true
+    hold: 0.8
+    narration: >-
+      Đúng là một chuỗi dài như vậy thì rất hiếm, | nhưng những lần đã qua thì *đã xong rồi*, |
+      còn đồng xu thì *không có trí nhớ*, | nên nó đâu biết mình vừa ngửa năm lần để mà tự động đổi qua sấp cho công bằng.
+  - id: tip
+    beat: takeaway
+    visual: "Bác Cường, sure of himself, with a lottery drum tumbling: 'Lâu chưa ra, sắp ra rồi!'; the casino's players betting once more; then three faces side by side, a thought bubble each: the ball's empty, the coin's empty, An's full of tumbling black results"
+    shots:
+      - type: shout
+        character: cuong
+        icon: lottery
+        text: "Lâu chưa ra, sắp ra rồi!"
+      - type: roulette
+        at: "thua hoài"
+        from: 6
+        to: 7
+        run_at: "thua hoài"
+        run_end_at: "kiểu gì"
+        bets_at: "ván sau"
+      - type: memory
+        at: "nhớ giùm mình"
+        ball_at: "quả bóng"
+        coin_at: "đồng xu"
+        you_at: "chỉ có mình"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "chỉ có mình"
+    sfx:
+      - sound: ding
+        at: "chỉ có mình"
+    hold: 0.8
+    narration: >-
+      Vậy nên lần tới nghe ai nói *số này lâu rồi chưa ra, chắc là sắp ra*, | hay là thua hoài rồi thì ván sau kiểu gì cũng thắng, |
+      thì bạn nhớ giùm mình một câu này thôi: | [0.4] quả bóng không nhớ, đồng xu cũng không nhớ, | *chỉ có mình là nhớ thôi*.
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Bạn nhớ *theo dõi Sigma* nha, | để lần tới trực giác có gạt bạn thì bạn còn kịp bắt quả tang nó!
