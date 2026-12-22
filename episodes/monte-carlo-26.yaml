@@ -140,6 +140,7 @@ scenes:
       - mood: aha
         at: "không có trí nhớ"
         big: true
+    hold: 0.8
     narration: >-
       Đúng là một chuỗi dài như vậy thì rất hiếm, | nhưng những lần đã qua thì *đã xong rồi*, |
       còn đồng xu thì *không có trí nhớ*, | nên nó đâu biết mình vừa ngửa năm lần để mà tự động đổi qua sấp cho công bằng.

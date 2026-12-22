@@ -249,15 +249,15 @@ export const Past = ({ shot, durationInFrames, unit, cue }: Props<"past">) => {
   const lid = spring({ frame: frame - lockAt, fps, config: { damping: 11, stiffness: 170 } });
   const lock = spring({ frame: frame - lockAt - 8, fps, config: { damping: 8, stiffness: 220 } });
   const bubble = spring({ frame: frame - forgetAt, fps, config: { damping: 10, stiffness: 170 } });
-  const flipping = interpolate(frame, [flipAt, flipAt + 34], [0, 1], clamp);
+  const flipping = interpolate(frame, [flipAt, flipAt + 24], [0, 1], clamp);
   const jump = Math.sin(flipping * Math.PI) * 34;
-  const sign = (i: number) => spring({ frame: frame - flipAt - 30 - i * 5, fps, config: { damping: 9, stiffness: 180 } });
+  const sign = (i: number) => spring({ frame: frame - flipAt - 18 - i * 5, fps, config: { damping: 9, stiffness: 180 } });
   const sway = Math.sin(frame * 0.08) * 3;
   const blink = frame % 84 < 4 ? 0.1 : 1;
   // It looks at its past until the chest shuts, then at nothing in particular.
   const lookX = frame < lockAt ? interpolate(frame, [pastAt, lockAt], [-3, 5], clamp) : 3 * Math.sin(frame * 0.05);
   const lookY = frame < lockAt ? -4 : -1;
-  const turn = flipping > 0 && flipping < 1 ? Math.cos(flipping * Math.PI * 6) : 1;
+  const turn = flipping > 0 && flipping < 1 ? Math.cos(flipping * Math.PI * 4) : 1;
   return (
     <>
       <Frame id="past-room" fill="#EDE9FE" unit={unit}>
@@ -347,8 +347,8 @@ export const Past = ({ shot, durationInFrames, unit, cue }: Props<"past">) => {
       <Sfx name="whoosh" delay={pastAt} volume={0.3} />
       <Sfx name="thud" delay={lockAt + 3} volume={0.5} />
       <Sfx name="whoosh" delay={flipAt} volume={0.35} />
-      <Sfx name="pop" delay={flipAt + 30} volume={0.4} />
-      <Sfx name="pop" delay={flipAt + 35} volume={0.4} />
+      <Sfx name="pop" delay={flipAt + 18} volume={0.4} />
+      <Sfx name="pop" delay={flipAt + 23} volume={0.4} />
     </>
   );
 };
