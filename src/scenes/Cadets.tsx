@@ -427,7 +427,7 @@ export const Tosses = ({ shot, durationInFrames, unit, cue }: Props<"tosses">) =
               {["KHEN", "MẮNG"].map((text, i) => {
                 const pop = spring({ frame: frame - aloneAt - 8 - i * 9, fps, config: { damping: 9, stiffness: 200 } });
                 const cross = interpolate(frame, [aloneAt + 20 + i * 9, aloneAt + 28 + i * 9], [0, 1], clamp);
-                const x = 58 + i * 104;
+                const x = 62 + i * 100;
                 return (
                   <g key={text}>
                     <Tag x={x} y={146} w={88} h={38} text={text} size={24} fill={i ? "#FCA5A5" : green} scale={pop} tilt={i ? 4 : -4} />
@@ -680,7 +680,7 @@ export const Form = ({ shot, durationInFrames, unit, cue }: Props<"form">) => {
               <Tag x={lx} y={ly - 58} w={44} h={24} text="XUI" size={16} fill={colors.white} scale={unlucky} />
             </>
           )}
-          {!shot.dusk && <Tag x={W - 62} y={FORM.mid + 28} w={96} h={24} text="THỰC LỰC" size={15} fill={colors.main} scale={pop(skillAt, 6)} />}
+          {!shot.dusk && <Tag x={60} y={FORM.mid + 32} w={96} h={24} text="THỰC LỰC" size={15} fill={colors.main} scale={pop(skillAt, 6)} />}
           {shot.dusk && <Tag x={82} y={FORM.mid + 28} w={144} h={26} text="MỨC CỦA BẠN" size={17} fill={colors.main} scale={pop(fallAt)} />}
           {homeAt !== undefined &&
             [0, 1, 2, 3, 4].map((i) => {
