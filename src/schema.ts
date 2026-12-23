@@ -505,6 +505,104 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // Flying lessons (src/scenes/Cadets.tsx), regression to the mean acted
+    // out: two skies, one above the other, a small plane in each drawing a loop
+    // in smoke, then a second one: round for a high score (out of 10), crooked
+    // for a low one. The first loop is done by react_at, when the instructor
+    // on the grass praises or scolds; the second one ends at second_at, and a
+    // badge compares the scores ("9 → 5"). Then the plane keeps flying it.
+    type: z.literal("flights"),
+    lanes: z
+      .array(
+        z.object({
+          first: z.number().int().min(1).max(10),
+          second: z.number().int().min(1).max(10),
+          react: z.enum(["praise", "scold"]),
+          react_at: cue,
+          second_at: cue,
+        }),
+      )
+      .length(2),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A psychologist and a flying instructor arguing on the airfield
+    // (src/scenes/Cadets.tsx), a plane passing overhead: "KHEN NHIỀU HƠN ĐI!"
+    // at advise_at, "KHÔNG ĐƯỢC!" at object_at, his two results (praised 9 → 5,
+    // scolded 3 → 7) at proof_at, and "PHẢI MẮNG MỚI GIỎI!" with a bang at slam_at.
+    type: z.literal("debate"),
+    advise_at: cue,
+    object_at: cue,
+    proof_at: cue,
+    slam_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Coins tossed at a target behind one's back (src/scenes/Cadets.tsx): a
+    // psychologist chalks a target on the floor at draw_at, ten instructors
+    // turn their backs and toss a coin each at first_at and again at
+    // second_at, a blackboard plotting how far each lands. At best_at the best
+    // three first tosses turn green, a line to their second ones; at worst_at
+    // the worst three, red. At alone_at a coin shrugs between a crossed-out
+    // "KHEN" and "MẮNG". A seeded run of luck alone, no skill in it.
+    type: z.literal("tosses"),
+    draw_at: cue,
+    first_at: cue,
+    second_at: cue,
+    best_at: cue,
+    worst_at: cue,
+    alone_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A plane's flights round its own usual level (src/scenes/Cadets.tsx), a
+    // dashed line across a sky with drifting clouds. Each of `flights` is how
+    // far off the line luck pushes it (-1 to 1): the highest is reached at
+    // high_at on a gust ("HÊN", "KHEN!"), the one after it at fall_at; the
+    // lowest at low_at under a rain cloud ("XUI", "MẮNG!"), the one after it
+    // at rise_at. skill_at and luck_at fill in the strip "LẦN BAY = THỰC LỰC +
+    // HÊN XUI"; name_at stamps "HỒI QUY VỀ TRUNG BÌNH". `dusk` is a sunset
+    // without the instructor's words; `you` tags the plane "BẠN"; at home_at
+    // hearts rise from it.
+    type: z.literal("form"),
+    flights: z.array(z.number().min(-1).max(1)).min(3).max(8),
+    dusk: z.boolean().default(false),
+    you: z.boolean().default(false),
+    skill_at: cue,
+    luck_at: cue,
+    high_at: cue,
+    fall_at: cue,
+    low_at: cue,
+    rise_at: cue,
+    name_at: cue,
+    home_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Two groups of five pupils who did badly on a test (src/scenes/Cadets.tsx),
+    // only one of them scolded: a control group. The left group's `before`
+    // marks show at before_at, the teacher scolds at scold_at, the papers flip
+    // to `left` at left_at. The right group, under a "?" until compare_at, has
+    // the same marks and a silent teacher; its papers flip to `right` at
+    // right_at. A bar under each group is its average; "=" drops in at same_at.
+    type: z.literal("retest"),
+    before: z.array(z.number().int().min(0).max(10)).length(5),
+    left: z.array(z.number().int().min(0).max(10)).length(5),
+    right: z.array(z.number().int().min(0).max(10)).length(5),
+    before_at: cue,
+    scold_at: cue,
+    left_at: cue,
+    compare_at: cue,
+    right_at: cue,
+    same_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),

@@ -24,7 +24,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 | 7 | Simpson's paradox | A beats B in every group, yet B wins overall, because the groups differ in size | Two sides, Đố bạn | thống kê, nghịch lý | simpson-shippers |
 | 8 | Survivorship bias | The bullet holes on returning bombers show where armour is not needed: the planes hit elsewhere never came back | Story with a twist, classic mistake | thống kê, survivorship bias | survivorship-bombers |
 | 9 | Charts that lie | "Profit tripled!" on a chart whose axis starts at 98%: it rose 2% | Myth-buster, rewind | biểu đồ, thống kê | milk-tea-chart |
-| 10 | Regression to the mean | Praise seems to make people worse and scolding better, but extreme results just drift back to normal | Classic mistake, two sides | thống kê, nghịch lý | |
+| 10 | Regression to the mean | Praise seems to make people worse and scolding better, but extreme results just drift back to normal | Classic mistake, two sides | thống kê, nghịch lý | praise-or-scold |
 
 ## Cause, effect and experiments (`causality`)
 
