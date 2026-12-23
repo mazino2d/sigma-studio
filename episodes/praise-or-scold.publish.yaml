@@ -1,0 +1,10 @@
+title: "Khen thì dở đi, mắng thì giỏi lên? Hai đồng xu nói là chưa chắc"
+schedule: "2026-12-26 19:30"   # a day after monte-carlo-26
+description: |-
+  Một thầy dạy lái máy bay thấy rõ ràng: khen học viên thì lần sau bay tệ đi, mắng thì lần sau bay hay hẳn lên. Vậy là phải mắng mới giỏi?
+  Nhà tâm lý học Daniel Kahneman, người về sau đoạt giải Nobel, trả lời thầy chỉ bằng một cái hồng tâm và mỗi người hai lần ném đồng xu. Câu chuyện có thật về hồi quy về trung bình (regression to the mean).
+keywords: [data science, thống kê, nghịch lý, hồi quy về trung bình, Kahneman]
+comments:
+  - text: "Hồi nhỏ bạn được khen nhiều hơn hay bị mắng nhiều hơn? Kể mình nghe với 👇"
+  - at: +1d
+    text: "Mẹo nhỏ: sau một lần cực hay hoặc cực dở, lần kế tiếp thường quay về mức bình thường. Đừng vội kết luận nhờ khen hay nhờ mắng, hãy so với một nhóm không được khen, cũng không bị mắng nhé!"

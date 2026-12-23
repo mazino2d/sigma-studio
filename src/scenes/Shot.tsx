@@ -18,6 +18,7 @@ import { Gate } from "./Gate";
 import { Billboard } from "./Billboard";
 import { Roulette } from "./Roulette";
 import { Memory, Past, Streaks } from "./Coins";
+import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 
 export type Cue = (phrase?: string) => number | undefined;
 export type Props<T extends Shot["type"]> = {
@@ -532,6 +533,16 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Past shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "memory":
       return <Memory shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "flights":
+      return <Flights shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "debate":
+      return <Debate shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "tosses":
+      return <Tosses shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "form":
+      return <Form shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "retest":
+      return <Retest shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

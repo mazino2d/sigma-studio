@@ -1,0 +1,184 @@
+id: praise-or-scold
+title: "Khen thì dở đi, mắng thì giỏi lên?"
+category: misleading
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://www.nobelprize.org/prizes/economic-sciences/2002/kahneman/biographical/
+  - https://www.reberlab.psych.northwestern.edu/2010/11/12/regression-to-the-habitual-mean
+  - https://www.onlinestatbook.com/2/regression/regression_toward_mean.html
+cover:
+  text: "*Mắng* thì | mới giỏi lên?"
+  sub: "Hai đồng xu nói là chưa chắc"
+  characters: [sep, an]
+music:
+  track: playful
+  drop: twist
+# A famous public case retold: the psychologist Daniel Kahneman, later a Nobel
+# laureate, told flight instructors that praise teaches better than punishment;
+# one objected that praised cadets then flew worse and scolded ones better.
+# Kahneman had each of them toss two coins at a target behind their back, with
+# no feedback: those who did best first mostly did worse next, and the reverse
+# (sources above; the video names nobody and no air force).
+# Every score is invented. The tosses on screen are a seeded simulation of luck
+# alone (`tosses` shot, src/scenes/Cadets.tsx): ten throwers, each toss an
+# independent 2-D normal draw. In 20000 such runs at least two of the best
+# three got further away 90 % of the time, and at least two of the worst three
+# got closer 90 % of the time, hence "hầu hết" and not "tất cả".
+# "Thường", "nhiều khi" and "có khi" stay in the wording: regression to the
+# mean is a tendency, and the video says scolding is unproven, not useless.
+# The shots `flights`, `debate`, `tosses`, `form` and `retest` are in
+# src/scenes/Cadets.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "An airfield, twice: in the upper sky a little trainer plane finishes a perfect loop, the instructor beams 'GIỎI LẮM!' and its next loop comes out crooked; in the lower sky a crooked loop, the instructor yells 'BAY KIỂU GÌ!' and the next loop is perfect; scores pop up over every loop"
+    shots:
+      - type: flights
+        lanes:
+          - { first: 9, second: 5, react: praise, react_at: "khen", second_at: "bay tệ đi" }
+          - { first: 3, second: 7, react: scold, react_at: "mắng cho", second_at: "bay hay hẳn lên" }
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "hay hẳn lên"
+    narration: >-
+      Cứ khen học viên một câu là lần sau *bay tệ đi*, | còn cứ mắng cho một trận thì lần sau lại *bay hay hẳn lên*, |
+      đó là điều mà một thầy dạy lái máy bay đã thấy tận mắt, hết lần này tới lần khác.
+  - id: situation
+    beat: situation
+    visual: "On the airfield, a plane passing overhead, the psychologist walks up ('KHEN NHIỀU HƠN ĐI!'), the instructor objects, points at his results (9 → 5, 3 → 7) and bangs out 'PHẢI MẮNG MỚI GIỎI!'; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: debate
+        advise_at: "khen học trò"
+        object_at: "cãi lại"
+        proof_at: "nhìn kết quả"
+        slam_at: "phải mắng"
+      - type: countdown
+        at: "Còn bạn"
+        question: "Là nhờ bị mắng?"
+        options: ["Đúng", "Không"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Còn bạn"
+    narration: >-
+      Nên khi một nhà tâm lý học tới khuyên thầy hãy khen học trò nhiều hơn, | thì thầy cãi lại ngay, rằng cứ nhìn kết quả mà xem, *phải mắng thì mới giỏi lên được*! |
+      [0.3] Còn bạn, bạn đoán xem, có đúng là nhờ bị mắng mà lần sau bay hay hơn không?
+  - id: twist
+    beat: trap
+    visual: "A classroom floor: chalk draws a target; ten instructors stand with their backs to it and toss coins over their shoulders, twice; a blackboard plots how far each landed; the best three light up green and slide down to 'xa' on the second toss, the worst three light up red and climb to 'gần'; a coin with a face shrugs between a crossed-out 'KHEN' and 'MẮNG'"
+    shots:
+      - type: tosses
+        draw_at: "vẽ một cái"
+        first_at: "ném đồng xu"
+        second_at: "hai lần"
+        best_at: "trúng nhất"
+        worst_at: "trật nhất"
+        alone_at: "chẳng có ai"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "trật xa hơn"
+        big: true
+      - mood: laugh
+        at: "chẳng có ai"
+    sfx:
+      - sound: riser
+        at: "Kết quả"
+    hold: 0.8
+    narration: >-
+      [ừm] Nhà tâm lý học không cãi nữa, mà vẽ một cái hồng tâm xuống sàn nhà, | rồi nhờ từng thầy quay lưng lại và *ném đồng xu ra sau lưng hai lần*. |
+      [0.5] Kết quả là những thầy ném *trúng nhất* ở lần đầu | thì lần sau hầu hết lại ném trật xa hơn, |
+      còn những thầy ném *trật nhất* thì lần sau hầu hết lại gần hơn, | trong khi *chẳng có ai* khen hay mắng mấy đồng xu đó cả!
+  - id: why
+    beat: concept
+    visual: "A plane flies across a windy sky, a dashed line 'THỰC LỰC' under it; gusts labelled 'HÊN XUI' push it up and down; on a lucky gust it soars, 'KHEN!', then sinks back to the line; under a rain cloud it plunges, 'MẮNG!', then climbs back; the stamp 'HỒI QUY VỀ TRUNG BÌNH'"
+    shots:
+      - type: form
+        flights: [0.1, -0.12, 0.95, 0.05, -0.95, 0.08]
+        skill_at: "thực lực"
+        luck_at: "hên xui"
+        high_at: "cực hay"
+        fall_at: "tụt về"
+        low_at: "cực dở"
+        rise_at: "tự nhích lên"
+        name_at: "hồi quy"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "tụt về"
+        big: true
+    sfx:
+      - sound: stamp
+        at: "hồi quy"
+    hold: 0.8
+    narration: >-
+      Là vì lần bay nào cũng có một phần là *thực lực*, và một phần là *hên xui*. |
+      Bay được một lần cực hay thì thường là vừa giỏi lại vừa hên, nên lần sau hết hên thì nó *tụt về mức bình thường*, |
+      còn một lần cực dở thì thường là đang xui, nên lần sau nó *tự nhích lên*, dù thầy có mắng hay là không. |
+      Dân thống kê gọi chuyện này là *hồi quy về trung bình*.
+  - id: tip
+    beat: takeaway
+    visual: "A classroom split in two: on the left five pupils hold up test papers with low marks, a teacher's red bubble scolds them, the papers flip and the average climbs; on the right, a second group with the same low marks and a silent teacher lights up; their papers flip too and the average climbs just as high; an '=' drops in between"
+    shots:
+      - type: retest
+        before: [3, 4, 3, 5, 4]
+        left: [6, 5, 5, 7, 6]
+        right: [5, 6, 7, 5, 6]
+        before_at: "điểm kém"
+        scold_at: "bị mắng một trận"
+        left_at: "kỳ sau"
+        compare_at: "so với một nhóm"
+        right_at: "hai nhóm"
+        same_at: "y như nhau"
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Muốn biết chắc"
+      - mood: aha
+        at: "y như nhau"
+    sfx:
+      - sound: scratch
+        at: "khoan vội"
+    hold: 0.8
+    narration: >-
+      Cho nên, nếu có một nhóm bạn điểm kém, bị mắng một trận rồi kỳ sau điểm cao hơn, | thì *khoan vội khen trận mắng đó hay*. |
+      [0.3] Muốn biết chắc, bạn phải so với một nhóm cũng điểm kém như vậy mà *không bị mắng*, |
+      vì nhiều khi cả hai nhóm lại lên điểm *y như nhau*!
+  - id: ending
+    beat: takeaway
+    visual: "Sunset: a plane tagged 'BẠN' soars on yesterday's gust, sinks back, then flies level along its own dashed line, a heart in its smoke"
+    shots:
+      - type: form
+        dusk: true
+        you: true
+        flights: [0, 0.95, 0.04]
+        high_at: "rực rỡ"
+        fall_at: "bình thường"
+        home_at: "chính mình"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "đừng buồn"
+    hold: 0.8
+    narration: >-
+      Còn nếu hôm qua bạn rực rỡ, mà hôm nay lại chỉ bình thường, | thì cũng *đừng buồn* nha, |
+      [0.4] vì có khi bạn chỉ đang *quay về là chính mình* thôi.
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Bạn *theo dõi Sigma* nha, | để lần tới được khen hay bị mắng, | thì bạn cũng biết đâu là do mình, đâu là do hên xui!
