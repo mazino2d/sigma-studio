@@ -24,10 +24,10 @@ const SKIN = ["#FCD9B8", "#F5C9A0", "#E8B48A", "#FFE0C2"];
 const W = 400;
 const H = 352;
 
-type Point = readonly [number, number];
-const line = (points: Point[]) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+export type Point = readonly [number, number];
+export const line = (points: Point[]) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
 
-const Stage = ({ unit, children }: { unit: number; children: ReactNode }) => (
+export const Stage = ({ unit, children }: { unit: number; children: ReactNode }) => (
   <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
     <svg viewBox={`0 0 ${W} ${H}`} width={680 * unit} height={(680 * unit * H) / W} style={{ ...usePop(0), overflow: "visible" }}>
       {children}
@@ -36,7 +36,7 @@ const Stage = ({ unit, children }: { unit: number; children: ReactNode }) => (
 );
 
 // A framed picture with a hard shadow; its content is clipped to the frame.
-const Panel = ({ id, x, y, w, h, fill, children }: { id: string; x: number; y: number; w: number; h: number; fill: string; children: ReactNode }) => (
+export const Panel = ({ id, x, y, w, h, fill, children }: { id: string; x: number; y: number; w: number; h: number; fill: string; children: ReactNode }) => (
   <g transform={`translate(${x} ${y})`}>
     <defs>
       <clipPath id={id}>
@@ -52,11 +52,11 @@ const Panel = ({ id, x, y, w, h, fill, children }: { id: string; x: number; y: n
   </g>
 );
 
-const Label = ({ x, y, text, size = 13, fill = ink, anchor = "middle" }: { x: number; y: number; text: string; size?: number; fill?: string; anchor?: "start" | "middle" }) => (
+export const Label = ({ x, y, text, size = 13, fill = ink, anchor = "middle" }: { x: number; y: number; text: string; size?: number; fill?: string; anchor?: "start" | "middle" }) => (
   <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={900} fill={fill}>{text}</text>
 );
 
-const Tag = ({ x, y, w, h = 24, text, size = 14, fill, scale = 1, tilt = 0, color = ink }: {
+export const Tag = ({ x, y, w, h = 24, text, size = 14, fill, scale = 1, tilt = 0, color = ink }: {
   x: number; y: number; w: number; h?: number; text: string; size?: number; fill: string; scale?: number; tilt?: number; color?: string;
 }) =>
   scale > 0.01 ? (
@@ -66,12 +66,12 @@ const Tag = ({ x, y, w, h = 24, text, size = 14, fill, scale = 1, tilt = 0, colo
     </g>
   ) : null;
 
-const Cloud = ({ x, y, s = 1, fill = colors.white }: { x: number; y: number; s?: number; fill?: string }) => (
+export const Cloud = ({ x, y, s = 1, fill = colors.white }: { x: number; y: number; s?: number; fill?: string }) => (
   <path transform={`translate(${x} ${y}) scale(${s})`} d="M-24 9 Q-34 8 -32 -1 Q-29 -9 -19 -7 Q-14 -19 -1 -16 Q11 -18 15 -7 Q28 -9 30 1 Q31 9 21 9 Z" fill={fill} stroke={ink} strokeWidth={2 / s} strokeLinejoin="round" />
 );
 
 // Clouds drifting left, as if the plane flew past them.
-const Sky = ({ frame, width, speed, rows }: { frame: number; width: number; speed: number; rows: { y: number; s: number; from: number }[] }) => (
+export const Sky = ({ frame, width, speed, rows }: { frame: number; width: number; speed: number; rows: { y: number; s: number; from: number }[] }) => (
   <>
     {rows.map((c, i) => {
       const span = width + 90;
@@ -301,7 +301,7 @@ export const Debate = ({ shot, durationInFrames, unit, cue }: Props<"debate">) =
 };
 
 // A speech bubble standing on its tail, which points down at `tail`.
-const Speech = ({ x, y, w, lines, fill, scale, tail, size = 20, color = ink }: {
+export const Speech = ({ x, y, w, lines, fill, scale, tail, size = 20, color = ink }: {
   x: number; y: number; w: number; lines: string[]; fill: string; scale: number; tail: number; size?: number; color?: string;
 }) => {
   const h = lines.length * size * 1.2 + 14;

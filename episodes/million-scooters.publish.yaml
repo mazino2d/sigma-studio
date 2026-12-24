@@ -1,0 +1,10 @@
+title: "Đóng 500k mà đền xe 30 triệu, sao bảo hiểm chưa sập tiệm?"
+schedule: "2026-12-27 19:30"   # a day after praise-or-scold
+description: |-
+  Một khách thì là canh bạc: hoặc lời 500 nghìn, hoặc lỗ gần 30 triệu. Vậy mà một triệu khách thì năm nào cũng gần như biết trước sẽ phải đền bao nhiêu.
+  Đó là luật số lớn (law of large numbers), phép tính đứng sau mọi tiệm bảo hiểm, và nó cũng có một điểm yếu mà tiệm nào cũng sợ.
+keywords: [data science, xác suất, thống kê, luật số lớn, bảo hiểm]
+comments:
+  - text: "Một khách hay một triệu khách, lúc đầu bạn đoán bên nào liều hơn? 👇"
+  - at: +1d
+    text: "Đố thêm: tung đồng xu 10 lần và tung 1.000 lần, bên nào dễ ra từ 70% ngửa trở lên hơn? Gợi ý: càng ít lần thì hên xui càng mạnh 😉"
