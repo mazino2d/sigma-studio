@@ -22,22 +22,22 @@ const PAINT = [colors.orange, colors.sky, "#A7F3D0", "#C4B5FD", colors.main, "#F
 const PW = 394;
 const PH = 346;
 
-const thousands = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+export const thousands = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
 // A seeded number in [0, 1) for a pair of indexes.
-const noise = (a: number, b = 0) => {
+export const noise = (a: number, b = 0) => {
   const v = Math.sin(a * 127.1 + b * 311.7 + 7.3) * 43758.5453;
   return v - Math.floor(v);
 };
 
-const usePopAt = () => {
+export const usePopAt = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (at: number) => (frame < at ? 0 : spring({ frame: frame - at, fps, config: { damping: 10, stiffness: 190 } }));
 };
 
 // A scooter from the side, nose to the right, standing on (x, y).
-const Bike = ({ x, y, s = 1, color, angle = 0, spin = 0, rider }: {
+export const Bike = ({ x, y, s = 1, color, angle = 0, spin = 0, rider }: {
   x: number; y: number; s?: number; color: string; angle?: number; spin?: number; rider?: ReactNode;
 }) => (
   <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${s})`} stroke={ink} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round">
@@ -56,10 +56,10 @@ const Bike = ({ x, y, s = 1, color, angle = 0, spin = 0, rider }: {
   </g>
 );
 
-type Look = "dung" | "binh" | "thief" | number;
-type Mood = "calm" | "glad" | "shock";
+type Look = "dung" | "binh" | "an" | "sep" | "thief" | number;
+export type Mood = "calm" | "glad" | "shock";
 
-const Head = ({ look, mood }: { look: Look; mood: Mood }) => {
+export const Head = ({ look, mood }: { look: Look; mood: Mood }) => {
   const skin = typeof look === "number" ? SKIN[look % SKIN.length] : look === "thief" ? SKIN[1] : SKIN[0];
   const hair = typeof look === "number" ? ["#111111", "#7C2D12", "#3F2A1D"][look % 3] : "#111111";
   return (
@@ -76,7 +76,8 @@ const Head = ({ look, mood }: { look: Look; mood: Mood }) => {
         </>
       ) : (
         <>
-          <path d={look === "dung" ? "M-11 0 Q-13 -13 2 -13 Q13 -12 11 0 Q8 -7 -2 -6 Q-9 -5 -11 0 Z" : "M-11 1 Q-13 -12 0 -12 Q13 -12 11 1 Q7 -6 0 -6 Q-7 -6 -11 1 Z"} fill={hair} strokeWidth={1.6} />
+          <path d={look === "an" ? "M-11 1 Q-14 -10 -8 -12 L-6 -17 L-2 -12.5 L2 -17.5 L4.5 -12.5 Q14 -11 11 1 Q8 -6 0 -5.5 Q-8 -6 -11 1 Z" : look === "sep" ? "M-11 -1 Q-13 -13 2 -13 Q13 -12 11 -2 Q7 -8 -2 -7.5 Q-8 -7 -11 -1 Z" : look === "dung" ? "M-11 0 Q-13 -13 2 -13 Q13 -12 11 0 Q8 -7 -2 -6 Q-9 -5 -11 0 Z" : "M-11 1 Q-13 -12 0 -12 Q13 -12 11 1 Q7 -6 0 -6 Q-7 -6 -11 1 Z"} fill={hair} strokeWidth={1.6} />
+          {look === "sep" && <path d="M-7 -3.5 L-2 -2 M7 -3.5 L2 -2" fill="none" strokeWidth={2} />}
           {look === "dung" && <path d="M-12 1 Q-14 -16 0 -16 Q14 -16 12 1" fill="none" stroke={colors.orange} strokeWidth={3} />}
           {look === "dung" && [-12, 12].map((x) => <rect key={x} x={x - 2.5} y={-3} width={5} height={8} rx={2} fill={colors.orange} strokeWidth={1.4} />)}
           <circle cx={-4} cy={1} r={mood === "shock" ? 2.2 : 1.5} fill={mood === "shock" ? colors.white : ink} strokeWidth={mood === "shock" ? 1.4 : 0} />
@@ -90,11 +91,11 @@ const Head = ({ look, mood }: { look: Look; mood: Mood }) => {
 
 // A figure from the front, feet on (x, y). `step` swings the legs, `raise`
 // lifts the arms (0 to 1).
-const Person = ({ x, y, s = 1, look, mood = "calm", step = 0, raise = 0, color }: {
+export const Person = ({ x, y, s = 1, look, mood = "calm", step = 0, raise = 0, color }: {
   x: number; y: number; s?: number; look: Look; mood?: Mood; step?: number; raise?: number; color?: string;
 }) => {
   const swing = Math.sin(step) * 5;
-  const body = color ?? (look === "dung" ? colors.sky : look === "binh" ? colors.orange : look === "thief" ? "#374151" : PAINT[(look * 5 + 1) % PAINT.length]!);
+  const body = color ?? (look === "dung" ? colors.sky : look === "binh" ? colors.orange : look === "an" ? "#60A5FA" : look === "sep" ? "#334155" : look === "thief" ? "#374151" : PAINT[(look * 5 + 1) % PAINT.length]!);
   return (
     <g transform={`translate(${x} ${y - Math.abs(Math.sin(step)) * 2}) scale(${s})`} stroke={ink} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round">
       <path d={`M-5 -14 L${-5 + swing} -1 M5 -14 L${5 - swing} -1`} fill="none" strokeWidth={5} />
@@ -105,6 +106,8 @@ const Person = ({ x, y, s = 1, look, mood = "calm", step = 0, raise = 0, color }
         </g>
       ))}
       <path d="M-11 -12 L-9.5 -33 Q0 -38 9.5 -33 L11 -12 Z" fill={body} />
+      {look === "sep" && <path d="M-5 -35 L0 -27 L5 -35 Z" fill={colors.white} strokeWidth={1.4} />}
+      {look === "sep" && <path d="M-2 -33 L2 -33 L3 -19 L0 -15 L-3 -19 Z" fill={red} strokeWidth={1.4} />}
       {look === "thief" && [-28, -20].map((sy) => <line key={sy} x1={-9.5} x2={9.5} y1={sy} y2={sy} stroke={colors.white} strokeWidth={3} strokeLinecap="butt" />)}
       <g transform="translate(0 -44)">
         <Head look={look} mood={mood} />

@@ -1,0 +1,10 @@
+title: "Đổi màu cái nút mà bán gấp đôi, có thật không?"
+schedule: "2026-12-28 19:30"   # a day after million-scooters
+description: |-
+  Tiệm hoa đổi nút đặt hàng từ xanh sang cam, đơn tăng gấp đôi, ông chủ đòi trao bằng khen cho cái nút. Khoan đã: tuần đó cũng là tuần 8/3!
+  Muốn biết cái nút có công bao nhiêu thì phải so công bằng: cùng một tuần, tung đồng xu chia khách làm hai bên. Đó là A/B test, cách kiểm tra mà những app bạn dùng mỗi ngày vẫn hay làm.
+keywords: [data science, A/B test, thí nghiệm, nhân quả, bán hàng online]
+comments:
+  - text: "Lúc đầu bạn đoán là nhờ cái nút hay nhờ ngày lễ? 👇"
+  - at: +1d
+    text: "Đố thêm: nếu mỗi bên mới có 20 khách, xanh 1 người mua, cam 2 người mua, thì đã kết luận nút cam hơn được chưa? Gợi ý: ít khách quá thì hên xui dễ lấn át cái nút 😉"
