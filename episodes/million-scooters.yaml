@@ -1,0 +1,195 @@
+id: million-scooters
+title: "Đóng 500k, đền xe 30 triệu, sao chưa sập tiệm?"
+category: probability
+voice: vieneu-hai-dang
+disclaimer: true
+captions:
+  burn_in: [portrait]
+sources:
+  - https://www.gov.uk/hmrc-internal-manuals/general-insurance-manual/gim1130
+  - https://saylordotorg.github.io/text_risk-management-for-enterprises-and-individuals/s10-02-nature-of-insurance.html
+  - https://impact.wharton.upenn.edu/wp-content/uploads/2018/01/PolicyShock_Chapter3.pdf
+cover:
+  text: "Đóng *500k*, | đền xe | *30 triệu*?"
+  sub: "Sao vẫn chưa sập tiệm"
+  characters: [dung, binh]
+music:
+  track: curious
+  drop: twist
+# An invented shop with invented numbers, no real insurer, price or theft rate:
+# a customer pays 500 000 a year, a stolen scooter is replaced for 30 000 000,
+# and each scooter has a 1 % chance a year of being stolen, on its own.
+# - One customer: +500 000, or 500 000 − 30 000 000 = −29 500 000.
+# - Break-even: 0.5 / 30 = 1.67 % of the scooters stolen. With 100 customers two
+#   stolen already lose money: P(at least 2) = 26 % a year, "lâu lâu lại lỗ".
+# - A million customers: 10 000 stolen on average, 9 805 to 10 195 in 95 % of
+#   years; break-even is 16 667, some 67 standard deviations away.
+# - Fair share: 1 % × 30 000 000 = 300 000 each; 500 000 − 300 000 = 200 000.
+# The years and the road are one seeded run of independent thefts (numpy):
+# `small` and `big` are Binomial(100, 1 %) and Binomial(1 000 000, 1 %), `rates`
+# is the share stolen after 10, 12, … 1 000 000 customers, evenly spaced on a
+# log scale. The seeds were picked for typical runs (two losing years in eight).
+# The luck thins out in the rate, not in the count, and nothing "makes up" for
+# earlier bad luck; the video says "loãng đi", never "bù trừ".
+# The shots are in src/scenes/Insurance.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A street with Dũng's little insurance stall; Bình pays a 500k note into his cash box, night falls, a masked thief rides her scooter away, and a brand-new scooter tagged '30 TRIỆU' drops in front of her while the cash box goes deep into the red"
+    shots:
+      - type: stall
+        pay_at: "đóng"
+        steal_at: "mất xe"
+        claim_at: "ba mươi triệu"
+        shut_at: "sập tiệm"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "ba mươi triệu"
+    narration: >-
+      Mỗi năm bạn chỉ đóng *năm trăm nghìn*, | mà lỡ mất xe thì được đền hẳn một chiếc *ba mươi triệu*, |
+      vậy sao công ty bảo hiểm vẫn chưa *sập tiệm*?
+  - id: situation
+    beat: situation
+    visual: "The same stall with one customer: a calm year, 'LỜI 500K'; then the thief again and 'LỖ 29,5 TRIỆU'; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: stall
+        pay_at: "một khách"
+        safe_at: "lời gọn"
+        steal_at: "bị trộm"
+        claim_at: "đền méo mặt"
+      - type: countdown
+        at: "Vậy theo bạn"
+        question: "Có 1 triệu khách thì…"
+        options: ["Liều hơn", "Chắc ăn"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "đền méo mặt"
+      - mood: curious
+        at: "Vậy theo bạn"
+    narration: >-
+      Thử tưởng tượng Dũng mở một tiệm bảo hiểm xe máy, mà cả năm chỉ có đúng *một khách* là chị Bình. |
+      Nếu xe chị Bình không sao thì Dũng lời gọn *năm trăm nghìn*, | còn lỡ xe bị trộm thì Dũng phải *đền méo mặt*, lỗ luôn gần ba mươi triệu. |
+      [0.3] Vậy theo bạn, nếu có tới *một triệu khách*, thì Dũng liều hơn, hay là chắc ăn hơn?
+  - id: twist
+    beat: trap
+    visual: "A parking lot of 100 scooters; year after year a few are whisked away and a bar goes up in Dũng's ledger, red when it passes the break-even line; then the camera pulls back until the lot is one tile in a city of a million scooters, and the eight new bars all stop at the same height, well under the line"
+    shots:
+      - type: fleet
+        small: [1, 3, 0, 0, 0, 1, 2, 1]
+        big: [9893, 9986, 10070, 10029, 9988, 9994, 9928, 9967]
+        break_even: 1.667
+        small_at: "một trăm khách"
+        small_end_at: "lỗ một năm"
+        zoom_at: "Nhưng khi lên tới"
+        big_at: "năm nào cũng mất"
+        big_end_at: "đều tới mức"
+        stamp: "NĂM NÀO CŨNG ~1%"
+        stamp_at: "biết trước"
+    mascot:
+      - mood: curious
+      - mood: worried
+        at: "lỗ một năm"
+      - mood: surprised
+        at: "mười nghìn chiếc"
+        big: true
+    sfx:
+      - sound: riser
+        at: "năm nào cũng mất"
+    hold: 0.8
+    narration: >-
+      [ừm] Để biết chắc thì mình cho máy chạy thử, với giả sử mỗi năm, cứ *một trăm chiếc xe* thì trung bình mất một chiếc. |
+      Khi Dũng có *một trăm khách* thì vẫn còn hên xui lắm, | vì có năm chẳng mất chiếc nào, mà có năm lại mất tới ba chiếc, nên lâu lâu Dũng lại *lỗ một năm*. |
+      Nhưng khi lên tới *một triệu khách*, | [0.4] thì năm nào cũng mất *xấp xỉ mười nghìn chiếc*, | đều tới mức Dũng gần như *biết trước* được luôn!
+  - id: why
+    beat: concept
+    visual: "Dũng rides a scooter along a road whose height is the share of scooters stolen so far; with ten or a hundred customers it is all bumps and he bounces about, towards a million it lies flat on the 1 % line"
+    shots:
+      - type: bumpy
+        rates: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.2, 1.0, 2.48, 2.04, 2.25, 1.86, 1.92, 1.58, 1.31, 1.08, 1.07, 1.03, 0.97, 1.0, 1.16, 1.02, 0.96, 0.84, 0.77, 0.79, 1.1, 0.99, 0.91, 0.91, 0.85, 0.87, 0.92, 1.05, 1.01, 0.99, 0.98, 1.0, 0.98, 0.96, 0.98, 0.99, 1.01, 0.99, 0.99, 1.0, 1.01, 1.03, 1.02, 1.02, 1.02, 1.02, 1.02, 1.02, 1.01, 1.01]
+        smooth_at: "loãng đi"
+        end_at: "một phần trăm"
+        name: "LUẬT SỐ LỚN"
+        name_at: "luật số lớn"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "loãng đi"
+        big: true
+    sfx:
+      - sound: stamp
+        at: "luật số lớn"
+    hold: 0.8
+    narration: >-
+      Là vì đâu ai đoán được xe của ai sẽ mất, | nhưng càng gom nhiều người lại thì chuyện hên xui của từng người càng *loãng đi*, |
+      nên tỷ lệ mất xe cứ bám sát con số *một phần trăm*. | Dân thống kê gọi đây là *luật số lớn*.
+  - id: how
+    beat: concept
+    visual: "Customers file past the counter; each 500k note is cut in two, 300k into a jar 'ĐỀN XE' that keeps paying out new scooters, 200k into a jar 'CÒN DƯ'"
+    shots:
+      - type: fund
+        share_at: "ba trăm nghìn"
+        enough_at: "đền cho mọi"
+        rest_at: "còn dư"
+        costs: ["LƯƠNG", "MẶT BẰNG", "TIỀN LỜI"]
+        costs_at: ["trả lương", "trả mặt bằng", "tiền lời"]
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "còn dư"
+    hold: 0.4
+    narration: >-
+      Nhờ vậy mà Dũng chỉ cần làm một phép chia: | mỗi người góp *ba trăm nghìn* là đủ tiền đền cho mọi chiếc xe bị mất, |
+      mà Dũng thu tới năm trăm, nên vẫn *còn dư hai trăm nghìn* mỗi người | để trả lương, trả mặt bằng, rồi mới tới tiền lời.
+  - id: flood
+    beat: trap
+    visual: "The stall's street with a row of scooters: one is stolen and the others don't care; then the sky darkens, rain pours, the water rises, every scooter floats at once, every owner shouts 'ĐỀN!' and the cash box is empty"
+    shots:
+      - type: flood
+        alone_at: "xe ai nấy mất"
+        flood_at: "trận lụt"
+        shout_at: "hư xe"
+        empty_at: "không nổi"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "trận lụt"
+    sfx:
+      - sound: scratch
+        at: "một điểm yếu"
+    hold: 0.6
+    narration: >-
+      Nhưng mà luật này có *một điểm yếu*, | là nó chỉ hiệu nghiệm khi xe ai nấy mất, chẳng liên quan gì tới nhau. |
+      [thở dài] Chứ gặp một trận lụt làm *cả thành phố hư xe* cùng một lúc, | thì đông khách tới mấy cũng có thể đền *không nổi*.
+  - id: ending
+    beat: takeaway
+    visual: "One scooter alone under a spinning coin, 'HÊN XUI'; the camera pulls back through the lot to the whole city, and a sum writes itself: 1.000.000 × 1% = 10.000"
+    shots:
+      - type: pullback
+        one_at: "hên xui"
+        zoom_at: "một triệu người"
+        sum_at: "một phép tính"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "một phép tính"
+    hold: 1
+    narration: >-
+      Thành ra cũng là chuyện mất xe, | mà với một người thì nó là *hên xui*, |
+      [0.4] còn với một triệu người thì nó chỉ là *một phép tính*.
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Còn nếu bạn muốn biết thêm mấy phép tính | giấu sau chuyện đời thường, | thì nhớ *theo dõi Sigma* nha!

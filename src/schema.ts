@@ -603,6 +603,101 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // Dũng's little insurance stall on a street (src/scenes/Insurance.tsx), one
+    // customer, Bình, beside her scooter, and a sign with what is in his till.
+    // Her 500K note flies into the till at pay_at; at safe_at "LỜI 500K!"; at
+    // steal_at night falls and a masked thief rides the scooter away; at
+    // claim_at a new one tagged "30 TRIỆU" drops from the sky, notes streaming
+    // out of the till, down to −29,5 triệu; at shut_at the shutter rattles
+    // halfway down ("SẬP TIỆM?").
+    type: z.literal("stall"),
+    pay_at: cue,
+    safe_at: cue,
+    steal_at: cue,
+    claim_at: cue,
+    shut_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Years of thefts from a fleet (src/scenes/Insurance.tsx): a lot of 100
+    // scooters over Dũng's ledger. From small_at to small_end_at the stolen of
+    // each year in `small` fly off and a bar goes up, red ("LỖ") above the
+    // dashed `break_even` line (in % of the fleet). At zoom_at the camera pulls
+    // back until the lot is a speck in a city of a million scooters, and from
+    // big_at to big_end_at the ledger fills again with `big` (stolen out of a
+    // million), on the same % scale. `stamp` slams on at stamp_at.
+    type: z.literal("fleet"),
+    small: z.array(z.number().int().min(0).max(4)).length(8),
+    big: z.array(z.number().int().min(0).max(40000)).length(8),
+    break_even: z.number().positive(),
+    small_at: cue,
+    small_end_at: cue,
+    zoom_at: cue,
+    big_at: cue,
+    big_end_at: cue,
+    stamp: z.string().optional(),
+    stamp_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The law of large numbers as a road (src/scenes/Insurance.tsx): its height
+    // is the running share, in %, after 10 to 1 000 000 customers (`rates`,
+    // evenly spaced on a log scale), a dashed line at 1 %. Dũng rides it, thrown
+    // about on the bumps; he is on the flat from smooth_at and stops at end_at.
+    // `name` is stamped on the sky at name_at.
+    type: z.literal("bumpy"),
+    rates: z.array(z.number().min(0).max(3)).min(10),
+    smooth_at: cue,
+    end_at: cue,
+    name: z.string().optional(),
+    name_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Where the premium goes (src/scenes/Insurance.tsx): customers file past
+    // with 500K notes, each cut in two and falling into two jars. At share_at
+    // the left one is "ĐỀN XE 300K" (1% × 30 triệu); from enough_at new scooters
+    // keep riding out of it; at rest_at the right one is "CÒN DƯ 200K", and the
+    // `costs` it pays for pop up under it at `costs_at`.
+    type: z.literal("fund"),
+    share_at: cue,
+    enough_at: cue,
+    rest_at: cue,
+    costs: z.array(z.string()).length(3),
+    costs_at: z.array(z.string()).max(3).default([]),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // When losses come together (src/scenes/Insurance.tsx): the stall's street
+    // with four customers. At alone_at one scooter is stolen, nobody else
+    // minds; at flood_at a storm breaks and the water rises, every scooter
+    // floats, Dũng climbs onto his roof; at shout_at they all shout "ĐỀN!"; at
+    // empty_at "KÉT RỖNG!".
+    type: z.literal("flood"),
+    alone_at: cue,
+    flood_at: cue,
+    shout_at: cue,
+    empty_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // One to a million in one camera move (src/scenes/Insurance.tsx): a single
+    // scooter under a flipping coin ("CÒN" / "MẤT"), "HÊN XUI" at one_at; the
+    // camera pulls back from zoom_at through a lot and a district to the city,
+    // where 1.000.000 × 1% = 10.000 writes itself at sum_at.
+    type: z.literal("pullback"),
+    one_at: cue,
+    zoom_at: cue,
+    sum_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
     weight: z.number().positive().default(1),
