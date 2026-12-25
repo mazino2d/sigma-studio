@@ -90,7 +90,7 @@ scenes:
     narration: >-
       [ừm] Để biết chắc, An cho *hai cái nút* chạy cùng một tuần, |
       rồi cứ mỗi khách ghé tiệm thì máy lại *tung một đồng xu*, |
-      ra mặt ngửa thì khách thấy nút xanh, còn ra mặt sấp thì khách thấy nút cam.
+      ra mặt ngửa thì khách thấy nút xanh, | còn ra mặt sấp thì khách thấy nút cam.
   - id: result
     beat: trap
     visual: "Two lawns with a hundred customers each; on the blue side five jump up with a bouquet, on the orange side six, the sixth in a spotlight; '+1 KHÁCH' is stamped, and the boss's 'GẤP ĐÔI' sign is crossed out"
@@ -184,7 +184,7 @@ scenes:
       - type: follow
         handle: "@sigma.mazino2d"
         sub: "Hiểu trong 1 phút"
-        tap_at: "Theo dõi"
+        tap_at: "để lần sau"
     mascot:
       - mood: happy
     hold: 0.8
