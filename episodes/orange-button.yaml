@@ -1,0 +1,192 @@
+id: orange-button
+title: "Đổi màu cái nút mà bán gấp đôi?"
+category: causality
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://web-docs.stern.nyu.edu/executive/The%20Surprising%20Power%20of%20Online%20Experiments.pdf
+  - https://www.cambridge.org/core/services/aop-cambridge-core/content/view/701E908D3B64F6948FDCE242465B1862/9781108724265c1_3-25.pdf/introduction-and-motivation.pdf
+cover:
+  text: "Đổi *màu nút* | mà bán | *gấp đôi*?"
+  sub: "Coi chừng khen nhầm"
+  icon: ab-test
+  characters: [sep, an]
+music:
+  track: playful
+  drop: twist
+# An invented flower shop with invented numbers.
+# - The boss's before/after: 500 orders in the week before, 1 000 in the week
+#   the button turned orange, which was also the week of 8 March.
+# - The fair test: both buttons in the same week, a coin toss per customer,
+#   about 10 000 customers a side; 5 % order with the blue button, 6 % with
+#   the orange one. Difference 1 point, standard error 0.32, z = 3.1, 95 %
+#   interval 0.4 to 1.6: the button's effect is real, not luck.
+# - So the button is worth 6 / 5 = +20 % of orders, far from +100 %.
+# - 1 point of 1 000 000 customers = 10 000 more orders.
+# The coin makes the groups alike on average, not identical: the narration
+# says "gần như đều". The shots are in src/scenes/FlowerShop.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A park with a phone as tall as a house, the online flower shop; customers queue to press its blue button and walk off with bouquets; An rolls orange paint over the button, the queue speeds up, the orders double, and the boss runs in with a certificate for the button"
+    shots:
+      - type: flower-shop
+        paint_at: "xanh sang cam"
+        double_at: "gấp đôi"
+        award_at: "bằng khen"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "gấp đôi"
+    hold: 0.3
+    narration: >-
+      Chỉ đổi màu *cái nút đặt hàng* từ xanh sang cam, | mà một tiệm hoa online bán được *gấp đôi*, |
+      tới mức ông chủ đòi trao luôn *bằng khen* cho cái nút!
+  - id: situation
+    beat: situation
+    visual: "The same park: An points up and a giant calendar page '8/3' slams down next to the phone; hearts rain, a crowd runs past with roses, and the button flickers through every colour while bouquets keep flying out; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: flower-day
+        point_at: "chỉ tay"
+        date_at: "mùng tám"
+        any_at: "nút màu gì"
+      - type: countdown
+        at: "Vậy theo bạn"
+        question: "Bán chạy là nhờ…"
+        options: ["Cái nút", "Ngày lễ"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "mùng tám"
+      - mood: curious
+        at: "Vậy theo bạn"
+    sfx:
+      - sound: scratch
+        at: "Nhưng mà"
+    narration: >-
+      Nhưng mà An, cậu nhân viên của tiệm, lại chỉ tay lên tờ lịch, | vì tuần đổi nút cũng đúng là tuần *mùng tám tháng ba*, |
+      mà tuần đó thì nút màu gì hoa chẳng *đắt như tôm tươi*? |
+      [0.3] Vậy theo bạn, tiệm bán chạy là nhờ cái nút, hay là nhờ ngày lễ?
+  - id: twist
+    beat: concept
+    visual: "A fork in a park path between two giant phones, one with a blue button and one with an orange button, under a banner 'CÙNG MỘT TUẦN'; a little robot at the fork tosses a coin for every customer and sends them left or right, while the two customer counters climb side by side"
+    shots:
+      - type: coin-fork
+        two_at: "hai cái nút"
+        week_at: "cùng một tuần"
+        coin_at: "mỗi khách"
+        heads_at: "mặt ngửa"
+        tails_at: "mặt sấp"
+        customers: 10000
+    mascot:
+      - mood: curious
+      - mood: happy
+        at: "tung một đồng xu"
+    hold: 0.4
+    narration: >-
+      [ừm] Để biết chắc, An cho *hai cái nút* chạy cùng một tuần, |
+      rồi cứ mỗi khách ghé tiệm thì máy lại *tung một đồng xu*, |
+      ra mặt ngửa thì khách thấy nút xanh, | còn ra mặt sấp thì khách thấy nút cam.
+  - id: result
+    beat: trap
+    visual: "Two lawns with a hundred customers each; on the blue side five jump up with a bouquet, on the orange side six, the sixth in a spotlight; '+1 KHÁCH' is stamped, and the boss's 'GẤP ĐÔI' sign is crossed out"
+    shots:
+      - type: two-lawns
+        left: 5
+        right: 6
+        left_at: "năm người"
+        right_at: "sáu người"
+        real_at: "có công thật"
+        far_at: "còn lâu"
+        note: "MỖI BÊN ~10.000 KHÁCH, TÍNH TRÊN 100"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "sáu người"
+        big: true
+    sfx:
+      - sound: riser
+        at: "sáu người"
+    hold: 0.8
+    narration: >-
+      Và kết quả là, cứ một trăm khách bên nút xanh thì có *năm người* đặt hoa, |
+      còn một trăm khách bên nút cam thì có… [0.4] *sáu người*. |
+      Vậy là cái nút *có công thật*, nhưng mà còn lâu mới tới gấp đôi!
+  - id: why
+    beat: concept
+    visual: "A big pair of scales with a blue and an orange tray; a coin tosses rich, poor, hurried and idle customers onto both trays until they balance; a cloud '8/3' rains hearts on both sides and the scales stay level; everything dims but the two buttons, and 'A/B TEST' is stamped on"
+    shots:
+      - type: fair-scales
+        kinds: ["GIÀU", "NGHÈO", "VỘI", "RẢNH"]
+        kinds_at: ["khách giàu", "khách nghèo", "khách vội", "khách rảnh"]
+        day_at: "ngày lễ"
+        only_at: "chỉ là màu nút"
+        name: "A/B TEST"
+        name_at: "A/B test"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "chỉ là màu nút"
+        big: true
+    sfx:
+      - sound: stamp
+        at: "A/B test"
+    hold: 0.8
+    narration: >-
+      Cái hay nằm ở đồng xu, | vì nó chia khách giàu, khách nghèo, khách vội, khách rảnh *gần như đều* về cả hai bên, |
+      nên ngày lễ có tới thì *hai bên cùng được nhờ*, | và thứ duy nhất còn khác nhau *chỉ là màu nút*. |
+      Dân làm app gọi cách này là *A/B test*.
+  - id: million
+    beat: concept
+    visual: "One lonely bouquet drops at the boss's feet and he shrugs; then bouquets pour from the sky and pile up into a hill that lifts him higher and higher, while the counters run to a million customers and ten thousand extra orders"
+    shots:
+      - type: flower-hill
+        one_at: "một người"
+        million_at: "một triệu"
+        extra_at: "mười nghìn đơn"
+        visitors: 1000000
+        extra: 10000
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "mười nghìn đơn"
+    hold: 0.6
+    narration: >-
+      Mà bạn đừng chê thêm có một người là ít, | vì cứ *một triệu khách* ghé tiệm, |
+      thì cái nút nhỏ xíu đó mang về thêm tới *mười nghìn đơn* hoa.
+  - id: ending
+    beat: takeaway
+    visual: "An award stage: the 8/3 calendar beams with a giant certificate, the orange button gets a tiny one; then the boss shows off a chart going up, and the forgotten blue button raises its hand: 'CÒN BÊN TÔI?'"
+    shots:
+      - type: award-stage
+        big_at: "cái to"
+        small_at: "bé tí"
+        brag_at: "ai khoe"
+        ask_at: "vậy bên"
+    mascot:
+      - mood: happy
+      - mood: curious
+        at: "ai khoe"
+      - mood: aha
+        at: "vậy bên"
+    hold: 1
+    narration: >-
+      Cuối cùng ông chủ vẫn trao bằng khen, | mà cái to thì trao cho *ngày mùng tám tháng ba*, còn cái nút thì nhận cái bé tí. |
+      Nên lần tới có ai khoe vừa đổi một thứ mà doanh số tăng vọt, | thì bạn cứ hỏi lại: [0.3] *vậy bên không đổi thì sao*?
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "để lần sau"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      *Theo dõi Sigma* đi, | để lần sau bạn khỏi trao *nhầm bằng khen* cho ai nha!

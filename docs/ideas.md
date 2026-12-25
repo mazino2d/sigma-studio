@@ -31,7 +31,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 | # | Idea | The insight | Formats | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
 | 11 | Correlation is not causation | Ice-cream sales and drownings rise together because hot weather drives both | Myth-buster, Đố bạn | nhân quả, tương quan | ice-cream-drowning |
-| 12 | A/B testing | A button's colour moved millions in sales, and only a fair test can prove it was the button | Story with a twist, live experiment | A/B test, thí nghiệm | |
+| 12 | A/B testing | A button's colour moved millions in sales, and only a fair test can prove it was the button | Story with a twist, live experiment | A/B test, thí nghiệm | orange-button |
 | 13 | The placebo effect | A sugar pill works, which is why every test needs a control group | Myth-buster, story with a twist | thí nghiệm, nhân quả | |
 | 14 | Selection bias | An in-app survey says 95% love the app: those who hate it deleted it and never answered | Classic mistake, rewind | khảo sát, selection bias | |
 

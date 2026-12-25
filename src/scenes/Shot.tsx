@@ -19,6 +19,7 @@ import { Billboard } from "./Billboard";
 import { Roulette } from "./Roulette";
 import { Memory, Past, Streaks } from "./Coins";
 import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
+import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -556,6 +557,20 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Flood shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "pullback":
       return <Pullback shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "flower-shop":
+      return <FlowerShop shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "flower-day":
+      return <FlowerDay shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "coin-fork":
+      return <CoinFork shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "two-lawns":
+      return <TwoLawns shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "fair-scales":
+      return <FairScales shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "flower-hill":
+      return <FlowerHill shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "award-stage":
+      return <AwardStage shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

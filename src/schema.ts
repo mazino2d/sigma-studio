@@ -195,6 +195,104 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // A flower shop inside a phone as tall as a house: customers queue to
+    // press its order button and walk off with bouquets. At paint_at An rolls
+    // orange paint over the blue button; at double_at the queue speeds up and
+    // the week's orders run from `before` to `after`; at award_at the boss
+    // runs in with a certificate for the button.
+    type: z.literal("flower-shop"),
+    before: z.number().int().positive().default(500),
+    after: z.number().int().positive().default(1000),
+    paint_at: cue,
+    double_at: cue,
+    award_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The same shop on 8 March: An points up at point_at, a giant calendar
+    // page slams down at date_at with hearts and a crowd carrying roses, and
+    // from any_at the button flickers through every colour, selling all the same.
+    type: z.literal("flower-day"),
+    point_at: cue,
+    date_at: cue,
+    any_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A fair test as a fork in a path: the shop's phone splits in two (blue
+    // and orange button) at two_at, a "same week" banner drops at week_at, and
+    // from coin_at a robot at the fork tosses a coin for every customer, heads
+    // to the left (lit at heads_at), tails to the right (tails_at). Each
+    // side's counter climbs to about `customers`.
+    type: z.literal("coin-fork"),
+    two_at: cue,
+    week_at: cue,
+    coin_at: cue,
+    heads_at: cue,
+    tails_at: cue,
+    customers: z.number().int().positive(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A hundred customers on each of two lawns, under a blue and an orange
+    // button: `left` of them jump up with a bouquet at left_at, `right` at
+    // right_at, the extra ones in a spotlight. real_at stamps the difference,
+    // far_at crosses out "GẤP ĐÔI"; `note` says what the counts stand for.
+    type: z.literal("two-lawns"),
+    left: z.number().int().min(0).max(100),
+    right: z.number().int().min(0).max(100),
+    left_at: cue,
+    right_at: cue,
+    real_at: cue,
+    far_at: cue,
+    note: z.string().optional(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Why the coin is fair: it tosses each of the four `kinds` of customer
+    // onto both trays of a pair of scales, which settle level; at day_at a
+    // cloud "8/3" rains hearts on both; at only_at all but the two buttons
+    // dims; `name` is stamped at name_at.
+    type: z.literal("fair-scales"),
+    kinds: z.array(z.string()).length(4),
+    kinds_at: z.array(z.string()).max(4).default([]),
+    day_at: cue,
+    only_at: cue,
+    name: z.string(),
+    name_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // One bouquet drops before the boss at one_at; from million_at bouquets
+    // pour down and pile into a hill that lifts him, while the counters run to
+    // `visitors` and, by extra_at, to `extra` more orders.
+    type: z.literal("flower-hill"),
+    one_at: cue,
+    million_at: cue,
+    extra_at: cue,
+    visitors: z.number().int().positive(),
+    extra: z.number().int().positive(),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An award stage: the 8/3 calendar gets a giant certificate at big_at, the
+    // orange button a tiny one at small_at; at brag_at the boss holds up a
+    // rising chart; at ask_at the untouched blue button pops up and asks.
+    type: z.literal("award-stage"),
+    big_at: cue,
+    small_at: cue,
+    brag_at: cue,
+    ask_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     // A call to follow: the channel's card, and its button tapped at tap_at
     // (default a third of the shot in), turning into `done`.
     type: z.literal("follow"),
