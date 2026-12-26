@@ -1,8 +1,7 @@
-import { Hen } from "./Hen";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "hen";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -562,20 +561,33 @@ const useWin = (t: number) => {
   return spring({ frame: t, fps, config: { damping: 8, stiffness: 200 } });
 };
 
-// A hen asleep on a big green button, snoring.
-const HenIcon = ({ t }: { t: number }) => (
-  <>
-    <rect x="12" y="82" width="76" height="22" rx="5" fill="#CBD5E1" stroke={ink} strokeWidth="4" />
-    <rect x="20" y={74 + 4 * interpolate(t, [4, 12], [0, 1], clamp)} width="60" height="12" rx="6" fill="#22C55E" stroke={ink} strokeWidth="4" />
-    <Hen x={46} y={75 + 4 * interpolate(t, [4, 12], [0, 1], clamp)} s={0.98} frame={t + 40} />
-  </>
-);
+// A masked thief ducks up, eyes shifting, a sack of money over the shoulder.
+const Thief = ({ t }: { t: number }) => {
+  const up = 60 * (1 - interpolate(t, [0, 14], [0, 1], { ...clamp, easing: (x) => 1 - (1 - x) ** 3 }));
+  const look = Math.sin(t * 0.12) * 2.5;
+  return (
+    <g transform={`translate(0 ${up})`} stroke={ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M62 60 Q58 34 74 30 L70 20 H88 L84 30 Q102 40 96 64 Z" fill="#A16207" />
+      <text x="79" y="55" textAnchor="middle" fontSize="20" fontWeight={900} fill={colors.main} stroke="none">$</text>
+      <path d="M14 104 Q12 72 42 72 Q72 72 70 104 Z" fill="#fff" />
+      <path d="M15 84 H69 M14 97 H70" strokeWidth="7" strokeLinecap="butt" />
+      <circle cx="42" cy="48" r="25" fill="#FCD9B8" />
+      <path d="M16 46 Q15 18 42 18 Q69 18 68 46 Z" fill="#1F2937" />
+      <rect x="17" y="43" width="50" height="15" rx="7" fill="#1F2937" />
+      <circle cx="32" cy="50" r="5.5" fill="#fff" stroke="none" />
+      <circle cx="52" cy="50" r="5.5" fill="#fff" stroke="none" />
+      <circle cx={32 + look} cy="50" r="2.6" fill={ink} stroke="none" />
+      <circle cx={52 + look} cy="50" r="2.6" fill={ink} stroke="none" />
+      <path d="M36 65 Q44 70 51 63" fill="none" strokeWidth="3" />
+    </g>
+  );
+};
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, hen: HenIcon };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, hen: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

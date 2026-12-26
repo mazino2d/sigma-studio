@@ -18,9 +18,9 @@ import { Gate } from "./Gate";
 import { Billboard } from "./Billboard";
 import { Roulette } from "./Roulette";
 import { Memory, Past, Streaks } from "./Coins";
-import { EggFry, EggLid, EggRobot, EggScan, EggSneak, EggTray, HenInside } from "./EggFarm";
 import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
+import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -546,20 +546,22 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Form shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "retest":
       return <Retest shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "egg-scan":
-      return <EggScan shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "egg-fry":
-      return <EggFry shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "egg-lid":
-      return <EggLid shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "egg-tray":
-      return <EggTray shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "egg-sneak":
-      return <EggSneak shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "egg-robot":
-      return <EggRobot shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
-    case "hen-inside":
-      return <HenInside shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "scam-deal":
+      return <ScamDeal shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "shop-door":
+      return <ShopDoor shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "night-cam":
+      return <NightCam shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "one-line":
+      return <OneLine shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "good-crowd":
+      return <GoodCrowd shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "thief-parade":
+      return <ThiefParade shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "siren":
+      return <Siren shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "night-market":
+      return <NightMarket shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "stall":
       return <Stall shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "fleet":
