@@ -1,0 +1,10 @@
+title: "Bán cái máy một tỷ chỉ có một dòng chữ bên trong"
+schedule: "2026-12-29 19:30"   # a day after orange-button
+description: |-
+  An bán cho Sếp một cái máy bắt trộm giá một tỷ đồng, bên trong chỉ có đúng một dòng chữ. Vậy mà Sếp đếm cả ngày vẫn thấy nó đúng tới 99,9%!
+  Khi thứ cần tìm quá hiếm, chỉ cần lúc nào cũng nói "không có gì" là đã đúng gần hết. Đó là nghịch lý accuracy, và là lý do dân máy học phải nhìn thêm một con số khác: recall.
+keywords: [data science, machine learning, accuracy, recall, nghịch lý]
+comments:
+  - text: "Lúc đầu bạn đoán dòng chữ trong máy ghi gì? 👇"
+  - at: +1d
+    text: "Đố thêm: nếu An sửa dòng chữ thành \"ai cũng là trộm\", thì recall của cái máy là bao nhiêu? Gợi ý: nó tóm được hết trộm đó, mà siêu thị còn khách nào không? 😉"

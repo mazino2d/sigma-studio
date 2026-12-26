@@ -1,0 +1,196 @@
+id: billion-dong-scam
+title: "Máy bắt trộm một tỷ, bên trong có gì?"
+category: ml
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+  - https://en.wikipedia.org/wiki/Accuracy_paradox
+cover:
+  text: "Máy *một tỷ* | mà chỉ có | *một dòng chữ*?"
+  sub: "Vậy mà đúng tới 99,9%"
+  icon: thief
+  characters: [an, sep]
+music:
+  track: playful
+  drop: twist
+# An invented supermarket with invented numbers: 1 000 people walk in a day,
+# exactly one of them a thief (base rate 0.1 %), so 30 thieves in a month.
+# - An's machine holds one line, "everyone is a good person": right on 999 of
+#   1 000 = 99.9 % accuracy, and catches 0 of the 30 thieves, recall 0 %.
+# - The honest machine wrongs 20 customers a day and catches the thief: right
+#   on 979 + 1 = 980 of 1 000 = 98 % accuracy.
+# So the machine with the lower accuracy is the useful one.
+# The shots are in src/scenes/Scam.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A stage: An whips a cloth off a golden machine 'MÁY BẮT TRỘM', a '1 TỶ' price tag swings in, an X-ray beam shows a lonely scrap of paper inside; the boss applauds and throws his money at it"
+    shots:
+      - type: scam-deal
+        price_at: "một tỷ đồng"
+        line_at: "đúng một dòng chữ"
+        praise_at: "hàng xịn"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "đúng một dòng chữ"
+      - mood: laugh
+        at: "hàng xịn"
+    hold: 0.3
+    narration: >-
+      An vừa bán cho Sếp một cái *máy bắt trộm* giá *một tỷ đồng*, | mà trong ruột nó chỉ có *đúng một dòng chữ*, |
+      vậy mà Sếp thử xong còn khen là *hàng xịn*!
+  - id: situation
+    beat: situation
+    visual: "The supermarket's door: shoppers stream through the machine, a green light for each, the boss counting on his board up to 999 right; '99,9%' is stamped and he signs the contract; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: shop-door
+        count_at: "một nghìn khách"
+        right_at: "chín trăm chín mươi chín người"
+        sign_at: "ký tiền"
+      - type: countdown
+        at: "Vậy đố bạn"
+        question: "Dòng chữ đó là…"
+        options: ["Bí kíp", "Ăn gian"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Vậy đố bạn"
+    sfx:
+      - sound: stamp
+        at: "ký tiền"
+    narration: >-
+      Mà Sếp đâu có dễ bị lừa, | ông đặt cái máy ngay cửa siêu thị rồi đứng đếm suốt một ngày, |
+      thấy *một nghìn khách* đi qua thì nó phán đúng tới *chín trăm chín mươi chín người*, nên ông *ký tiền* cái rụp. |
+      [0.3] Vậy đố bạn, dòng chữ trong máy ghi cái gì?
+  - id: twist
+    beat: trap
+    visual: "Security camera footage at night, REC blinking: the shelves empty one by one, a thief strolls out with a whole fridge on his back, and the machine lights up green and wishes him a nice day; then the boss prises the machine open and a long paper rolls out with the one line: 'AI CŨNG LÀ NGƯỜI TỐT'"
+    shots:
+      - type: night-cam
+        empty_at: "vơi dần"
+        fridge_at: "vác nguyên cái tủ lạnh"
+        greet_at: "chúc quý khách vui vẻ"
+      - type: one-line
+        at: "Sếp tức quá"
+        open_at: "cạy cái máy ra"
+        text: "AI CŨNG LÀ NGƯỜI TỐT"
+        line_at: "ai cũng là người tốt"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "vác nguyên cái tủ lạnh"
+      - mood: laugh
+        at: "chúc quý khách vui vẻ"
+      - mood: surprised
+        at: "ai cũng là người tốt"
+    sfx:
+      - sound: riser
+        at: "ai cũng là người tốt"
+    hold: 0.7
+    narration: >-
+      Nhưng mà một tháng sau, hàng trong siêu thị cứ *vơi dần*, | Sếp mở camera ra coi | thì thấy một tên trộm *vác nguyên cái tủ lạnh* đi ngang qua cái máy, |
+      mà nó vẫn bật đèn xanh, còn *chúc quý khách vui vẻ*! |
+      Sếp tức quá mới cạy cái máy ra, | thì trong đó ghi vỏn vẹn: | [0.5] *ai cũng là người tốt*.
+  - id: why
+    beat: concept
+    visual: "A thousand people seen from above; a green wave runs over them as the machine calls each one good, up to 999; then the lights go out and a spotlight finds the one thief tiptoeing off with the fridge"
+    shots:
+      - type: good-crowd
+        total: 1000
+        good_at: "ai cũng là người tốt"
+        miss_at: "sai đúng một lần"
+        loot_at: "cái tủ lạnh"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "chín trăm chín mươi chín lần"
+      - mood: worried
+        at: "sai đúng một lần"
+    hold: 0.6
+    narration: >-
+      Chiêu của An nằm ở chỗ là *trộm rất hiếm*, | một nghìn người đi qua thì chỉ có một tên trộm, |
+      nên máy cứ nhắm mắt nói ai cũng là người tốt thì đã đúng *chín trăm chín mươi chín lần* rồi. |
+      [thở dài] Nó chỉ sai đúng một lần, | mà lần đó mất luôn *cái tủ lạnh*!
+  - id: recall
+    beat: concept
+    visual: "The boss slaps his forehead, his missing question in a bubble; then the month's thirty thieves dance past the machine in a conga line, each with some loot, each wished a nice day; 'BẮT ĐƯỢC 0/30' is stamped, and 'RECALL 0%' named"
+    shots:
+      - type: thief-parade
+        thieves: 30
+        ask_at: "bắt được mấy tên"
+        parade_at: "Cả tháng"
+        none_at: "không tên nào"
+        name_at: "recall"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "bắt được mấy tên"
+      - mood: surprised
+        at: "không tên nào"
+    sfx:
+      - sound: impact
+        at: "không tên nào"
+    hold: 0.7
+    narration: >-
+      Đáng lẽ trước khi trả tiền, Sếp chỉ cần hỏi thêm một câu: | trong số những tên trộm đã đi qua thì máy *bắt được mấy tên*? |
+      Cả tháng có *ba mươi tên trộm* ghé chơi, | và cái máy bắt được… | [0.4] *không tên nào*! |
+      Dân máy học gọi con số này là *recall*.
+  - id: siren
+    beat: takeaway
+    visual: "A new machine with a siren at the door shouts 'OAN!' at honest shoppers, twenty of them, its score 98% under the old one's 99,9%; then a figure under a big hat tiptoes by with a suitcase, the siren goes wild, a cage drops, the hat flies off: it is An, banknotes everywhere"
+    shots:
+      - type: siren
+        false: 20
+        false_at: "la oan"
+        rate_at: "chín mươi tám phần trăm"
+        alarm_at: "hú còi"
+        catch_at: "bị nó tóm"
+        reveal_at: "chính là An"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "la oan"
+      - mood: happy
+        at: "hú còi"
+      - mood: laugh
+        at: "chính là An"
+    hold: 0.8
+    narration: >-
+      Sếp bèn đổi qua một cái máy khác, | mỗi ngày nó *la oan* hai mươi người nên chỉ đúng có *chín mươi tám phần trăm*, |
+      nhưng mà hễ trộm ló mặt vô là nó *hú còi* liền! |
+      Và kẻ đầu tiên bị nó tóm… | [0.4] *chính là An*, | đang ôm cái vali một tỷ chuồn ra cửa!
+  - id: ending
+    beat: takeaway
+    visual: "A night market of miracle machines, neon '99,9%' over 'BẮT TRỘM' and 'DÒ LỪA ĐẢO', price tags of a billion; chị Bình folds her arms and asks 'BẮT ĐƯỢC MẤY TÊN RỒI?'; the neon fizzles out and the prices drop to 0"
+    shots:
+      - type: night-market
+        thief_at: "máy bắt trộm"
+        fraud_at: "máy dò lừa đảo"
+        ask_at: "bắt được mấy tên rồi"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "bắt được mấy tên rồi"
+    hold: 0.8
+    narration: >-
+      Nên lần tới có ai khoe cái máy của họ đúng chín mươi chín phẩy chín phần trăm, | dù là máy bắt trộm hay là máy dò lừa đảo, |
+      thì bạn khoan xuống tiền, cứ hỏi lại: [0.3] *vậy nó bắt được mấy tên rồi*?
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      An thì bị tóm rồi, | còn bạn muốn khỏi mất oan *một tỷ* thì nhớ *theo dõi Sigma* nha!

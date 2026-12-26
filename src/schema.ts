@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -798,6 +798,100 @@ export const shotSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The sale (src/scenes/Scam.tsx): An whips a cloth off a golden "MÁY BẮT TRỘM"
+    // on a stage; at price_at a "1 TỶ ĐỒNG" tag swings in; at line_at an X-ray shows
+    // a scrap of paper inside; at praise_at the boss throws his money at An.
+    type: z.literal("scam-deal"),
+    price_at: cue,
+    line_at: cue,
+    praise_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The machine on trial at the supermarket's door (src/scenes/Scam.tsx): shoppers
+    // walk through, a green light for each; the boards count from count_at to 999
+    // right at right_at, 1 wrong; "99,9%", then the contract is signed at sign_at.
+    type: z.literal("shop-door"),
+    count_at: cue,
+    right_at: cue,
+    sign_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Security camera footage (src/scenes/Scam.tsx): the shelves empty from
+    // empty_at, a thief carries a fridge in at fridge_at, and at greet_at the machine
+    // lights up green and wishes him a nice day.
+    type: z.literal("night-cam"),
+    empty_at: cue,
+    fridge_at: cue,
+    greet_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The boss prises the machine open at open_at (src/scenes/Scam.tsx): a cobweb and
+    // a roll of paper, on which `text` is typed at line_at.
+    type: z.literal("one-line"),
+    text: z.string(),
+    open_at: cue,
+    line_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // `total` people from above, drawn one by one (src/scenes/Scam.tsx): a green
+    // wave runs over them from good_at as the count climbs to total - 1; at miss_at
+    // it goes dark and a spotlight finds the thief, his fridge on his back at loot_at.
+    type: z.literal("good-crowd"),
+    total: z.number().int().min(100).max(1000),
+    good_at: cue,
+    miss_at: cue,
+    loot_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Recall, acted out (src/scenes/Scam.tsx): the question the boss forgot at
+    // ask_at; from parade_at a conga line of `thieves` dances past the machine with
+    // its loot; none_at stamps "0 / 30", name_at "RECALL = 0%".
+    type: z.literal("thief-parade"),
+    thieves: z.number().int().positive(),
+    ask_at: cue,
+    parade_at: cue,
+    none_at: cue,
+    name_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An honest machine (src/scenes/Scam.tsx): from false_at it wrongs `false`
+    // shoppers ("OAN!"); rate_at shows its score under the old one's; the siren goes
+    // off at alarm_at, a cage drops on a figure in disguise at catch_at, and at
+    // reveal_at the hat flies off: An, with the billion.
+    type: z.literal("siren"),
+    false: z.number().int().positive(),
+    false_at: cue,
+    rate_at: cue,
+    alarm_at: cue,
+    catch_at: cue,
+    reveal_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A night market of miracle machines (src/scenes/Scam.tsx): a booth lights up at
+    // thief_at, another at fraud_at, "99,9%" in neon; Bình asks how many they caught
+    // at ask_at, the neon dies and the prices drop to 0.
+    type: z.literal("night-market"),
+    thief_at: cue,
+    fraud_at: cue,
+    ask_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
