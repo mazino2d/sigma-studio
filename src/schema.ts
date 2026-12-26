@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "hen"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -798,6 +798,106 @@ export const shotSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("bar"),
     segments: z.array(z.object({ label: z.string(), weight: z.number().positive() })).min(1),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An egg farm's scanner (src/scenes/EggFarm.tsx): eggs ride a belt through
+    // a machine whose lamp flashes green and calls each one "TỐT"; Bình cheers,
+    // chicks hop about. At rate_at a "ĐÚNG 99,9%" sign drops onto it. From
+    // count_at a board counts right calls, reaching `right` at right_at; at
+    // wrong_at the rotten egg rides through, called good too, and the other
+    // board turns to 1. `fast` is the belt at full speed.
+    type: z.literal("egg-scan"),
+    fast: z.boolean().default(false),
+    rate: z.string().default("99,9%"),
+    rate_at: cue,
+    right: z.number().int().positive().default(999),
+    count_at: cue,
+    right_at: cue,
+    wrong_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Breakfast gone wrong (src/scenes/EggFarm.tsx): a customer at the stove
+    // cracks an egg into the pan at crack_at, a green stench blows up, and at
+    // run_at they flee holding their nose.
+    type: z.literal("egg-fry"),
+    crack_at: cue,
+    run_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Inside the scanner (src/scenes/EggFarm.tsx): An unscrews it and the front
+    // plate flies off at open_at; camera_at and chip_at cross out what is not
+    // there; at hen_at a bulb lights a hen asleep on a big "TỐT" button. From
+    // all_at every egg on the belt below is called good, the rotten one at bad_at.
+    type: z.literal("egg-lid"),
+    open_at: cue,
+    camera_at: cue,
+    chip_at: cue,
+    hen_at: cue,
+    all_at: cue,
+    bad_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A tray of `total` eggs under the sleeping hen (src/scenes/EggFarm.tsx),
+    // drawn one by one: a wave of green runs over it from good_at as the count
+    // climbs to total - 1; at miss_at it dims and a magnifying glass lands on
+    // the one she got wrong, tagged "TRỨNG THỐI" at name_at.
+    type: z.literal("egg-tray"),
+    total: z.number().int().min(100).max(1000),
+    good_at: cue,
+    miss_at: cue,
+    name_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Recall, acted out in a barn at night (src/scenes/EggFarm.tsx): a rotten
+    // egg peeks out at rare_at; the sign "ĐÚNG MẤY %?" is crossed out at
+    // percent_at, "BẮT ĐƯỢC MẤY QUẢ THỐI?" lights up at ask_at; from week_at
+    // the week's seven rotten eggs tiptoe past the sleeping hen in sunglasses;
+    // none_at stamps "0/7", name_at "RECALL 0%".
+    type: z.literal("egg-sneak"),
+    rare_at: cue,
+    percent_at: cue,
+    ask_at: cue,
+    week_at: cue,
+    none_at: cue,
+    name_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A real scanner (src/scenes/EggFarm.tsx), a one-eyed robot with a claw over
+    // the belt: from false_at it plucks good eggs into a "NGHI THỐI" basket, up
+    // to `false` of them; rate_at shows the scores, the hen's ahead of its own;
+    // at catch_at the claw snatches the rotten egg, with confetti.
+    type: z.literal("egg-robot"),
+    false: z.number().int().positive(),
+    hen_rate: z.string().default("99,9%"),
+    rate: z.string().default("98%"),
+    false_at: cue,
+    rate_at: cue,
+    catch_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A showroom (src/scenes/EggFarm.tsx): two closed machines, "DÒ LỪA ĐẢO" at
+    // fraud_at and "TÌM BỆNH HIẾM" at ill_at, lamps blinking green; the boss
+    // brags "ĐÚNG 99,9%!" at brag_at; at ask_at the lids spring open and a hen
+    // snores in each.
+    type: z.literal("hen-inside"),
+    fraud_at: cue,
+    ill_at: cue,
+    brag_at: cue,
+    ask_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

@@ -1,0 +1,196 @@
+id: sleepy-hen
+title: "Máy đúng 99,9% mà vô dụng?"
+category: ml
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+  - https://en.wikipedia.org/wiki/Accuracy_paradox
+cover:
+  text: "Đúng *99,9%* | mà *vô dụng*?"
+  sub: "Mở nắp máy ra là hiểu"
+  icon: hen
+  characters: [binh, an]
+music:
+  track: playful
+  drop: twist
+# An invented egg farm with invented numbers: 1 000 eggs a day, exactly one of
+# them rotten (base rate 0.1 %).
+# - The hen asleep on the "TỐT" button calls every egg good: right on 999 of
+#   1 000 = 99.9 % accuracy, and finds 0 of the week's 7 rotten eggs, recall 0 %.
+# - The real scanner flags 20 good eggs a day by mistake and finds the rotten
+#   one: right on 979 + 1 = 980 of 1 000 = 98 % accuracy, recall 1 of 1 that day.
+# So the machine with the lower accuracy is the useful one.
+# The shots are in src/scenes/EggFarm.tsx, the hen in src/Hen.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "Chị Bình's farmyard: eggs ride a belt through a scanner whose lamp flashes green for each, a sign '99,9%' drops onto it; then a kitchen, where a customer cracks an egg into the pan, a green stench blows up and they run off holding their nose"
+    shots:
+      - type: egg-scan
+        rate_at: "chín mươi chín phẩy chín"
+      - type: egg-fry
+        at: "vậy mà sáng nào"
+        crack_at: "đập trứng"
+        run_at: "bịt mũi"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "bịt mũi"
+    hold: 0.3
+    narration: >-
+      Trại gà của chị Bình mới mua một cái *máy soi trứng* đúng tới *chín mươi chín phẩy chín phần trăm*, |
+      vậy mà sáng nào cũng có một vị khách vừa đập trứng ra chảo là phải *bịt mũi bỏ chạy*!
+  - id: situation
+    beat: situation
+    visual: "The belt at full speed, a board counting right calls up to 999; then the one rotten egg rides through, the lamp calls it good too, and the other board turns to 1; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: egg-scan
+        fast: true
+        count_at: "một nghìn quả trứng"
+        right_at: "chín trăm chín mươi chín quả"
+        wrong_at: "đúng một quả"
+      - type: countdown
+        at: "Vậy theo bạn"
+        question: "Cái máy này…"
+        options: ["Quá xui", "Quá lười"]
+        seconds: 3
+    hold: 2
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Vậy theo bạn"
+    narration: >-
+      Chị Bình đếm đi đếm lại thì thấy cái máy *không hề nói xạo*, | vì mỗi ngày có *một nghìn quả trứng* đi qua, |
+      mà nó phán đúng tới *chín trăm chín mươi chín quả*, chỉ sai có đúng một quả thôi. |
+      [0.3] Vậy theo bạn, cái máy này là do quá xui, hay là do quá lười?
+  - id: twist
+    beat: trap
+    visual: "The scanner close up: An unscrews it, the front plate flies off; the inside is dark, 'CAMERA' and 'CHIP' are crossed out; a bulb comes on over a hen fast asleep on a big green 'TỐT' button, while the eggs below are all stamped good, the stinking one too"
+    shots:
+      - type: egg-lid
+        open_at: "tháo cái nắp"
+        camera_at: "camera"
+        chip_at: "con chip"
+        hen_at: "một con gà mái"
+        all_at: "quả nào đi ngang"
+        bad_at: "bốc mùi"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "một con gà mái"
+        big: true
+      - mood: laugh
+        at: "quả nào đi ngang"
+    sfx:
+      - sound: riser
+        at: "một con gà mái"
+    hold: 0.6
+    narration: >-
+      [ừm] An tò mò tháo cái nắp ra coi thử, | thì thấy bên trong chẳng có camera, cũng chẳng có con chip nào, |
+      mà chỉ có… [0.4] *một con gà mái đang ngủ gật*, nằm đè lên cái nút *trứng tốt*! |
+      Thành ra quả nào đi ngang nó cũng khen là trứng tốt, | kể cả quả đang *bốc mùi*.
+  - id: why
+    beat: concept
+    visual: "A tray of a thousand eggs drops in under the sleeping hen; a wave of green runs over it as she calls them all good, the counter reaching 999; then everything dims and a magnifying glass lands on the one rotten egg she got wrong"
+    shots:
+      - type: egg-tray
+        total: 1000
+        good_at: "chín trăm chín mươi chín quả tốt"
+        miss_at: "quả duy nhất"
+        name_at: "quả trứng thối"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "nhắm mắt"
+      - mood: worried
+        at: "quả duy nhất"
+    hold: 0.6
+    narration: >-
+      Vậy mà con gà vẫn đúng gần hết, | vì trong một nghìn quả thì đã có sẵn *chín trăm chín mươi chín quả tốt*, |
+      nên nó cứ *nhắm mắt khen đại* là trúng. | [thở dài] Còn quả duy nhất mà nó phán sai, |
+      lại chính là *quả trứng thối* mà chị Bình cần tìm.
+  - id: recall
+    beat: concept
+    visual: "In the barn at night two signs swing: 'ĐÚNG MẤY %?' is crossed out, 'BẮT ĐƯỢC MẤY QUẢ THỐI?' lights up; then the week's seven rotten eggs, in sunglasses, tiptoe past the sleeping hen one by one; '0/7' is stamped, and 'RECALL 0%' named"
+    shots:
+      - type: egg-sneak
+        rare_at: "quá hiếm"
+        percent_at: "bao nhiêu phần trăm"
+        ask_at: "trong số trứng thối"
+        week_at: "Cả tuần"
+        none_at: "không quả nào"
+        name_at: "recall"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "trong số trứng thối"
+      - mood: surprised
+        at: "không quả nào"
+    sfx:
+      - sound: impact
+        at: "không quả nào"
+    hold: 0.8
+    narration: >-
+      Cho nên khi thứ bạn cần tìm *quá hiếm*, | thì đừng vội hỏi máy đúng bao nhiêu phần trăm, |
+      mà hãy hỏi là *trong số trứng thối*, nó bắt được mấy quả. |
+      Cả tuần có bảy quả trứng thối đi ngang, | và con gà bắt được… [0.4] *không quả nào*! |
+      Dân máy học gọi con số này là *recall*.
+  - id: robot
+    beat: concept
+    visual: "A real scanner, a robot with one big eye and a claw over the belt, plucks good eggs into a 'NGHI THỐI' basket by mistake, up to 20; a scoreboard has the hen at 99,9% ahead of the robot at 98%; then the rotten egg rolls up and the claw snatches it, confetti"
+    shots:
+      - type: egg-robot
+        false: 20
+        false_at: "báo nhầm"
+        rate_at: "chín mươi tám phần trăm"
+        catch_at: "tóm được ngay"
+    mascot:
+      - mood: curious
+      - mood: worried
+        at: "thua cả con gà"
+      - mood: happy
+        at: "tóm được ngay"
+    sfx:
+      - sound: ding
+        at: "tóm được ngay"
+    hold: 0.6
+    narration: >-
+      Chị Bình bèn đổi qua một cái máy soi thật, | nó hơi đa nghi nên mỗi ngày *báo nhầm* hai mươi quả trứng tốt, |
+      tính ra chỉ đúng có *chín mươi tám phần trăm*, điểm còn thua cả con gà, |
+      nhưng mà quả trứng thối vừa lăn tới là nó *tóm được ngay*!
+  - id: ending
+    beat: takeaway
+    visual: "A showroom: two shiny closed machines, 'DÒ LỪA ĐẢO' and 'TÌM BỆNH HIẾM', lamps blinking green; the boss brags 'ĐÚNG 99,9%!'; the lids spring open and a hen snores in each"
+    shots:
+      - type: hen-inside
+        fraud_at: "lừa đảo"
+        ill_at: "bệnh hiếm"
+        brag_at: "ai khoe"
+        ask_at: "có con gà nào"
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "ai khoe"
+      - mood: laugh
+        at: "có con gà nào"
+    hold: 1
+    narration: >-
+      Máy dò lừa đảo hay máy tìm bệnh hiếm cũng y như vậy, | vì thứ mà chúng đi tìm cũng *hiếm như quả trứng thối* kia. |
+      Nên lần tới có ai khoe cái máy của họ đúng chín mươi chín phẩy chín phần trăm, |
+      thì bạn cứ hỏi nhỏ: [0.3] *có con gà nào đang ngủ trong đó không*?
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Để không bị mấy con số đẹp *ru ngủ*, | thì bạn bấm *theo dõi Sigma* liền nha!
