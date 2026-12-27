@@ -21,6 +21,7 @@ import { Memory, Past, Streaks } from "./Coins";
 import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
+import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -562,6 +563,24 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Siren shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "night-market":
       return <NightMarket shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-relief":
+      return <CandyRelief shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-bag":
+      return <CandyBag shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-factory":
+      return <CandyFactory shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-buyers":
+      return <CandyBuyers shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-test":
+      return <CandyTest shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-belief":
+      return <CandyBelief shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-germ":
+      return <CandyGerm shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-ring":
+      return <CandyRing shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "candy-pay":
+      return <CandyPay shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "stall":
       return <Stall shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "fleet":

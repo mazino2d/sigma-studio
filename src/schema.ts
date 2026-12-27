@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -892,6 +892,100 @@ export const shotSchema = z.discriminatedUnion("type", [
     thief_at: cue,
     fraud_at: cue,
     ask_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A headache in the office (src/scenes/Candy.tsx): Bình hands Dũng a small
+    // white pill at give_at, the pain is gone at relief_at, and at candy_at it turns out
+    // to be a milk candy.
+    type: z.literal("candy-relief"),
+    give_at: cue,
+    relief_at: cue,
+    candy_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Inside Bình's bag (src/scenes/Candy.tsx): her hand hovers over the medicine
+    // and takes the candy at slip_at; Dũng praises it at the end of the shot.
+    type: z.literal("candy-bag"),
+    slip_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An's idea (src/scenes/Candy.tsx): from box_at candies roll in on a belt and
+    // golden boxes roll out, named at label_at, priced at price_at.
+    type: z.literal("candy-factory"),
+    box_at: cue,
+    label_at: cue,
+    price_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An's stall (src/scenes/Candy.tsx): `total` people take a candy at buy_at,
+    // `better` of them turn green at better_at; the boss runs in with a billion at boss_at.
+    type: z.literal("candy-buyers"),
+    total: z.number().int().min(20).max(100),
+    better: z.number().int().min(0).max(100),
+    buy_at: cue,
+    better_at: cue,
+    boss_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Bình stops the deal, then tests the candy (src/scenes/Candy.tsx): a hundred
+    // people on An's candy, a hundred on plain candy from plain_at, told it is the miracle
+    // cure at told_at; `better` of them feel better too at result_at; '=' at same_at.
+    type: z.literal("candy-test"),
+    better: z.number().int().min(0).max(100),
+    plain_at: cue,
+    told_at: cue,
+    result_at: cue,
+    same_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Two ways a headache goes (src/scenes/Candy.tsx): believing you took a
+    // medicine (belief_at), or time (time_at), a pain gauge sinking for each.
+    type: z.literal("candy-belief"),
+    belief_at: cue,
+    time_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The placebo effect (src/scenes/Candy.tsx), named at name_at; from germ_at
+    // candies bounce off a grinning germ: it does not cure.
+    type: z.literal("candy-germ"),
+    name_at: cue,
+    germ_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A boxing match, a new drug against a candy (src/scenes/Candy.tsx): blows from
+    // fight_at, the scores run up to `drug` and `candy` at score_at, a knock-out at win_at.
+    type: z.literal("candy-ring"),
+    drug: z.number().int().min(0).max(100),
+    candy: z.number().int().min(0).max(100),
+    fight_at: cue,
+    score_at: cue,
+    win_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The boss pays An (src/scenes/Candy.tsx): the suitcase lands at pay_at, bursts
+    // with candy at open_at, and he makes his joke at joke_at.
+    type: z.literal("candy-pay"),
+    pay_at: cue,
+    open_at: cue,
+    joke_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

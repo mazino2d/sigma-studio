@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -583,11 +583,29 @@ const Thief = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief };
+// A wrapped candy springs up in front of a sunburst.
+const CandyIcon = ({ t }: { t: number }) => {
+  const p = useWin(t);
+  return (
+    <>
+      <g transform={`translate(50 50) rotate(${t * 0.5})`}>
+        {Array.from({ length: 10 }, (_, i) => <path key={i} d="M0 0 L-9 -80 L9 -80 Z" transform={`rotate(${i * 36})`} fill={colors.main} />)}
+      </g>
+      <g transform={`translate(50 50) rotate(${-18 + Math.sin(t * 0.12) * 6}) scale(${1.35 * p})`} stroke={ink} strokeWidth="2.8" strokeLinejoin="round">
+        <path d="M-15 0 L-31 -13 L-27 0 L-31 13 Z M15 0 L31 -13 L27 0 L31 13 Z" fill="#F9A8D4" />
+        <rect x="-19" y="-14" width="38" height="28" rx="13" fill="#fff" />
+        <path d="M-7 -13 L-12 13 M5 -14 L0 14 M15 -11 L11 12" stroke="#F9A8D4" strokeWidth="5" />
+        <rect x="-19" y="-14" width="38" height="28" rx="13" fill="none" />
+      </g>
+    </>
+  );
+};
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

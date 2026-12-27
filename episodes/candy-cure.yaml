@@ -1,0 +1,185 @@
+id: candy-cure
+title: "Uống nhầm viên kẹo mà hết đau đầu?"
+category: causality
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://www.health.harvard.edu/newsletter_article/the-power-of-the-placebo-effect
+  - https://en.wikipedia.org/wiki/Placebo
+  - https://en.wikipedia.org/wiki/Placebo-controlled_study
+cover:
+  text: "Uống *viên kẹo* | mà hết | *đau đầu*?"
+  sub: "Rồi đem bán 500 nghìn!"
+  icon: candy
+  characters: [dung, binh, an, sep]
+music:
+  track: playful
+  drop: test
+# One invented story told straight through, with invented numbers:
+# - Bình hands Dũng a milk candy by mistake and his headache goes; An boxes the
+#   same candy as a "miracle cure" and sells it: 40 of 100 buyers feel better.
+# - Bình's test: 100 other people get plain candy and are told it is the miracle
+#   cure: 40 of 100 feel better too. 40 - 40 = 0, so the box adds nothing.
+# - Why: they believe it (the placebo effect), or the headache passes by itself.
+#   A placebo eases how you feel, such as pain; it does not cure (Harvard Health).
+# - The real drug's 70 of 100 against the candy's 40 is an example ("VÍ DỤ").
+# The shots are in src/scenes/Candy.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "An office: Dũng holds his throbbing head, lightning all round it; Bình hands him a small white pill, he swallows it and jumps for joy; then the wrapper flies up big: 'KẸO SỮA'"
+    shots:
+      - type: candy-relief
+        give_at: "uống một viên thuốc"
+        relief_at: "hết đau liền"
+        candy_at: "viên kẹo"
+    mascot:
+      - mood: worried
+      - mood: happy
+        at: "hết đau liền"
+      - mood: surprised
+        at: "viên kẹo"
+    hold: 0.5
+    narration: >-
+      Dũng đang đau đầu *như búa bổ*, | uống một viên thuốc chị Bình đưa cho thì *hết đau liền*, |
+      mà ai ngờ… [0.3] đó chỉ là một *viên kẹo*!
+  - id: situation
+    beat: situation
+    visual: "Inside Bình's bag, a medicine box and a bag of candy side by side; her hand goes for the medicine, slips and takes the candy; then An, eyes shining, runs a conveyor belt: candies roll in, golden boxes 'THẦN DƯỢC' roll out, a 500K tag on each"
+    shots:
+      - type: candy-bag
+        slip_at: "lấy nhầm"
+      - type: candy-factory
+        at: "An đứng kế bên"
+        box_at: "bỏ vô hộp"
+        label_at: "thần dược"
+        price_at: "năm trăm nghìn"
+    mascot:
+      - mood: neutral
+      - mood: laugh
+        at: "lấy nhầm"
+      - mood: curious
+        at: "An đứng kế bên"
+    hold: 0.3
+    narration: >-
+      Chuyện là chị Bình thò tay vô túi lấy thuốc, mà *lấy nhầm viên kẹo sữa*, | vậy mà Dũng uống xong vẫn khen thuốc gì hay ghê! |
+      An đứng kế bên thấy vậy thì sáng mắt lên, | đem kẹo đó *bỏ vô hộp*, dán lên hai chữ *thần dược*, | rồi bán *năm trăm nghìn* một viên.
+  - id: sale
+    beat: situation
+    visual: "A hundred buyers with aching heads, each gets a candy; forty turn green and cheer; the boss runs in with a suitcase of a billion; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: candy-buyers
+        total: 100
+        better: 40
+        buy_at: "một trăm người"
+        better_at: "bốn mươi người"
+        boss_at: "xách một tỷ"
+      - type: countdown
+        at: "Nếu là bạn"
+        question: "Một tỷ này…"
+        options: ["Mua!", "Khoan!"]
+        seconds: 3
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "bốn mươi người"
+      - mood: curious
+        at: "Nếu là bạn"
+    hold: 2
+    narration: >-
+      Vậy mà *một trăm người* đau đầu mua về uống, | thì có tới *bốn mươi người* đỡ đau thật! |
+      Sếp nghe xong mê quá, *xách một tỷ* chạy tới đòi mua lại công thức. |
+      [0.3] Nếu là bạn, bạn có mua không?
+  - id: test
+    beat: trap
+    visual: "Bình steps between them with a bowl of plain candy; two crowds of a hundred side by side, 'KẸO CỦA AN' in golden boxes with its forty, 'KẸO THƯỜNG' filling up one by one until it reaches forty too; a big '=' slams down between them"
+    shots:
+      - type: candy-test
+        better: 40
+        plain_at: "kẹo thường"
+        told_at: "cũng nói"
+        result_at: "bốn mươi người"
+        same_at: "y chang"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "bốn mươi người"
+        big: true
+    sfx:
+      - sound: riser
+        at: "bốn mươi người"
+    hold: 0.8
+    narration: >-
+      May mà chị Bình kịp cản lại, | chị lấy *kẹo thường* ngoài tiệm, đưa cho một trăm người đau đầu khác, | mà cũng nói với họ đó là *thần dược*. |
+      Và kết quả là… [0.4] cũng *bốn mươi người* đỡ đau, *y chang*!
+  - id: why
+    beat: concept
+    visual: "Dũng with a candy and a thought bubble 'MÌNH UỐNG THUỐC RỒI!', the pain gauge sinks; then a clock spins and a second gauge sinks with no candy at all; 'HIỆU ỨNG PLACEBO' is named; a grinning germ sits on, untouched by the candies that bounce off it"
+    shots:
+      - type: candy-belief
+        belief_at: "họ tin"
+        time_at: "tự nó hết"
+      - type: candy-germ
+        at: "Chuyện tin"
+        name_at: "hiệu ứng placebo"
+        germ_at: "không chữa"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "họ tin"
+      - mood: worried
+        at: "không chữa"
+    hold: 0.6
+    narration: >-
+      Hoá ra người ta đỡ đau đâu phải nhờ viên kẹo, | mà vì *họ tin* là mình vừa uống thuốc, | hoặc vì cơn đau *tự nó hết*. |
+      Chuyện tin vậy thôi mà thấy đỡ thật, người ta gọi là *hiệu ứng placebo*, |
+      nhưng mà nó chỉ làm bạn dễ chịu hơn, chứ *không chữa* được bệnh.
+  - id: ring
+    beat: concept
+    visual: "A boxing ring: a real pill and a candy in gloves; the scoreboard runs up, 70 better against 40; the pill knocks the candy out and gets the belt"
+    shots:
+      - type: candy-ring
+        drug: 70
+        candy: 40
+        fight_at: "đấu với"
+        score_at: "nhiều người hơn"
+        win_at: "thuốc thật"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "nhiều người hơn"
+    hold: 0.6
+    narration: >-
+      Vậy nên một loại thuốc mới muốn được tin, thì phải *đấu với* một viên thuốc giả giống như viên kẹo này, |
+      và phải giúp được *nhiều người hơn* hẳn, | thì mới được coi là *thuốc thật*.
+  - id: payback
+    beat: takeaway
+    visual: "The boss hands An the suitcase '1 TỶ'; An hugs it, opens it, and candies burst out and bury him; the boss pats him: 'CỨ TIN LÀ TIỀN ĐI!'"
+    shots:
+      - type: candy-pay
+        pay_at: "một tỷ"
+        open_at: "bằng kẹo"
+        joke_at: "cứ tin"
+    mascot:
+      - mood: neutral
+      - mood: laugh
+        at: "bằng kẹo"
+    hold: 0.9
+    narration: >-
+      Còn Sếp thì vẫn trả cho An đủ *một tỷ*, | mà là một tỷ… [0.4] *bằng kẹo*! |
+      Sếp nói, [0.3] cậu *cứ tin* đó là tiền đi, | rồi sẽ thấy mình giàu liền!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Muốn khỏi mua kẹo với *giá thần dược*, | thì bạn nhớ *theo dõi Sigma* nha!
