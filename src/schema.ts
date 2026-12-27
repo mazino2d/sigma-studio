@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "magic-tree"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -896,117 +896,96 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
-    // A blindfolded boy hugs a tree in a garden (src/scenes/Mesmer.tsx): he topples
-    // over at faint_at, imagines its magic at magic_at, and at wrong_at the view swings to
-    // the tree that really was charmed, its magician waving.
-    type: z.literal("tree-hug"),
-    faint_at: cue,
-    magic_at: cue,
-    wrong_at: cue,
+    // A headache in the office (src/scenes/Candy.tsx): Bình hands Dũng a small
+    // white pill at give_at, the pain is gone at relief_at, and at candy_at it turns out
+    // to be a milk candy.
+    type: z.literal("candy-relief"),
+    give_at: cue,
+    relief_at: cue,
+    candy_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
   z.object({
-    // Mesmer's salon (src/scenes/Mesmer.tsx): waves leave his wand at power_at, patients
-    // take the tub's iron rods at rods_at; one shakes at shake_at, one roars with laughter
-    // at laugh_at, and all praise him at praise_at.
-    type: z.literal("magic-tub"),
-    power_at: cue,
-    rods_at: cue,
-    shake_at: cue,
-    laugh_at: cue,
-    praise_at: cue,
+    // Inside Bình's bag (src/scenes/Candy.tsx): her hand hovers over the medicine
+    // and takes the candy at slip_at; Dũng praises it at the end of the shot.
+    type: z.literal("candy-bag"),
+    slip_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
   z.object({
-    // The king on his throne (src/scenes/Mesmer.tsx): an order to investigate unrolls at
-    // order_at; Franklin marches in with his kite and the commission at franklin_at.
-    type: z.literal("royal-order"),
-    order_at: cue,
-    franklin_at: cue,
+    // An's idea (src/scenes/Candy.tsx): from box_at candies roll in on a belt and
+    // golden boxes roll out, named at label_at, priced at price_at.
+    type: z.literal("candy-factory"),
+    box_at: cue,
+    label_at: cue,
+    price_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
   z.object({
-    // The blindfold test (src/scenes/Mesmer.tsx), followed by the camera: one tree is
-    // charmed at charge_at; the boy sets off at blind_at, sweats at tree 1 (one_at), gets
-    // dizzy at tree 2 (two_at), reaches tree 4 at four_at and drops at faint_at; at far_at
-    // the view pulls back to the charmed tree, 8 metres away (gap_at).
-    type: z.literal("orchard"),
-    charge_at: cue,
-    blind_at: cue,
-    one_at: cue,
-    two_at: cue,
-    four_at: cue,
-    faint_at: cue,
-    far_at: cue,
-    gap_at: cue,
+    // An's stall (src/scenes/Candy.tsx): `total` people take a candy at buy_at,
+    // `better` of them turn green at better_at; the boss runs in with a billion at boss_at.
+    type: z.literal("candy-buyers"),
+    total: z.number().int().min(20).max(100),
+    better: z.number().int().min(0).max(100),
+    buy_at: cue,
+    better_at: cue,
+    boss_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
   z.object({
-    // The lady and the cups (src/scenes/Mesmer.tsx): cups of plain water slide in from
-    // plain_at; at the fourth she shakes (crisis_at); the charmed cup sneaks in at
-    // sneak_at, she drinks it at drink_at and feels wonderful at fine_at.
-    type: z.literal("magic-cups"),
+    // Bình stops the deal, then tests the candy (src/scenes/Candy.tsx): a hundred
+    // people on An's candy, a hundred on plain candy from plain_at, told it is the miracle
+    // cure at told_at; `better` of them feel better too at result_at; '=' at same_at.
+    type: z.literal("candy-test"),
+    better: z.number().int().min(0).max(100),
     plain_at: cue,
-    crisis_at: cue,
-    sneak_at: cue,
-    drink_at: cue,
-    fine_at: cue,
-    weight: z.number().positive().default(1),
-    at: cue,
-  }),
-  z.object({
-    // Inside a head (src/scenes/Mesmer.tsx): a tiny Mesmer pumps a dead lever at magic_at;
-    // at belief_at the big bulb "NIỀM TIN" lights up and turns every gear.
-    type: z.literal("belief-head"),
-    magic_at: cue,
-    belief_at: cue,
-    weight: z.number().positive().default(1),
-    at: cue,
-  }),
-  z.object({
-    // Sugar pressed into a pill (src/scenes/Mesmer.tsx): named at name_at, stamped at
-    // sugar_at, swallowed so that the pain fades at ease_at; at leg_at it bounces off a
-    // broken leg, still broken.
-    type: z.literal("sugar-pill"),
-    name_at: cue,
-    sugar_at: cue,
-    ease_at: cue,
-    leg_at: cue,
-    weight: z.number().positive().default(1),
-    at: cue,
-  }),
-  z.object({
-    // Two wards of a hundred patients (src/scenes/Mesmer.tsx): pills rain at pills_at, the
-    // labels hide at same_at; `drug` of them feel better at drug_at, `sugar` at sugar_at;
-    // at gap_at the shared part fades and the difference glows: the drug's own work;
-    // name_at names the sugar ward the control group.
-    type: z.literal("two-wards"),
-    drug: z.number().int().min(0).max(100),
-    sugar: z.number().int().min(0).max(100),
-    pills_at: cue,
+    told_at: cue,
+    result_at: cue,
     same_at: cue,
-    drug_at: cue,
-    sugar_at: cue,
-    gap_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Two ways a headache goes (src/scenes/Candy.tsx): believing you took a
+    // medicine (belief_at), or time (time_at), a pain gauge sinking for each.
+    type: z.literal("candy-belief"),
+    belief_at: cue,
+    time_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The placebo effect (src/scenes/Candy.tsx), named at name_at; from germ_at
+    // candies bounce off a grinning germ: it does not cure.
+    type: z.literal("candy-germ"),
     name_at: cue,
+    germ_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
   z.object({
-    // A night coach leaves Paris (src/scenes/Mesmer.tsx), the magic tub strapped on its roof.
-    type: z.literal("farewell"),
+    // A boxing match, a new drug against a candy (src/scenes/Candy.tsx): blows from
+    // fight_at, the scores run up to `drug` and `candy` at score_at, a knock-out at win_at.
+    type: z.literal("candy-ring"),
+    drug: z.number().int().min(0).max(100),
+    candy: z.number().int().min(0).max(100),
+    fight_at: cue,
+    score_at: cue,
+    win_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
   z.object({
-    // A garden full of blindfolded people, each hugging a tree, one tree charmed
-    // (src/scenes/Mesmer.tsx); at wrong_at the others are named: the control group.
-    type: z.literal("hug-crowd"),
-    wrong_at: cue,
+    // The boss pays An (src/scenes/Candy.tsx): the suitcase lands at pay_at, bursts
+    // with candy at open_at, and he makes his joke at joke_at.
+    type: z.literal("candy-pay"),
+    pay_at: cue,
+    open_at: cue,
+    joke_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
