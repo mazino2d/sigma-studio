@@ -21,6 +21,7 @@ import { Memory, Past, Streaks } from "./Coins";
 import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
+import { BeliefHead, Farewell, HugCrowd, MagicCups, MagicTub, Orchard, RoyalOrder, SugarPill, TreeHug, TwoWards } from "./Mesmer";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -562,6 +563,26 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <Siren shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "night-market":
       return <NightMarket shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "tree-hug":
+      return <TreeHug shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "magic-tub":
+      return <MagicTub shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "royal-order":
+      return <RoyalOrder shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "orchard":
+      return <Orchard shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "magic-cups":
+      return <MagicCups shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "belief-head":
+      return <BeliefHead shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "sugar-pill":
+      return <SugarPill shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "two-wards":
+      return <TwoWards shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "farewell":
+      return <Farewell shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "hug-crowd":
+      return <HugCrowd shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "stall":
       return <Stall shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "fleet":

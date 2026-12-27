@@ -1,0 +1,224 @@
+id: wrong-tree
+title: "Ôm nhầm cây mà vẫn ngất xỉu?"
+category: causality
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://founders.archives.gov/documents/Franklin/01-42-02-0304
+  - https://publicdomainreview.org/essay/mesmerising-science-the-franklin-commission-and-the-modern-clinical-trial
+  - https://www.gutenberg.org/ebooks/78413
+  - https://www.encyclopedia.com/people/medicine/medicine-biographies/friedrich-anton-mesmer
+  - https://www.health.harvard.edu/newsletter_article/the-power-of-the-placebo-effect
+cover:
+  text: "Ôm *nhầm cây* | mà vẫn | *ngất xỉu*?"
+  sub: "Chuyện có thật ở Paris, 1784"
+  icon: magic-tree
+music:
+  track: story
+  drop: cups
+# A real case: the French royal commission on animal magnetism, 1784, chaired by
+# Benjamin Franklin. Mesmer would not take part; his pupil Deslon did the
+# magnetising, so the script says "học trò của thầy".
+# - The boy, about twelve, blindfolded, at Franklin's house in Passy: sweating
+#   at the first tree, dizzy at the second, worse at the third, unconscious at
+#   the fourth, which was about 24 feet (7.8 m) from the one magnetised tree.
+#   The order of the trees along the path is simplified in the drawing.
+# - The lady ("dame P."), at Lavoisier's: a crisis at the fourth plain cup; then
+#   she asked for a drink, was handed the magnetised cup, drank calmly and said
+#   she felt much better.
+# - The commission put both down to imagination. A placebo eases symptoms the
+#   brain modulates, such as pain; it does not cure (Harvard Health).
+# The trial's numbers are an invented example ("Ví dụ"): 60 of 100 better on the
+# drug, 40 of 100 on the sugar pill (belief, or the illness passing by itself),
+# so 60 - 40 = 20 are the drug's own doing.
+# The shots are in src/scenes/Mesmer.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A garden: a blindfolded boy hugs a big tree, sparks fly, he topples over; then the view swings right, to another tree glowing under a sign 'CÂY CÓ PHÉP', its magician waving: 'ĐÂY MÀ!'"
+    shots:
+      - type: tree-hug
+        faint_at: "ngất xỉu"
+        magic_at: "phép chữa bệnh"
+        wrong_at: "ôm nhầm cây"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "ngất xỉu"
+      - mood: laugh
+        at: "ôm nhầm cây"
+    hold: 0.5
+    narration: >-
+      Hơn hai trăm năm trước, có một cậu bé bị bịt mắt, ôm một cái cây rồi *ngất xỉu*, |
+      vì cậu tin cái cây đó có *phép chữa bệnh*, |
+      mà khổ nỗi… [0.3] người ta dắt cậu *ôm nhầm cây*!
+  - id: situation
+    beat: situation
+    visual: "A candlelit Paris salon: Mesmer in a purple robe waves his wand over a round wooden tub, patients hold its iron rods; one shakes, one roars with laughter, then hearts and praise; next, the king on his throne unrolls an order to investigate and Franklin marches in with his kite"
+    shots:
+      - type: magic-tub
+        power_at: "từ lực"
+        rods_at: "nắm mấy thanh sắt"
+        shake_at: "run bần bật"
+        laugh_at: "cười sằng sặc"
+        praise_at: "khoẻ hẳn ra"
+      - type: royal-order
+        at: "Thầy nổi tiếng"
+        order_at: "lập hẳn một hội đồng"
+        franklin_at: "nhà bác học"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "run bần bật"
+      - mood: curious
+        at: "nhà vua"
+    hold: 0.4
+    narration: >-
+      Chuyện là hồi đó, ở Paris có *thầy Mesmer* tự nhận mình có *từ lực chữa bách bệnh*. |
+      Bệnh nhân ngồi quanh cái thùng gỗ của thầy, nắm mấy thanh sắt, |
+      rồi người thì *run bần bật*, người thì *cười sằng sặc*, | mà xong xuôi thì nhiều người khen là khoẻ hẳn ra! |
+      Thầy nổi tiếng tới mức *nhà vua* phải lập hẳn một hội đồng để điều tra, | trong đó có nhà bác học *Franklin*.
+  - id: trees
+    beat: trap
+    visual: "Franklin's garden, followed by the camera: the pupil zaps one tree until it glows; the blindfolded boy is led along the path, hugs tree 1 and sweats, tree 2 and his head spins, tree 3, then drops at tree 4; the view pulls back to show the glowing tree still waiting eight metres away"
+    shots:
+      - type: orchard
+        charge_at: "truyền phép"
+        blind_at: "cậu bé"
+        one_at: "cây thứ nhất"
+        two_at: "cây thứ hai"
+        four_at: "cây thứ tư"
+        faint_at: "ngã lăn ra xỉu"
+        far_at: "cái cây có phép"
+        gap_at: "gần tám mét"
+    mascot:
+      - mood: curious
+      - mood: worried
+        at: "toát mồ hôi"
+      - mood: surprised
+        at: "ngã lăn ra xỉu"
+        big: true
+    sfx:
+      - sound: riser
+        at: "ngã lăn ra xỉu"
+    hold: 0.7
+    narration: >-
+      Trong vườn nhà Franklin, học trò của thầy truyền phép vào *đúng một cái cây*, |
+      còn cậu bé thì bị bịt mắt, được dắt đi ôm hết cây này tới cây khác. |
+      Ôm cây thứ nhất thì cậu *toát mồ hôi*, | ôm cây thứ hai thì cậu *chóng mặt*, |
+      rồi tới cây thứ tư… [0.4] cậu *ngã lăn ra xỉu*, |
+      trong khi cái cây có phép vẫn đứng chờ cách đó *gần tám mét*!
+  - id: cups
+    beat: trap
+    visual: "A laboratory salon: cups of plain water slide up to a lady with towering hair; at the fourth she shakes all over and the cup flies; then a glowing cup sneaks onto the table, she drinks it to the last drop and beams"
+    shots:
+      - type: magic-cups
+        plain_at: "chén nước lã"
+        crisis_at: "chén thứ tư"
+        sneak_at: "lén đưa"
+        drink_at: "uống ngon lành"
+        fine_at: "khoẻ hẳn ra"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "co giật"
+      - mood: curious
+        at: "lén đưa"
+      - mood: laugh
+        at: "khoẻ hẳn ra"
+        big: true
+    hold: 0.7
+    narration: >-
+      Chưa hết đâu, người ta còn mời một quý cô mấy *chén nước lã* mà cô cứ tưởng là có phép, |
+      tới chén thứ tư thì cô *lên cơn co giật*. |
+      Rồi cô xin miếng nước uống cho lại sức, | người ta mới lén đưa cho cô đúng cái *chén đã truyền phép*… |
+      [0.4] cô uống ngon lành, | còn khen là khoẻ hẳn ra!
+  - id: why
+    beat: concept
+    visual: "A giant head in cross-section: a tiny Mesmer pushes a dead lever inside, while a big glowing bulb 'NIỀM TIN' does the work; then a press stamps sugar into a pill, a patient swallows it and the lightning over his head fades, 'HIỆU ỨNG PLACEBO'; the pill bounces on his broken leg and nothing happens"
+    shots:
+      - type: belief-head
+        magic_at: "phép của thầy"
+        belief_at: "niềm tin"
+      - type: sugar-pill
+        at: "Bây giờ"
+        name_at: "hiệu ứng placebo"
+        sugar_at: "toàn bằng đường"
+        ease_at: "thấy bớt đau"
+        leg_at: "cái chân gãy"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "niềm tin"
+      - mood: happy
+        at: "thấy bớt đau"
+      - mood: laugh
+        at: "cái chân gãy"
+    hold: 0.7
+    narration: >-
+      [ừm] Vậy là hội đồng kết luận, | thứ làm họ lên cơn, rồi làm họ thấy khoẻ, đều không phải là phép của thầy, | mà là *niềm tin* ở trong đầu họ. |
+      Bây giờ người ta gọi chuyện này là *hiệu ứng placebo*: |
+      một viên thuốc làm toàn bằng đường, mà nhiều người uống vô vẫn *thấy bớt đau*, |
+      [0.3] dù nó đâu có làm lành được *cái chân gãy*.
+  - id: trial
+    beat: concept
+    visual: "Two hospital wards of a hundred beds; identical pills rain on both; sixty patients on the drug's side sit up green, forty on the sugar side; the forty fade on both sides and the twenty left glow gold: the drug's own work; a sign 'NHÓM ĐỐI CHỨNG' drops on the sugar ward"
+    shots:
+      - type: two-wards
+        drug: 60
+        sugar: 40
+        pills_at: "một trăm người uống thuốc thật"
+        same_at: "không ai biết"
+        drug_at: "sáu mươi người"
+        sugar_at: "bốn mươi người"
+        gap_at: "hai mươi người"
+        name_at: "nhóm đối chứng"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "sáu mươi người"
+      - mood: surprised
+        at: "bốn mươi người"
+      - mood: aha
+        at: "hai mươi người"
+    hold: 0.7
+    narration: >-
+      Vậy nên thuốc mới muốn được tin thì phải *so tài với viên đường*: |
+      ví dụ, một trăm người uống thuốc thật, một trăm người uống viên đường giống y chang, | mà không ai biết mình uống loại nào. |
+      Bên thuốc có *sáu mươi người* thấy đỡ, nghe cũng oai đó, |
+      nhưng bên viên đường cũng có *bốn mươi người* thấy đỡ rồi, vì họ tin, hoặc vì bệnh tự hết, |
+      nên công thật sự của thuốc chỉ là *hai mươi người* chênh ra thôi. |
+      Bên uống viên đường đó được gọi là *nhóm đối chứng*.
+  - id: ending
+    beat: takeaway
+    visual: "Night, the road out of Paris: a carriage bounces away with the tub strapped on its roof and Mesmer sulking at the window; then the garden by day, a whole crowd of blindfolded people each hugging a tree, only one tree glowing, and a sign 'AI ÔM NHẦM CÂY?'"
+    shots:
+      - type: farewell
+      - type: hug-crowd
+        at: "bài học"
+        wrong_at: "ôm nhầm cây"
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "muốn biết"
+      - mood: aha
+        at: "ôm nhầm cây"
+    hold: 0.8
+    narration: >-
+      Còn thầy Mesmer thì ít lâu sau cũng lặng lẽ *rời khỏi Paris*, | nhưng bài học thì ở lại tới bây giờ: |
+      muốn biết một thứ có hiệu nghiệm thật hay không, | [0.3] thì phải có người *ôm nhầm cây*!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Muốn khỏi bị ai *bịt mắt dắt đi* giữa một rừng quảng cáo, | thì bạn nhớ *theo dõi Sigma* nha!

@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "magic-tree"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -892,6 +892,121 @@ export const shotSchema = z.discriminatedUnion("type", [
     thief_at: cue,
     fraud_at: cue,
     ask_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A blindfolded boy hugs a tree in a garden (src/scenes/Mesmer.tsx): he topples
+    // over at faint_at, imagines its magic at magic_at, and at wrong_at the view swings to
+    // the tree that really was charmed, its magician waving.
+    type: z.literal("tree-hug"),
+    faint_at: cue,
+    magic_at: cue,
+    wrong_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Mesmer's salon (src/scenes/Mesmer.tsx): waves leave his wand at power_at, patients
+    // take the tub's iron rods at rods_at; one shakes at shake_at, one roars with laughter
+    // at laugh_at, and all praise him at praise_at.
+    type: z.literal("magic-tub"),
+    power_at: cue,
+    rods_at: cue,
+    shake_at: cue,
+    laugh_at: cue,
+    praise_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The king on his throne (src/scenes/Mesmer.tsx): an order to investigate unrolls at
+    // order_at; Franklin marches in with his kite and the commission at franklin_at.
+    type: z.literal("royal-order"),
+    order_at: cue,
+    franklin_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The blindfold test (src/scenes/Mesmer.tsx), followed by the camera: one tree is
+    // charmed at charge_at; the boy sets off at blind_at, sweats at tree 1 (one_at), gets
+    // dizzy at tree 2 (two_at), reaches tree 4 at four_at and drops at faint_at; at far_at
+    // the view pulls back to the charmed tree, 8 metres away (gap_at).
+    type: z.literal("orchard"),
+    charge_at: cue,
+    blind_at: cue,
+    one_at: cue,
+    two_at: cue,
+    four_at: cue,
+    faint_at: cue,
+    far_at: cue,
+    gap_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The lady and the cups (src/scenes/Mesmer.tsx): cups of plain water slide in from
+    // plain_at; at the fourth she shakes (crisis_at); the charmed cup sneaks in at
+    // sneak_at, she drinks it at drink_at and feels wonderful at fine_at.
+    type: z.literal("magic-cups"),
+    plain_at: cue,
+    crisis_at: cue,
+    sneak_at: cue,
+    drink_at: cue,
+    fine_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Inside a head (src/scenes/Mesmer.tsx): a tiny Mesmer pumps a dead lever at magic_at;
+    // at belief_at the big bulb "NIỀM TIN" lights up and turns every gear.
+    type: z.literal("belief-head"),
+    magic_at: cue,
+    belief_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Sugar pressed into a pill (src/scenes/Mesmer.tsx): named at name_at, stamped at
+    // sugar_at, swallowed so that the pain fades at ease_at; at leg_at it bounces off a
+    // broken leg, still broken.
+    type: z.literal("sugar-pill"),
+    name_at: cue,
+    sugar_at: cue,
+    ease_at: cue,
+    leg_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Two wards of a hundred patients (src/scenes/Mesmer.tsx): pills rain at pills_at, the
+    // labels hide at same_at; `drug` of them feel better at drug_at, `sugar` at sugar_at;
+    // at gap_at the shared part fades and the difference glows: the drug's own work;
+    // name_at names the sugar ward the control group.
+    type: z.literal("two-wards"),
+    drug: z.number().int().min(0).max(100),
+    sugar: z.number().int().min(0).max(100),
+    pills_at: cue,
+    same_at: cue,
+    drug_at: cue,
+    sugar_at: cue,
+    gap_at: cue,
+    name_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A night coach leaves Paris (src/scenes/Mesmer.tsx), the magic tub strapped on its roof.
+    type: z.literal("farewell"),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A garden full of blindfolded people, each hugging a tree, one tree charmed
+    // (src/scenes/Mesmer.tsx); at wrong_at the others are named: the control group.
+    type: z.literal("hug-crowd"),
+    wrong_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "magic-tree";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -583,11 +583,36 @@ const Thief = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief };
+// A charmed tree, glowing, and a blindfolded boy hugging it.
+const MagicTree = ({ t }: { t: number }) => {
+  const p = useWin(t);
+  return (
+    <g stroke={ink} strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
+      <circle cx="58" cy="38" r={44 + Math.sin(t * 0.12) * 3} fill={colors.main} opacity="0.7" stroke="none" />
+      <rect x="-5" y="88" width="110" height="20" fill="#86EFAC" />
+      <path d="M48 92 L51 54 H67 L70 92 Z" fill="#A16207" />
+      <path d="M30 56 Q14 46 26 32 Q26 12 46 14 Q58 2 72 14 Q92 14 90 34 Q100 50 84 57 Q56 66 30 56 Z" fill="#4ADE80" />
+      <g transform={`translate(0 ${(1 - p) * 40})`}>
+        <path d="M22 93 L25 70 Q34 64 43 70 L45 93 Z" fill={colors.orange} />
+        <circle cx="34" cy="57" r="13" fill="#FCD9B8" />
+        <path d="M21 55 Q20 42 34 42 Q48 42 47 55 Z" fill="#7C2D12" />
+        <rect x="20" y="52" width="28" height="8" rx="2" fill="#EF4444" />
+        <path d="M29 65 Q34 68 39 65" fill="none" strokeWidth="2.4" />
+        <path d="M40 76 Q54 70 66 75" fill="none" strokeWidth="10" />
+        <path d="M40 76 Q54 70 66 75" fill="none" stroke={colors.orange} strokeWidth="5" />
+      </g>
+      {[[14, 18], [88, 74], [90, 8]].map(([x, y], i) => (
+        <path key={i} transform={`translate(${x} ${y}) scale(${1 + 0.25 * Math.sin(t * 0.2 + i * 2)})`} d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#fff" strokeWidth="2" />
+      ))}
+    </g>
+  );
+};
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, "magic-tree": MagicTree };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, "magic-tree": "#C4B5FD",
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.
