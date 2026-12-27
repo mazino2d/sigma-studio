@@ -402,7 +402,7 @@ export const RoyalOrder = ({ shot, unit, cue }: Props<"royal-order">) => {
           <rect x={34} y={250} width={18} height={50} rx={5} fill={gold} stroke={ink} strokeWidth={2.6} />
           <rect x={142} y={250} width={18} height={50} rx={5} fill={gold} stroke={ink} strokeWidth={2.6} />
           {/* gossip about Mesmer, before the order */}
-          {frame < orderAt && [0, 1, 2].map((i) => <Speech key={i} x={[236, 316, 258][i]!} y={[112, 176, 238][i]! + Math.sin(frame * 0.12 + i) * 3} w={[128, 132, 150][i]!} lines={[["MESMER!", "MESMER!!", "THẦY MESMER!"][i]!]} fill={[colors.white, colors.sky, "#FBCFE8"][i]!} scale={pop(4 + i * 9)} tail={-30} size={19} />)}
+          {frame < orderAt && [0, 1, 2].map((i) => <Speech key={i} x={[236, 316, 266][i]!} y={[112, 176, 238][i]! + Math.sin(frame * 0.12 + i) * 3} w={[128, 132, 176][i]!} lines={[["MESMER!", "MESMER!!", "THẦY MESMER!"][i]!]} fill={[colors.white, colors.sky, "#FBCFE8"][i]!} scale={pop(4 + i * 9)} tail={-30} size={19} />)}
           {/* the order */}
           {roll > 0 && (
             <g transform={`translate(${272 + 22 * walk} ${44 - walk * 8}) rotate(${Math.sin(frame * 0.09) * 1.4}) scale(${1 - 0.22 * walk})`} stroke={ink} strokeWidth={2.8} strokeLinejoin="round">
