@@ -230,7 +230,7 @@ export const ParrotLesson = ({ shot, unit, cue }: Props<"parrot-lesson">) => {
     <>
       <Stage unit={unit}>
         <Panel id="parrot-lesson" x={0} y={0} w={PW} h={PH} fill="#DBEAFE">
-          <Window frame={frame} x={122} y={24} />
+          <Window frame={frame} x={124} y={12} />
           <Floor y={276} />
           <Perch x={302} y={256} floor={328} w={104} />
           <Person x={92} y={330} s={2.75} look="an" mood="glad" raise={now && frame < now.say ? 0.55 : 0.22} />
@@ -252,7 +252,7 @@ export const ParrotLesson = ({ shot, unit, cue }: Props<"parrot-lesson">) => {
             return <Sum key={i} x={128 + t * 142} y={232 - Math.sin(t * Math.PI) * 74 - t * 60} text={known ? `${q} = ${a}` : q!} w={known ? 104 : 74} s={Math.sin(Math.min(1, t * 1.25) * Math.PI) * 0.98} tilt={Math.sin(frame * 0.1 + i) * 6} fill={known ? "#FEF08A" : colors.white} />;
           })}
           <Parrot x={302} y={254} s={1.75} flip frame={frame} squawk={squawk} />
-          <Sign x={96} y={146} w={166} h={44} text="KÈM ĐÁP ÁN" size={22} fill={gold} scale={reading ? pop(answersAt) : 0} />
+          <Sign x={92} y={128} w={160} h={42} text="KÈM ĐÁP ÁN" size={22} fill={gold} scale={reading ? pop(answersAt) : 0} />
           {now && <Speech x={98} y={166} w={168} lines={[now.q]} fill={colors.white} scale={pop(now.ask)} tail={-6} size={30} />}
           {now && frame >= now.say && <Speech x={300} y={88} w={104} lines={[now.a]} fill={green} scale={pop(now.say)} tail={-4} size={46} />}
           {rounds.map((r, i) => <Mark key={i} ok x={190 + i * 38} y={300} s={pop(r.say + 6) * 1.05} />)}

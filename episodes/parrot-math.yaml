@@ -53,17 +53,17 @@ scenes:
       - type: parrot-lesson
         answers_at: "kèm luôn đáp án"
         first_at: "hai cộng ba"
-        first_answer_at: "là năm"
+        first_answer_at: "năm"
         second_at: "bảy cộng một"
-        second_answer_at: "là tám"
+        second_answer_at: "tám"
     mascot:
       - mood: neutral
       - mood: happy
-        at: "là năm"
+        at: "năm"
     hold: 0.3
     narration: >-
-      Chuyện là ngày nào An cũng ngồi đọc cho con vẹt nghe một trăm bài toán đó, *kèm luôn đáp án*, |
-      riết rồi An vừa hỏi *hai cộng ba* thì nó la lên là năm, | hỏi *bảy cộng một* thì nó la lên là tám, không trật một câu nào!
+      Chuyện là ngày nào An cũng đọc đi đọc lại mấy bài toán đó cho con vẹt nghe, *kèm luôn đáp án*, |
+      riết rồi An vừa hỏi *hai cộng ba* là nó trả lời năm, | hỏi *bảy cộng một* là nó trả lời tám, | câu nào cũng trúng phóc!
   - id: bet
     beat: situation
     visual: "The street before An's house: the parrot wears a crown on An's shoulder, An's red scooter rolls in as the prize; Dũng walks up with his own score; two boards, VẸT 100/100 and DŨNG 80/100; then the question to the viewer with a 3-2-1 countdown"
