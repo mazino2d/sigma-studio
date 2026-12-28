@@ -1,0 +1,10 @@
+title: "Vẹt giải đúng 100 bài toán, sao đi thi được 0 điểm?"
+schedule: "2026-12-31 19:30"   # a day after candy-cure
+description: |-
+  Con vẹt nhà An giải đúng hết 100 bài toán, nên An đem luôn chiếc xe máy ra cá với Dũng. Vậy mà vô phòng thi, đề mới đổi có một con số là nó sai hết cả mười câu!
+  Đó là overfitting: máy học thuộc dữ liệu cũ nên gặp dữ liệu mới thì đoán bậy, y như học vẹt. Nhân vật và số liệu là hư cấu.
+keywords: [data science, machine learning, overfitting, học vẹt, AI]
+comments:
+  - text: "Lúc đầu bạn đoán ai thắng, con vẹt hay Dũng? 👇"
+  - at: +1d
+    text: "Đố thêm: một cái máy đúng 99% lúc luyện tập, đúng 60% với dữ liệu mới, còn cái kia đúng 85% và 83%. Bạn chọn cái nào? 😉"

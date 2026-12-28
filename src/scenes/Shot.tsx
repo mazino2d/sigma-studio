@@ -22,6 +22,7 @@ import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
+import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -581,6 +582,24 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <CandyRing shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "candy-pay":
       return <CandyPay shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-star":
+      return <ParrotStar shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-lesson":
+      return <ParrotLesson shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-bet":
+      return <ParrotBet shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-exam":
+      return <ParrotExam shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-ride":
+      return <ParrotRide shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-brain":
+      return <ParrotBrain shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-robot":
+      return <ParrotRobot shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-vault":
+      return <ParrotVault shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "parrot-walk":
+      return <ParrotWalk shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "stall":
       return <Stall shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "fleet":

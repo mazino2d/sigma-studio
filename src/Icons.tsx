@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -601,11 +601,27 @@ const CandyIcon = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon };
+// A green parrot squawking an answer, its crest bobbing.
+const ParrotIcon = ({ t }: { t: number }) => {
+  const open = Math.max(0, Math.sin(t * 0.35)) * 7;
+  return (
+    <g stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" transform={`rotate(${Math.sin(t * 0.12) * 4} 45 80)`}>
+      <path d="M12 104 Q10 66 40 64 Q70 66 70 104 Z" fill="#22C55E" />
+      <path d="M36 30 Q26 12 34 6 Q40 14 42 24 Q44 8 54 6 Q54 18 48 28 Z" fill="#EF4444" />
+      <circle cx="43" cy="48" r="25" fill="#22C55E" />
+      <circle cx="52" cy="46" r="12" fill="#fff" />
+      <circle cx="54" cy="46" r="5" fill={ink} stroke="none" />
+      <path d={`M62 ${60 + open} Q74 ${66 + open} 74 60 L62 57 Z`} fill="#C2410C" />
+      <path d="M63 34 Q88 36 82 64 Q74 58 62 58 Z" fill="#FB923C" />
+    </g>
+  );
+};
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

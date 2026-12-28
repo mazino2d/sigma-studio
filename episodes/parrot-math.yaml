@@ -1,0 +1,209 @@
+id: parrot-math
+title: "Vẹt giải đúng 100 bài toán, đi thi được 0 điểm?"
+category: ml
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+  - https://en.wikipedia.org/wiki/Overfitting
+  - https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets
+cover:
+  text: "Vẹt giải đúng | *100 bài toán*, | đi thi *0 điểm*?"
+  sub: "Mất luôn chiếc xe máy!"
+  icon: parrot
+  characters: [an, dung, binh]
+music:
+  track: playful
+  drop: exam
+# One invented story told straight through, with invented numbers:
+# - An reads the same 100 sums, answers included, to his parrot every day. Each
+#   starts with a different number (2 + 3, 7 + 1, 47 + 38...), so the parrot
+#   learns "hear '2 +', shout 5". On those same 100 it scores 100/100.
+# - Dũng adds for himself and slips now and then: 80/100.
+# - The exam changes one number in each question: 2 + 4 = 6 (it shouts 5),
+#   7 + 2 = 9 (it shouts 8). The parrot gets 0/10, Dũng 8/10: his practice and
+#   his exam agree (80 %), the parrot's do not (100 % against 0 %).
+# That gap between old and new data is overfitting; the fix is to keep a few
+# questions back and test on them. The shots are in src/scenes/Parrot.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A parrot on a perch: sums fly at it, it squawks an answer to each, ticks burst and a counter races to 100/100; then an exam paper slams down over it with a huge red 0, feathers everywhere"
+    shots:
+      - type: parrot-star
+        count_at: "một trăm bài toán"
+        exam_at: "đi thi thật"
+        zero_at: "không điểm"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "đúng hết"
+      - mood: surprised
+        at: "không điểm"
+    hold: 0.5
+    narration: >-
+      Con vẹt nhà An giải *một trăm bài toán* thì đúng hết cả một trăm, |
+      vậy mà lúc đem đi thi thật, nó được… [0.4] *không điểm*!
+  - id: lessons
+    beat: situation
+    visual: "An's room, sun and moon racing past the window; An reads from a fat book 'ĐỀ + ĐÁP ÁN' to the parrot on its perch; '2 + 3 = ?' and the parrot shouts '5!', then '7 + 1 = ?' and '8!', a tick for each"
+    shots:
+      - type: parrot-lesson
+        answers_at: "kèm luôn đáp án"
+        first_at: "hai cộng ba"
+        first_answer_at: "là năm"
+        second_at: "bảy cộng một"
+        second_answer_at: "là tám"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "là năm"
+    hold: 0.3
+    narration: >-
+      Chuyện là ngày nào An cũng ngồi đọc cho con vẹt nghe một trăm bài toán đó, *kèm luôn đáp án*, |
+      riết rồi An vừa hỏi *hai cộng ba* thì nó la lên là năm, | hỏi *bảy cộng một* thì nó la lên là tám, không trật một câu nào!
+  - id: bet
+    beat: situation
+    visual: "The street before An's house: the parrot wears a crown on An's shoulder, An's red scooter rolls in as the prize; Dũng walks up with his own score; two boards, VẸT 100/100 and DŨNG 80/100; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: parrot-bet
+        crown_at: "thần đồng"
+        bike_at: "chiếc xe máy"
+        rival_at: "với Dũng"
+        score_at: "tám mươi bài"
+      - type: countdown
+        at: "Theo bạn"
+        question: "Ai thắng?"
+        options: ["Con vẹt", "Dũng"]
+        seconds: 3
+    mascot:
+      - mood: happy
+      - mood: curious
+        at: "Theo bạn"
+    hold: 2
+    narration: >-
+      An tưởng nhà mình có *thần đồng*, | nên đem luôn *chiếc xe máy* ra cá với Dũng, |
+      mà Dũng thì làm thử một trăm bài đó, chỉ đúng có *tám mươi bài*. |
+      [0.3] Theo bạn thì ai thắng?
+  - id: exam
+    beat: trap
+    visual: "The exam hall: chị Bình writes '2 + 4 = ?' on the board, the parrot flaps and shouts '5!', a red cross; '7 + 2 = ?', '8!', another cross; a table of ten questions fills up, all crosses for the parrot and eight ticks for Dũng; then Dũng rides off on the scooter with An running after it"
+    shots:
+      - type: parrot-exam
+        first_at: "hai cộng bốn"
+        first_answer_at: "năm"
+        second_at: "bảy cộng hai"
+        second_answer_at: "tám"
+        table_at: "mười câu"
+        rival_at: "Dũng"
+        rival: 8
+      - type: parrot-ride
+        at: "rồi chạy luôn"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "năm"
+      - mood: laugh
+        at: "tám"
+      - mood: worried
+        at: "rồi chạy luôn"
+    sfx:
+      - sound: riser
+        at: "năm"
+    hold: 0.7
+    narration: >-
+      Vô phòng thi, chị Bình hỏi câu đầu tiên: *hai cộng bốn* bằng mấy? |
+      Con vẹt vỗ cánh rồi la thật to: [0.4] *năm*! |
+      Chị hỏi tiếp *bảy cộng hai* bằng mấy, thì nó vẫn tỉnh bơ la: *tám*! |
+      Cứ vậy mà mười câu thì nó *sai hết cả mười*, | còn Dũng làm đúng tới tám câu, | rồi chạy luôn chiếc xe của An về nhà!
+  - id: why
+    beat: concept
+    visual: "Left, the parrot's head cut open: a cabinet of cards '2 + … → 5'; the question '2 + 4' drops in, the same card pops out: 5, a cross. Right, Dũng pushes two apples and four apples together, counts them one by one: 6, a tick"
+    shots:
+      - type: parrot-brain
+        card_at: "học thuộc"
+        changed_at: "đổi có một con số"
+        wrong_at: "trật lất"
+        rival_at: "Còn Dũng"
+        count_at: "hiểu cách cộng"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "học thuộc"
+      - mood: happy
+        at: "hiểu cách cộng"
+    hold: 0.6
+    narration: >-
+      Hoá ra con vẹt đâu có biết cộng, | nó chỉ *học thuộc* là hễ nghe hai cộng thì la năm, |
+      nên đề thi mới đổi có một con số là nó *trật lất*. |
+      Còn Dũng tuy lâu lâu cũng tính sai, | nhưng mà Dũng *hiểu cách cộng*, nên gặp bài lạ vẫn làm được.
+  - id: overfit
+    beat: concept
+    visual: "A robot at a school desk swallows card after card of old data, its 'DỮ LIỆU CŨ' bar shoots up to the top; then cards of new data arrive, it smokes, the 'DỮ LIỆU MỚI' bar stays at the bottom; 'OVERFITTING' is named, then the robot sprouts a beak, a crest and wings: 'HỌC VẸT'"
+    shots:
+      - type: parrot-robot
+        old_at: "dữ liệu cũ"
+        new_at: "dữ liệu mới"
+        name_at: "overfitting"
+        beak_at: "học vẹt"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "dữ liệu mới"
+      - mood: aha
+        at: "học vẹt"
+        big: true
+    sfx:
+      - sound: impact
+        at: "học vẹt"
+    hold: 0.9
+    narration: >-
+      Máy tính mà đi học thì cũng y chang vậy đó, | nó cứ học thuộc lòng *dữ liệu cũ* thì điểm luyện tập cao chót vót, |
+      nhưng hễ gặp *dữ liệu mới* thì lại đoán bậy. |
+      Dân trong nghề gọi chuyện này là *overfitting*, | còn ông bà mình thì gọi là… [0.4] *học vẹt*!
+  - id: vault
+    beat: takeaway
+    visual: "Chị Bình takes three cards off the pile of questions and locks them in a safe while the robot studies the rest; the safe opens, she holds one up, and the robot breaks into a sweat"
+    shots:
+      - type: parrot-vault
+        hide_at: "giấu riêng"
+        ask_at: "đem ra hỏi"
+        know_at: "là biết liền"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "là biết liền"
+    hold: 0.6
+    narration: >-
+      Nên trước khi tin một cái máy là nó giỏi thật, | bạn nhớ *giấu riêng* vài câu mà nó chưa thấy bao giờ, |
+      rồi mới đem ra hỏi, giỏi thật hay giỏi giả *là biết liền*.
+  - id: payback
+    beat: takeaway
+    visual: "Night street, houses and lamps rolling by: An trudges home on foot with the parrot in a cage, crying 'MẤT XE RỒI!'; the parrot pricks up, then shouts it back at him, over and over, windows lighting up along the street"
+    shots:
+      - type: parrot-walk
+        cry_at: "mất xe rồi"
+        echo_at: "học thuộc luôn"
+    mascot:
+      - mood: worried
+      - mood: laugh
+        at: "học thuộc luôn"
+    hold: 1
+    narration: >-
+      Còn An thì đành xách con vẹt *đi bộ* về nhà, | [thở dài] vừa đi vừa than trời ơi, *mất xe rồi*, |
+      và con vẹt… [0.4] lại *học thuộc luôn* câu đó!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Muốn hiểu tới nơi tới chốn chứ không phải học vẹt, | thì bạn nhớ *theo dõi Sigma* nha!
