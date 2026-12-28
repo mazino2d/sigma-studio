@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -986,6 +986,107 @@ export const shotSchema = z.discriminatedUnion("type", [
     pay_at: cue,
     open_at: cue,
     joke_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A parrot on its perch (src/scenes/Parrot.tsx): sums fly at it and a counter runs to
+    // 100/100 from count_at; at exam_at a test paper hangs over it, at zero_at it slams
+    // down with a red 0.
+    type: z.literal("parrot-star"),
+    count_at: cue,
+    exam_at: cue,
+    zero_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An reads sums to his parrot, days racing past the window (src/scenes/Parrot.tsx): the
+    // book turns out to hold the answers at answers_at; 2 + 3 and 7 + 1 are asked and shouted
+    // back at their cues.
+    type: z.literal("parrot-lesson"),
+    answers_at: cue,
+    first_at: cue,
+    first_answer_at: cue,
+    second_at: cue,
+    second_answer_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The bet, in the street (src/scenes/Parrot.tsx): a crown drops on the parrot at crown_at,
+    // the scooter rolls in at bike_at, Dũng at rival_at, and the practice scores, 100 and 80
+    // out of 100, at score_at.
+    type: z.literal("parrot-bet"),
+    crown_at: cue,
+    bike_at: cue,
+    rival_at: cue,
+    score_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The exam hall (src/scenes/Parrot.tsx): 2 + 4 and 7 + 2 on the board, the parrot shouts the
+    // memorised 5 and 8; at table_at ten questions are marked, all wrong for the parrot, and
+    // from rival_at `rival` of them right for Dũng.
+    type: z.literal("parrot-exam"),
+    rival: z.number().int().min(0).max(10),
+    first_at: cue,
+    first_answer_at: cue,
+    second_at: cue,
+    second_answer_at: cue,
+    table_at: cue,
+    rival_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Dũng rides off on An's scooter, An running after it (src/scenes/Parrot.tsx).
+    type: z.literal("parrot-ride"),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Why (src/scenes/Parrot.tsx): in the parrot's head a card "2 + … → 5", found at card_at; the
+    // question changes at changed_at and the same card comes out, wrong at wrong_at. From
+    // rival_at Dũng counts apples together instead, up to 6 from count_at.
+    type: z.literal("parrot-brain"),
+    card_at: cue,
+    changed_at: cue,
+    wrong_at: cue,
+    rival_at: cue,
+    count_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Overfitting (src/scenes/Parrot.tsx): a robot eats cards of old data from old_at and its bar
+    // fills up; new data at new_at makes it smoke, that bar stays low; the term at name_at, and
+    // at beak_at the robot turns into a parrot.
+    type: z.literal("parrot-robot"),
+    old_at: cue,
+    new_at: cue,
+    name_at: cue,
+    beak_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Keeping a test set (src/scenes/Parrot.tsx): chị Bình locks three questions in a safe at
+    // hide_at, asks one at ask_at, and the robot is found out at know_at.
+    type: z.literal("parrot-vault"),
+    hide_at: cue,
+    ask_at: cue,
+    know_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The walk home at night (src/scenes/Parrot.tsx): An cries at cry_at, and from echo_at the
+    // parrot in its cage shouts it back while the neighbours wake up.
+    type: z.literal("parrot-walk"),
+    cry_at: cue,
+    echo_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

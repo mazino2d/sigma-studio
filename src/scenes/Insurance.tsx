@@ -57,7 +57,7 @@ export const Bike = ({ x, y, s = 1, color, angle = 0, spin = 0, rider }: {
 );
 
 type Look = "dung" | "binh" | "an" | "sep" | "thief" | number;
-export type Mood = "calm" | "glad" | "shock";
+export type Mood = "calm" | "glad" | "shock" | "sad";
 
 export const Head = ({ look, mood }: { look: Look; mood: Mood }) => {
   const skin = typeof look === "number" ? SKIN[look % SKIN.length] : look === "thief" ? SKIN[1] : SKIN[0];
@@ -82,7 +82,7 @@ export const Head = ({ look, mood }: { look: Look; mood: Mood }) => {
           {look === "dung" && [-12, 12].map((x) => <rect key={x} x={x - 2.5} y={-3} width={5} height={8} rx={2} fill={colors.orange} strokeWidth={1.4} />)}
           <circle cx={-4} cy={1} r={mood === "shock" ? 2.2 : 1.5} fill={mood === "shock" ? colors.white : ink} strokeWidth={mood === "shock" ? 1.4 : 0} />
           <circle cx={4} cy={1} r={mood === "shock" ? 2.2 : 1.5} fill={mood === "shock" ? colors.white : ink} strokeWidth={mood === "shock" ? 1.4 : 0} />
-          {mood === "shock" ? <ellipse cy={6.8} rx={2.8} ry={2.4} fill="#7F1D1D" strokeWidth={1.2} /> : <path d={mood === "glad" ? "M-4 5 Q0 10 4 5" : "M-3 6 Q0 7.5 3 6"} fill="none" strokeWidth={1.7} />}
+          {mood === "shock" ? <ellipse cy={6.8} rx={2.8} ry={2.4} fill="#7F1D1D" strokeWidth={1.2} /> : <path d={mood === "glad" ? "M-4 5 Q0 10 4 5" : mood === "sad" ? "M-4 8 Q0 3.5 4 8" : "M-3 6 Q0 7.5 3 6"} fill="none" strokeWidth={1.7} />}
         </>
       )}
     </g>
