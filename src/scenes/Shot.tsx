@@ -23,6 +23,7 @@ import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, Tw
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
 import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
+import { KaraokeApp, KaraokeCamera, KaraokeDoor, KaraokeFame, KaraokeHeadphones, KaraokeLamp, KaraokeMum, KaraokeStadium, KaraokeWedding } from "./Karaoke";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -626,6 +627,24 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <FlowerHill shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "award-stage":
       return <AwardStage shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-stadium":
+      return <KaraokeStadium shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-wedding":
+      return <KaraokeWedding shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-fame":
+      return <KaraokeFame shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-camera":
+      return <KaraokeCamera shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-lamp":
+      return <KaraokeLamp shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-headphones":
+      return <KaraokeHeadphones shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-app":
+      return <KaraokeApp shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-door":
+      return <KaraokeDoor shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "karaoke-mum":
+      return <KaraokeMum shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

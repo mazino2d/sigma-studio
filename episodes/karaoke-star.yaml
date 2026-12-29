@@ -1,0 +1,196 @@
+id: karaoke-star
+title: "95% khán giả khen hay, sao không ai tới xem?"
+category: causality
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Selection_bias
+  - https://en.wikipedia.org/wiki/Survivorship_bias
+  - https://en.wikipedia.org/wiki/Participation_bias
+cover:
+  text: "*95%* khen hay, | sao *không ai* | tới xem?"
+  sub: "Thuê luôn sân vận động!"
+  icon: mic
+  characters: [an, dung, binh]
+music:
+  track: playful
+  drop: camera
+# One invented story told straight through, with invented numbers:
+# - 100 guests come to a wedding. An sings for two hours; 80 leave holding their
+#   ears, 20 are still there at the end.
+# - An asks only those 20: 19 say it was good. 19 / 20 = 95 %.
+# - Bình asks the 80 who left: none of them liked it. Over everyone who came it
+#   is 19 / 100 = 19 %.
+# Asking only the people who stayed is selection bias (here, survivorship): the
+# answer depended on who was still there to be asked. An in-app survey has the
+# same hole. The shots are in src/scenes/Karaoke.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "An sings his heart out in front of a huge '95% KHEN HAY!', thumbs flying up; then he walks out into a floodlit stadium, seen from behind: row after row of empty seats, and one spotlight on one dark figure"
+    shots:
+      - type: karaoke-stadium
+        poll_at: "chín mươi lăm phần trăm"
+        stadium_at: "sân vận động"
+        one_at: "một người"
+    mascot:
+      - mood: happy
+      - mood: surprised
+        at: "một người"
+    hold: 0.6
+    narration: >-
+      An đi hỏi khán giả thì *chín mươi lăm phần trăm* khen mình hát hay, |
+      nên An thuê luôn cả *sân vận động* để diễn, | mà tới đêm đó thì… [0.4] chỉ có đúng *một người* tới!
+  - id: wedding
+    beat: situation
+    visual: "A wedding in the yard, string lights and loudspeakers thumping: An sings with his eyes shut while a clock spins through two hours; then the view turns to the guests: twenty of them, nineteen hands go up, Dũng jumping highest, rows of empty stools behind"
+    shots:
+      - type: karaoke-wedding
+        clock_at: "hai tiếng đồng hồ"
+        ask_at: "quay xuống hỏi"
+        hands_at: "mười chín người"
+        dung_at: "hăng nhất"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "mười chín người"
+    hold: 0.3
+    narration: >-
+      Chuyện là hôm đám cưới trong xóm, An ôm micro hát một mạch *hai tiếng đồng hồ*, |
+      hát xong rồi mới quay xuống hỏi bà con thấy sao. |
+      Hai mươi người ngồi dưới thì có *mười chín người* giơ tay khen hay, | mà hăng nhất là Dũng!
+  - id: fame
+    beat: situation
+    visual: "An at his office desk works it out on a board, 19 out of 20 is 95%; papers fly, he jumps up in a gold jacket under a star, the boss gapes; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: karaoke-fame
+        sum_at: "mười chín trên hai mươi"
+        rate_at: "chín mươi lăm phần trăm"
+        quit_at: "nghỉ việc luôn"
+      - type: countdown
+        at: "Theo bạn"
+        question: "An sai ở đâu?"
+        options: ["Đếm sai", "Hỏi sai"]
+        seconds: 3
+    mascot:
+      - mood: happy
+      - mood: curious
+        at: "Theo bạn"
+    hold: 2
+    narration: >-
+      An nhẩm tính, mười chín trên hai mươi là *chín mươi lăm phần trăm*, |
+      mừng quá nên An *nghỉ việc luôn* để đi làm ca sĩ! |
+      [0.3] Theo bạn thì An sai ở đâu?
+  - id: camera
+    beat: trap
+    visual: "The gate camera's screen: 20 guests at 20:00, the tape rewinds and people stream backwards into the yard until there are 100 at 18:00; it plays again, An sings, and guests run out of the gate holding their ears, the counter falling to 20"
+    shots:
+      - type: karaoke-camera
+        rewind_at: "tua lại camera"
+        full_at: "một trăm người"
+        leave_at: "bịt tai"
+        left_at: "hai mươi"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "bịt tai"
+        big: true
+    sfx:
+      - sound: scratch
+        at: "tua lại camera"
+    hold: 0.8
+    narration: >-
+      Phải tới lúc chị Bình *tua lại camera* trước cổng thì mới tá hoả. |
+      Lúc đầu khách tới đông đủ *một trăm người*, |
+      mà An mới hát hết bài đầu là người ta đã *bịt tai* bỏ về, | về riết tới cuối buổi chỉ còn có *hai mươi*!
+  - id: truth
+    beat: concept
+    visual: "All hundred guests as faces: Bình asks the eighty outside the fence and they shake their heads; the lights go out on them, An's lamp shines only on the twenty inside, 95%; then the lamp widens over everyone and it drops to 19%. Cut to Dũng, thumb up, music pouring out of his own headphones"
+    shots:
+      - type: karaoke-lamp
+        shake_at: "lắc đầu"
+        gone_at: "về hết rồi"
+        all_at: "đủ một trăm người"
+        rate_at: "mười chín phần trăm"
+      - type: karaoke-headphones
+        at: "mà trong đó"
+        phones_at: "đeo tai nghe"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "mười chín phần trăm"
+      - mood: laugh
+        at: "đeo tai nghe"
+    hold: 0.9
+    narration: >-
+      Chị Bình đi hỏi tám mươi người bỏ về thì ai cũng *lắc đầu*, |
+      mà họ *về hết rồi*, đâu còn ngồi đó để An hỏi. |
+      Chứ hỏi cho đủ một trăm người, thì chỉ có *mười chín phần trăm* khen thôi, |
+      mà trong đó còn có Dũng… [0.4] đang *đeo tai nghe*!
+  - id: app
+    beat: concept
+    visual: "A phone as big as a house with little people living in it and a survey on its wall; the cross ones throw the app in a bin and walk off, the happy ones stay and hold up five stars; the rating climbs; 'SELECTION BIAS' stamps down"
+    shots:
+      - type: karaoke-app
+        delete_at: "xoá app"
+        stars_at: "chấm năm sao"
+        name_at: "selection bias"
+        mean_at: "hỏi lệch người"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "xoá app"
+      - mood: aha
+        at: "selection bias"
+        big: true
+    sfx:
+      - sound: impact
+        at: "selection bias"
+    hold: 0.6
+    narration: >-
+      Mấy cái khảo sát trong điện thoại cũng y chang vậy đó, | ai ghét thì đã *xoá app* từ lâu rồi, |
+      chỉ còn người thích ở lại *chấm năm sao*. |
+      Dân trong nghề gọi cái bẫy này là *selection bias*, | tức là *hỏi lệch người*, nên con số có đẹp mấy cũng khó tin.
+  - id: door
+    beat: takeaway
+    visual: "Bình in front of a glittering golden '95%' as tall as a gate; she pulls, it swings open like a door, and behind it stands the whole crowd that left, hands over their ears"
+    shots:
+      - type: karaoke-door
+        open_at: "những người đã bỏ đi"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "những người đã bỏ đi"
+    hold: 0.7
+    narration: >-
+      Nên lần sau gặp con số nào đẹp quá, | bạn nhớ hỏi thêm một câu: [0.3] còn *những người đã bỏ đi* thì sao?
+  - id: mum
+    beat: takeaway
+    visual: "Back in the empty stadium the lone figure comes down the steps into the light: An's mother in a conical hat, a rice ladle in her hand; she shouts 'VỀ ĂN CƠM!' and the whole stadium shakes"
+    shots:
+      - type: karaoke-mum
+        mum_at: "má của An"
+        call_at: "về ăn cơm"
+    mascot:
+      - mood: curious
+      - mood: laugh
+        at: "về ăn cơm"
+    hold: 1
+    narration: >-
+      Còn người duy nhất tới sân vận động đêm đó, | hoá ra là *má của An*, |
+      mà má đâu có tới để nghe hát, | má tới để… [0.4] kêu An *về ăn cơm*!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Bạn đừng bỏ về giữa chừng như khách của An nha, | nhớ *theo dõi Sigma* để còn nghe chuyện tiếp!

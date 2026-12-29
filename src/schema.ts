@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "mic"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -1087,6 +1087,99 @@ export const shotSchema = z.discriminatedUnion("type", [
     type: z.literal("parrot-walk"),
     cry_at: cue,
     echo_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The hook (src/scenes/Karaoke.tsx): An sings under a poll that counts to 95 % at poll_at, then,
+    // from behind, to a floodlit, empty stadium at stadium_at; a spotlight finds one dark figure
+    // in the stands at one_at.
+    type: z.literal("karaoke-stadium"),
+    poll_at: cue,
+    stadium_at: cue,
+    one_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An sings at a wedding (src/scenes/Karaoke.tsx), a clock running through two hours at clock_at;
+    // at ask_at the view turns to the twenty guests left, 19 hands go up at hands_at, and Dũng
+    // jumps highest at dung_at.
+    type: z.literal("karaoke-wedding"),
+    clock_at: cue,
+    ask_at: cue,
+    hands_at: cue,
+    dung_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An works out 19 / 20 at sum_at, = 95 % at rate_at, at his desk (src/scenes/Karaoke.tsx); at
+    // quit_at the papers fly and he is on the desk in a gold jacket, the boss gaping.
+    type: z.literal("karaoke-fame"),
+    sum_at: cue,
+    rate_at: cue,
+    quit_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The gate camera (src/scenes/Karaoke.tsx): 20 guests at 20:00; the tape rewinds at rewind_at
+    // to a full hundred by full_at; from leave_at eighty flee holding their ears, 20 left by left_at.
+    type: z.literal("karaoke-camera"),
+    rewind_at: cue,
+    full_at: cue,
+    leave_at: cue,
+    left_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // All hundred guests as faces (src/scenes/Karaoke.tsx): the eighty outside shake their heads at
+    // shake_at; at gone_at only the twenty inside are lit, 95 %; at all_at the lamp covers everyone
+    // and the figure falls to 19 % at rate_at.
+    type: z.literal("karaoke-lamp"),
+    shake_at: cue,
+    gone_at: cue,
+    all_at: cue,
+    rate_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Dũng up close, thumb up (src/scenes/Karaoke.tsx); at phones_at the picture pushes in on his
+    // headphones, playing something else.
+    type: z.literal("karaoke-headphones"),
+    phones_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A phone as a house (src/scenes/Karaoke.tsx): the cross people bin the app and walk out at
+    // delete_at, those left raise five stars at stars_at and the score climbs; the term at name_at,
+    // its meaning at mean_at.
+    type: z.literal("karaoke-app"),
+    delete_at: cue,
+    stars_at: cue,
+    name_at: cue,
+    mean_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A golden 95 % as tall as a gate (src/scenes/Karaoke.tsx); at open_at Bình swings it open on the
+    // crowd that left.
+    type: z.literal("karaoke-door"),
+    open_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The lone spectator walks down to An (src/scenes/Karaoke.tsx), is lit at mum_at, his mother, and
+    // calls him home to eat at call_at.
+    type: z.literal("karaoke-mum"),
+    mum_at: cue,
+    call_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

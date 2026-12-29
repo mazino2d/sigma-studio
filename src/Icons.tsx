@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "mic";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -617,11 +617,32 @@ const ParrotIcon = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon };
+// A microphone swings in, notes jumping off it.
+const Mic = ({ t }: { t: number }) => {
+  const p = useWin(t);
+  return (
+    <g stroke={ink} strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round">
+      <g transform={`translate(46 56) rotate(${32 + Math.sin(t * 0.14) * 7}) scale(${p})`}>
+        <path d="M-9 -6 H9 L5 40 H-5 Z" fill="#334155" />
+        <circle cy="-20" r="18" fill="#CBD5E1" />
+        <path d="M-16 -26 Q0 -18 16 -26 M-17 -16 Q0 -8 17 -16 M-7 -36 Q-10 -20 -6 -4 M7 -36 Q10 -20 6 -4" fill="none" strokeWidth="2" />
+        <rect x="-13" y="-7" width="26" height="8" rx="3" fill={colors.main} />
+      </g>
+      {[[20, 30], [82, 58]].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y! + Math.sin(t * 0.2 + i * 2) * 5}) scale(${p})`}>
+          <ellipse cx="-4" cy="9" rx="5.5" ry="4.2" fill={ink} />
+          <path d="M1 9 V-12 Q10 -9 10 -1" fill="none" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, mic: Mic };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, mic: "#F9A8D4",
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.
