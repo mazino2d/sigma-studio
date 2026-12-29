@@ -1,0 +1,191 @@
+id: fake-prophet
+title: "Số lạ đoán trúng 5 trận bóng liền, bạn dám tin?"
+category: causality
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Selection_bias
+  - https://medium.com/message/519a595da2f5
+  - https://www.outlookbusiness.com/hardbound/betting-on-math-3800
+cover:
+  text: "Đoán trúng | *5 trận liền*, | bạn *dám tin*?"
+  sub: "Trận thứ 6: 10 triệu!"
+  icon: prophet
+  characters: [an, binh]
+music:
+  track: tense
+  drop: grab
+# The perfect-prediction scam (the "Baltimore stockbroker"), a well-known
+# puzzle, retold with invented people and numbers:
+# - 3,200 phone numbers. For each match half are told Red wins, half Blue; the
+#   half that saw a wrong tip never hears from the number again.
+#   3,200 → 1,600 → 800 → 400 → 200 → 100 after five matches.
+# - Those 100 saw five right out of five; 3,100 saw a wrong one. Pure guessing
+#   gets five in a row once in 2^5 = 32 tries, and 3,200 / 32 = 100.
+# - 100 x 10 million = 1 billion.
+# The victim judges from a sample picked by its result: selection bias
+# (said in Vietnamese, "thiên lệch chọn mẫu", shown in English too). The
+# shots are in src/scenes/Prophet.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A phone buzzes: an unknown number says Red wins tonight; on the TV Red scores; four more matches race by, four more messages, four more ticks, An's jaw drops: 5/5"
+    shots:
+      - type: prophet-texts
+        tip_at: "tối nay đội Đỏ thắng"
+        win_at: "thắng thật"
+        rest_at: "bốn trận nữa"
+        all_at: "cả bốn"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "cả bốn"
+    hold: 0.4
+    narration: >-
+      Có một số lạ nhắn cho An: *tối nay đội Đỏ thắng*, | và đội Đỏ thắng thật! |
+      Nó đoán tiếp bốn trận nữa, mà… [0.3] *trúng luôn cả bốn*!
+  - id: offer
+    beat: situation
+    visual: "Night, An's room: a hooded prophet rises out of the phone over a crystal ball and holds out a hand for 10 million; An counts, 1 lamp out of 32 lights up; a halo drops on the prophet; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: prophet-offer
+        pay_at: "mười triệu"
+        odds_at: "ba mươi hai lần"
+        saint_at: "thánh thật rồi"
+      - type: countdown
+        at: "Nếu là bạn"
+        question: "Chuyển 10 triệu?"
+        options: ["Chuyển!", "Khoan!"]
+        seconds: 3
+    mascot:
+      - mood: worried
+      - mood: curious
+        at: "Nếu là bạn"
+    hold: 2
+    narration: >-
+      Tới trận thứ sáu thì nó đòi *mười triệu* mới chịu nói. |
+      An nhẩm tính, đoán mò mà trúng năm trận liền thì ba mươi hai lần mới được một, |
+      vậy chắc đây là *thánh thật rồi*! | [0.3] Nếu là bạn, bạn có chuyển tiền không?
+  - id: grab
+    beat: trap
+    visual: "An's finger comes down on the big 'CHUYỂN' button; Bình snatches the phone away; she holds up her own: the same number, 'XANH THẮNG', a red cross, and after that nothing"
+    shots:
+      - type: prophet-grab
+        grab_at: "giật phắt"
+        same_at: "khoan đã"
+        wrong_at: "trật lất"
+        silent_at: "im luôn"
+    mascot:
+      - mood: worried
+      - mood: surprised
+        at: "trật lất"
+        big: true
+    sfx:
+      - sound: scratch
+        at: "giật phắt"
+    hold: 0.6
+    narration: >-
+      An vừa định bấm chuyển thì chị Bình *giật phắt cái điện thoại*: | khoan đã, số này cũng từng nhắn cho chị, |
+      mà đoán *trật lất* ngay trận đầu tiên, | rồi nó *im luôn* từ hôm đó tới giờ!
+  - id: split
+    beat: trap
+    visual: "The hood flies off: a masked crook with a phone list; the camera pulls back over 3,200 tiny phones; half turn red, half blue; one half lights up as right, the other falls away dead, and the half that is left splits again"
+    shots:
+      - type: prophet-split
+        crook_at: "tay lừa đảo"
+        list_at: "ba nghìn hai trăm"
+        red_at: "Đỏ thắng"
+        blue_at: "Xanh thắng"
+        hit_at: "đoán trúng"
+        drop_at: "bỏ luôn"
+        again_at: "chia đôi"
+    mascot:
+      - mood: curious
+      - mood: aha
+        at: "đoán trúng"
+    hold: 0.3
+    narration: >-
+      Thì ra ông thánh đó chỉ là một *tay lừa đảo*, ôm danh sách *ba nghìn hai trăm* số điện thoại. |
+      Trận đầu, hắn nhắn cho một nửa là Đỏ thắng, nửa kia là Xanh thắng, | nên đội nào thắng thì cũng có một nửa thấy hắn *đoán trúng*! |
+      Nửa bị trật thì hắn *bỏ luôn*, | còn nửa kia thì hắn lại chia đôi, nhắn tiếp.
+  - id: funnel
+    beat: concept
+    visual: "Four more matches: the crowd of phones halves again and again, 800, 400, 200, 100; the last hundred glow gold and money pours out of them into the crook's sack; then the view pulls back over the 3,100 dead ones"
+    shots:
+      - type: prophet-funnel
+        left_at: "một trăm người"
+        cash_at: "một tỷ"
+        others_at: "từng thấy"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "một tỷ"
+      - mood: worried
+        at: "ba nghìn một trăm"
+    hold: 0.5
+    narration: >-
+      Cứ vậy qua hết năm trận, còn lại đúng *một trăm người*, | ai cũng tin là hắn chưa sai bao giờ. |
+      Mỗi người chuyển mười triệu, là hắn ôm gọn *một tỷ*, |
+      còn *ba nghìn một trăm người* từng thấy hắn đoán trật, | thì có ai hỏi tới đâu!
+  - id: term
+    beat: concept
+    visual: "'SELECTION BIAS' and its Vietnamese name; below, the crook's sorting belt cut open: tips ride in, every wrong one drops through a trapdoor into a bin behind the wall, only right ones come out to An, who believes that is all there is"
+    shots:
+      - type: prophet-sieve
+        name_at: "thiên lệch chọn mẫu"
+        sift_at: "đã bị lọc sẵn"
+        whole_at: "toàn bộ sự thật"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "thiên lệch chọn mẫu"
+    hold: 0.6
+    narration: >-
+      Cái bẫy này có tên là *thiên lệch chọn mẫu*, | tức là bạn chỉ được thấy một phần *đã bị lọc sẵn*, |
+      mà lại tưởng đó là *toàn bộ sự thật*.
+  - id: pile
+    beat: takeaway
+    visual: "The prophet on a podium shows off '5/5 TRÚNG' in a spotlight; Bình points up, and an avalanche of crossed-out messages comes down and buries him"
+    shots:
+      - type: prophet-pile
+        hits_at: "mấy lần trúng"
+        miss_at: "những lần trật"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "những lần trật"
+    hold: 0.6
+    narration: >-
+      Nên gặp ai khoe mình trúng hoài, | bạn đừng đếm mấy lần trúng, |
+      mà hãy hỏi ngược lại: [0.3] còn *những lần trật* thì giấu ở đâu?
+  - id: knock
+    beat: takeaway
+    visual: "The crook counts his money at home; An's message pops up: 'AI ĐANG GÕ CỬA?'; the door shakes, he opens it, red and blue lights, the police; the money flies"
+    shots:
+      - type: prophet-knock
+        knock_at: "ai đang gõ cửa"
+        open_at: "mở cửa ra"
+        police_at: "công an"
+    mascot:
+      - mood: curious
+      - mood: laugh
+        at: "công an"
+    hold: 1
+    narration: >-
+      Còn An thì nhắn lại cho thánh: | thánh giỏi quá, vậy đoán thử coi *ai đang gõ cửa* nhà thánh? |
+      [0.6] Hắn mở cửa ra… [0.4] là *công an*!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Muốn khỏi dính bẫy của mấy ông thánh, | thì bạn nhớ *theo dõi Sigma* nha!

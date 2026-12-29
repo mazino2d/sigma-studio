@@ -23,6 +23,7 @@ import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, Tw
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
 import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
+import { ProphetFunnel, ProphetGrab, ProphetKnock, ProphetOffer, ProphetPile, ProphetSieve, ProphetSplit, ProphetTexts } from "./Prophet";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 
 export type Cue = (phrase?: string) => number | undefined;
@@ -626,6 +627,22 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <FlowerHill shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "award-stage":
       return <AwardStage shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-texts":
+      return <ProphetTexts shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-offer":
+      return <ProphetOffer shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-grab":
+      return <ProphetGrab shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-split":
+      return <ProphetSplit shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-funnel":
+      return <ProphetFunnel shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-sieve":
+      return <ProphetSieve shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-pile":
+      return <ProphetPile shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "prophet-knock":
+      return <ProphetKnock shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }

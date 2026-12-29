@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -617,11 +617,26 @@ const ParrotIcon = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon };
+// A hooded prophet, eyes glowing, red and blue swirling in his crystal ball.
+const ProphetIcon = ({ t }: { t: number }) => (
+  <g stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" transform={`translate(0 ${Math.sin(t * 0.12) * 1.5})`}>
+    <path d="M10 106 Q12 66 34 56 H66 Q88 66 90 106 Z" fill="#6D28D9" />
+    <path d="M26 58 Q20 26 50 4 Q80 26 74 58 Q50 70 26 58 Z" fill="#7C3AED" />
+    <ellipse cx="50" cy="42" rx="16" ry="17" fill="#0F172A" />
+    <circle cx="43" cy="41" r="3.6" fill={colors.main} stroke="none" />
+    <circle cx="57" cy="41" r="3.6" fill={colors.main} stroke="none" />
+    <circle cx="50" cy="80" r="16" fill="#A5F3FC" />
+    <circle cx={50 + Math.sin(t * 0.15) * 6} cy={80 + Math.cos(t * 0.15) * 6} r="5.5" fill="#EF4444" stroke="none" />
+    <circle cx={50 - Math.sin(t * 0.15) * 6} cy={80 - Math.cos(t * 0.15) * 6} r="5.5" fill="#3B82F6" stroke="none" />
+    <path d="M41 73 Q44 69 49 69" fill="none" stroke="#fff" />
+  </g>
+);
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

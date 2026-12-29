@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -1087,6 +1087,92 @@ export const shotSchema = z.discriminatedUnion("type", [
     type: z.literal("parrot-walk"),
     cry_at: cue,
     echo_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An unknown number's tips (src/scenes/Prophet.tsx): Red wins at tip_at and does on the TV at
+    // win_at; four more matches race by from rest_at, all right by all_at.
+    type: z.literal("prophet-texts"),
+    tip_at: cue,
+    win_at: cue,
+    rest_at: cue,
+    all_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The prophet rises out of An's phone (src/scenes/Prophet.tsx), asks for ten million at pay_at;
+    // one lamp in thirty-two at odds_at; a halo at saint_at.
+    type: z.literal("prophet-offer"),
+    pay_at: cue,
+    odds_at: cue,
+    saint_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An's finger on the pay button (src/scenes/Prophet.tsx), the phone snatched away at grab_at;
+    // Bình's own phone at same_at, a wrong tip at wrong_at, then nothing at silent_at.
+    type: z.literal("prophet-grab"),
+    grab_at: cue,
+    same_at: cue,
+    wrong_at: cue,
+    silent_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The hood comes off a crook at crook_at (src/scenes/Prophet.tsx); 3,200 phones at list_at, half
+    // told Red at red_at, half Blue at blue_at; one half was right at hit_at, the other is dropped
+    // at drop_at and the rest split again at again_at.
+    type: z.literal("prophet-split"),
+    crook_at: cue,
+    list_at: cue,
+    red_at: cue,
+    blue_at: cue,
+    hit_at: cue,
+    drop_at: cue,
+    again_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Matches 2 to 5 halve the phones to a hundred by left_at (src/scenes/Prophet.tsx); their money
+    // fills a sack, a billion at cash_at; at others_at the view pulls back over the 3,100 others.
+    type: z.literal("prophet-funnel"),
+    left_at: cue,
+    cash_at: cue,
+    others_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The term (src/scenes/Prophet.tsx), named at name_at over a sorting belt cut open: wrong tips
+    // drop into a hidden bin (labelled at sift_at), only right ones reach An, sure of them at whole_at.
+    type: z.literal("prophet-sieve"),
+    name_at: cue,
+    sift_at: cue,
+    whole_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The prophet shows off 5/5 on a stage (src/scenes/Prophet.tsx), hits_at; at miss_at an avalanche
+    // of wrong tips buries him.
+    type: z.literal("prophet-pile"),
+    hits_at: cue,
+    miss_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The crook at home with his money (src/scenes/Prophet.tsx): knocks from knock_at, the door opens
+    // at open_at, the police at police_at.
+    type: z.literal("prophet-knock"),
+    knock_at: cue,
+    open_at: cue,
+    police_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),
