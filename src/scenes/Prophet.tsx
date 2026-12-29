@@ -1,6 +1,6 @@
 // The football prophet (schema.ts "prophet-texts", "prophet-offer",
-// "prophet-grab", "prophet-split", "prophet-funnel", "prophet-pile",
-// "prophet-knock"): selection bias as a con. An unknown number calls five
+// "prophet-grab", "prophet-split", "prophet-funnel", "prophet-sieve",
+// "prophet-pile", "prophet-knock"): selection bias as a con. An unknown number calls five
 // matches in a row, then asks An for money. It had texted 3,200 people, half of
 // them each result, and dropped whoever saw a wrong one: a hundred are left who
 // never saw it miss.
@@ -471,6 +471,82 @@ export const ProphetFunnel = ({ shot, unit, cue }: Props<"prophet-funnel">) => {
   );
 };
 
+// --- prophet-sieve -------------------------------------------------------------
+
+export const ProphetSieve = ({ shot, unit, cue }: Props<"prophet-sieve">) => {
+  const frame = useCurrentFrame();
+  const pop = usePopAt();
+  const at = useAt(cue);
+  const nameAt = at(shot.name_at);
+  const siftAt = at(shot.sift_at);
+  const wholeAt = at(shot.whole_at);
+  const every = 9;
+  const trap = 126;
+  const wall = 214;
+  const belt = 176;
+  const wrong = (n: number) => ((n % 4) + 4) % 4 !== 0;
+  const speed = 3.6;
+  // Tips on the belt, already running when the scene starts.
+  const first = Math.floor((frame - 130) / every);
+  const right = Array.from({ length: 40 }, (_, k) => k - 16).filter((n) => !wrong(n) && (frame - n * every) * speed - 24 > 292).length;
+  const face = (ok: boolean) => (
+    <>
+      <rect x={-19} y={-14} width={38} height={28} rx={6} fill={ok ? green : pink} stroke={ink} strokeWidth={2.4} />
+      <Mark ok={ok} x={0} y={0} s={0.72} />
+    </>
+  );
+  return (
+    <>
+      <Stage unit={unit}>
+        <Panel id="prophet-sieve" x={0} y={0} w={PW} h={PH} fill="#FEF9C3">
+          <Rays x={312} y={230} frame={frame} fill={colors.main} />
+          <rect width={wall} height={PH} fill="#312E81" />
+          <rect x={-5} y={306} width={410} height={50} fill="#94A3B8" stroke={ink} strokeWidth={2.6} />
+          {/* behind the wall: the crook and the bin */}
+          <Person x={44} y={334} s={1.95} look="thief" raise={0.5 + 0.2 * Math.sin(frame * 0.35)} />
+          <Person x={346} y={334} s={2.2} look="an" mood="glad" raise={frame >= wholeAt ? 0.95 : 0.3} />
+          {/* the belt, with its trapdoor */}
+          {[[-5, trap - 24], [trap + 24, 300]].map(([a, b]) => (
+            <g key={a}>
+              <rect x={a} y={belt} width={b! - a!} height={12} rx={5} fill="#64748B" stroke={ink} strokeWidth={2.6} />
+              {Array.from({ length: Math.floor((b! - a!) / 22) }, (_, i) => <circle key={i} cx={a! + 12 + i * 22} cy={belt + 6} r={3} fill={colors.white} />)}
+            </g>
+          ))}
+          {Array.from({ length: 20 }, (_, i) => first + i).map((n) => {
+            const age = frame - n * every;
+            const x = age * speed - 24;
+            if (age < 0) return null;
+            const ok = !wrong(n);
+            const falls = !ok && x > trap;
+            const drop = falls ? (x - trap) / speed : 0;
+            const y = belt - 15 + (ok ? (x > 292 ? ((x - 292) / speed) ** 2 * 0.9 : 0) : drop ** 2 * 1.1);
+            if (y > (ok ? 300 : 262) || x > PW + 30) return null;
+            return <g key={n} transform={`translate(${falls ? trap : Math.min(x, 296)} ${y}) rotate(${falls ? drop * 16 : 0})`}>{face(ok)}</g>;
+          })}
+          {/* the bin of wrong ones, and the neat stack An gets to see */}
+          <g stroke={ink} strokeWidth={3} strokeLinejoin="round">
+            {[-26, -6, 16, 32].map((dx, i) => <g key={dx} transform={`translate(${trap + dx - 2} ${254 + (i % 2) * 5}) rotate(${dx + Math.sin(frame * 0.3 + i) * 4})`}>{face(false)}</g>)}
+            <path d={`M${trap - 48} 258 H${trap + 48} L${trap + 40} 336 H${trap - 40} Z`} fill="#475569" />
+          </g>
+          <Label x={trap} y={306} text="GIẤU" size={25} fill={colors.white} />
+          {Array.from({ length: Math.min(6, right) }, (_, i) => <g key={i} transform={`translate(${268 + (i % 2) * 5} ${320 - i * 13}) rotate(${(i % 3 - 1) * 5})`}>{face(true)}</g>)}
+          {/* the wall, with a slot for the belt */}
+          {[[104, belt - 36], [belt + 14, 350]].map(([a, b]) => <rect key={a} x={wall - 6} y={a} width={12} height={b! - a!} fill="#FEF3C7" stroke={ink} strokeWidth={2.8} />)}
+          <rect width={PW} height={106} fill={colors.white} stroke={ink} strokeWidth={3} />
+          <Sign x={197} y={38} w={322} h={54} text="SELECTION BIAS" size={35} fill={gold} scale={pop(nameAt - 3)} tilt={-1} />
+          <Label x={197} y={94} text={frame >= nameAt - 3 ? "THIÊN LỆCH CHỌN MẪU" : ""} size={24} />
+          {frame < nameAt - 3 && <Label x={197} y={72} text="TÊN CÁI BẪY?" size={40} />}
+          <Tag x={92} y={130} w={132} h={34} text="LỌC SẴN" size={23} fill={pink} scale={pop(siftAt)} tilt={-3} />
+          <Speech x={312} y={196} w={142} lines={["TRÚNG HẾT!"]} fill={colors.white} scale={pop(wholeAt)} tail={30} size={20} />
+        </Panel>
+      </Stage>
+      <Boom name="stamp" at={nameAt < NEVER ? nameAt - 3 : NEVER} />
+      <Boom name="pop" at={siftAt} />
+      <Boom name="pop" at={wholeAt} />
+    </>
+  );
+};
+
 // --- prophet-pile --------------------------------------------------------------
 
 export const ProphetPile = ({ shot, unit, cue }: Props<"prophet-pile">) => {
@@ -518,7 +594,6 @@ export const ProphetPile = ({ shot, unit, cue }: Props<"prophet-pile">) => {
             {Array.from({ length: CARDS }, (_, i) => card(i))}
             <Person x={56} y={334} s={2.35} look="binh" mood={falling ? "glad" : "calm"} raise={falling ? 0.9 : 0.35 + 0.1 * Math.sin(frame * 0.2)} />
             <Speech x={90} y={168} w={164} lines={["CÒN TRẬT?"]} fill={colors.white} scale={frame < missAt + 40 ? pop(missAt - 12) : 0} tail={-24} size={22} />
-            <Tag x={270} y={322} w={218} h={36} text="SELECTION BIAS" size={22} fill={colors.main} scale={pop(missAt + 24)} tilt={-1} />
             <Sign x={197} y={56} w={352} h={70} text="3.100 LẦN TRẬT" size={39} fill={red} color={colors.white} scale={pop(missAt + 24)} />
           </g>
         </Panel>

@@ -1148,6 +1148,16 @@ export const shotSchema = z.discriminatedUnion("type", [
     at: cue,
   }),
   z.object({
+    // The term (src/scenes/Prophet.tsx), named at name_at over a sorting belt cut open: wrong tips
+    // drop into a hidden bin (labelled at sift_at), only right ones reach An, sure of them at whole_at.
+    type: z.literal("prophet-sieve"),
+    name_at: cue,
+    sift_at: cue,
+    whole_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
     // The prophet shows off 5/5 on a stage (src/scenes/Prophet.tsx), hits_at; at miss_at an avalanche
     // of wrong tips buries him.
     type: z.literal("prophet-pile"),

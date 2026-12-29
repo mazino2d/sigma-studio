@@ -2,7 +2,7 @@ title: "Số lạ đoán trúng 5 trận bóng liền, bạn dám tin?"
 schedule: "2027-01-01 19:30"   # a day after parrot-math
 description: |-
   Một số lạ nhắn cho An kết quả trước trận, năm trận trúng cả năm. Tới trận thứ sáu thì nó đòi 10 triệu! An vừa định chuyển thì chị Bình giật phắt cái điện thoại…
-  Chiêu này dựa vào selection bias: bạn chỉ thấy những lần trúng, còn những lần trật thì không ai kể. Nhân vật và số liệu là hư cấu.
+  Chiêu này dựa vào selection bias (thiên lệch chọn mẫu): bạn chỉ thấy những lần trúng, còn những lần trật thì không ai kể. Nhân vật và số liệu là hư cấu.
 keywords: [data science, selection bias, lừa đảo, xác suất, thống kê]
 comments:
   - text: "Nói thật đi, lúc đầu bạn chọn Chuyển hay Khoan? 👇"

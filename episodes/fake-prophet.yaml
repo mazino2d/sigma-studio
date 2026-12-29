@@ -25,7 +25,8 @@ music:
 # - Those 100 saw five right out of five; 3,100 saw a wrong one. Pure guessing
 #   gets five in a row once in 2^5 = 32 tries, and 3,200 / 32 = 100.
 # - 100 x 10 million = 1 billion.
-# The victim judges from a sample picked by its result: selection bias. The
+# The victim judges from a sample picked by its result: selection bias
+# (said in Vietnamese, "thiên lệch chọn mẫu", shown in English too). The
 # shots are in src/scenes/Prophet.tsx.
 scenes:
   - id: hook
@@ -128,6 +129,22 @@ scenes:
       Cứ vậy qua hết năm trận, còn lại đúng *một trăm người*, | ai cũng tin là hắn chưa sai bao giờ. |
       Mỗi người chuyển mười triệu, là hắn ôm gọn *một tỷ*, |
       còn *ba nghìn một trăm người* từng thấy hắn đoán trật, | thì có ai hỏi tới đâu!
+  - id: term
+    beat: concept
+    visual: "'SELECTION BIAS' and its Vietnamese name; below, the crook's sorting belt cut open: tips ride in, every wrong one drops through a trapdoor into a bin behind the wall, only right ones come out to An, who believes that is all there is"
+    shots:
+      - type: prophet-sieve
+        name_at: "thiên lệch chọn mẫu"
+        sift_at: "đã bị lọc sẵn"
+        whole_at: "toàn bộ sự thật"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "thiên lệch chọn mẫu"
+    hold: 0.6
+    narration: >-
+      Cái bẫy này có tên là *thiên lệch chọn mẫu*, | tức là bạn chỉ được thấy một phần *đã bị lọc sẵn*, |
+      mà lại tưởng đó là *toàn bộ sự thật*.
   - id: pile
     beat: takeaway
     visual: "The prophet on a podium shows off '5/5 TRÚNG' in a spotlight; Bình points up, and an avalanche of crossed-out messages comes down and buries him"
