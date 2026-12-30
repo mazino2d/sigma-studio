@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "pho"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -1173,6 +1173,105 @@ export const shotSchema = z.discriminatedUnion("type", [
     knock_at: cue,
     open_at: cue,
     police_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The pot machine names who will skip out on the bill, all right (right_at); in use (use_at) it lights
+    // green, unpaid bowls pile up, and at crash_at they topple and the shop's sign falls. (src/scenes/Pho.tsx)
+    type: z.literal("pho-hook"),
+    right_at: cue,
+    use_at: cue,
+    crash_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Chị Bình's phở shop: customers eat and put it on the tab (tab_at); An wheels in his machine at machine_at. (src/scenes/Pho.tsx)
+    type: z.literal("pho-shop"),
+    tab_at: cue,
+    machine_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Last year's tab book, a hundred faces: the machine's eye picks twenty red from skipped_at, all right at right_at. (src/scenes/Pho.tsx)
+    type: z.literal("pho-book"),
+    skipped_at: cue,
+    right_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Customers walk past the machine, green for each (green_at); a man in sunglasses eats thirty bowls
+    // (shades_at), vanishes at gone_at, and nineteen more at more_at. (src/scenes/Pho.tsx)
+    type: z.literal("pho-queue"),
+    green_at: cue,
+    shades_at: cue,
+    gone_at: cue,
+    more_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The machine is opened, then the tab book through its eye: it skips the bowls (look_at), locks on a
+    // covered column (column_at), 'calls made' (calls_at); rows with a call turn red (red_at). (src/scenes/Pho.tsx)
+    type: z.literal("pho-eye"),
+    look_at: cue,
+    column_at: cue,
+    calls_at: cue,
+    red_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // He eats, he skips, then she phones (after_at): the eye stalk reaches into the last picture (answer_at).
+    // For a new customer (new_at) it finds 0 calls (zero_at) and says good (good_at). (src/scenes/Pho.tsx)
+    type: z.literal("pho-future"),
+    after_at: cue,
+    answer_at: cue,
+    new_at: cue,
+    zero_at: cue,
+    good_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The term, named at name_at: while learning a cracked pipe drips answers into the machine (learn_at);
+    // when it must guess the pipe is dry (real_at). (src/scenes/Pho.tsx)
+    type: z.literal("pho-leak"),
+    name_at: cue,
+    learn_at: cue,
+    real_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A cloth drops over the calls column (cover_at); the score rolls from 100% to 85% (score_at), a real guess (real_at). (src/scenes/Pho.tsx)
+    type: z.literal("pho-fix"),
+    cover_at: cue,
+    score_at: cue,
+    real_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A bearded man walks in: red lamp (red_at), three neighbours' unpaid bills (owe_at), the beard comes off
+    // (pull_at), it is the man in sunglasses (who_at), who ends up washing bowls (wash_at). (src/scenes/Pho.tsx)
+    type: z.literal("pho-beard"),
+    red_at: cue,
+    owe_at: cue,
+    pull_at: cue,
+    who_at: cue,
+    wash_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A machine shows off its 100% on a podium (proud_at); the curtain lifts at curtain_at: its eye is on the answers. (src/scenes/Pho.tsx)
+    type: z.literal("pho-peek"),
+    proud_at: cue,
+    curtain_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

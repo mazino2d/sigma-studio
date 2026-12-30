@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "pho";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -632,11 +632,27 @@ const ProphetIcon = ({ t }: { t: number }) => (
   </g>
 );
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon };
+// A steaming bowl of phở, chopsticks lifting the noodles.
+const PhoIcon = ({ t }: { t: number }) => {
+  const lift = Math.sin(t * 0.14) * 4;
+  return (
+    <g stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      {[30, 50, 70].map((x, i) => <path key={x} d={`M${x} ${26 - ((t * 0.5 + i * 5) % 12)} q6 -6 0 -12 q-6 -6 0 -12`} fill="none" stroke="#fff" strokeWidth="5" />)}
+      <ellipse cx="50" cy="50" rx="40" ry="13" fill="#FDE68A" />
+      {[34, 40, 46].map((x) => <path key={x} d={`M${x} 50 Q${x + 3} 42 ${x + 4} ${32 + lift}`} fill="none" stroke="#fff" strokeWidth="4" />)}
+      <path d={`M36 ${34 + lift} L92 ${14 + lift} M38 ${40 + lift} L94 ${24 + lift}`} stroke="#B45309" strokeWidth="5" />
+      <circle cx="62" cy="50" r="6" fill="#EF4444" /><circle cx="73" cy="48" r="4" fill="#22C55E" />
+      <path d="M8 50 Q50 72 92 50 Q90 82 66 90 L64 97 H36 L34 90 Q10 82 8 50 Z" fill="#fff" />
+      <path d="M13 66 Q50 86 87 66" fill="none" stroke="#3B82F6" strokeWidth="5" />
+    </g>
+  );
+};
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, pho: PhoIcon };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, pho: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

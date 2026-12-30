@@ -1,0 +1,217 @@
+id: pho-debt
+title: "Máy đoán đúng 100% ai quỵt nợ, sao quán suýt sập?"
+category: ml
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Leakage_(machine_learning)
+  - https://ibm.com/think/topics/data-leakage-machine-learning
+  - https://h2o.ai/wiki/target-leakage/
+cover:
+  text: "Máy đúng *100%*, | quán *suýt sập*?"
+  sub: "Nó đã nhìn vào đâu?"
+  icon: pho
+  characters: [binh, an, phat]
+music:
+  track: curious
+  drop: eye
+# One invented story told straight through, with invented numbers:
+# - Last year's tab book: 100 customers, 20 of them never paid (80 did). Chị
+#   Bình phones only those who have already skipped, so "calls made" is above 0
+#   for exactly those 20. A machine reading that column is right on 100/100.
+# - A new customer has 0 calls, whoever they are, so the machine says "good"
+#   to everyone; 1 + 19 = 20 of them vanish at the end of the month.
+# - With that column covered it learns from what is known at the door (bowls,
+#   debts at other shops): right on 85 of 100, better than the 80 of always
+#   saying "good", and it is a real guess.
+# A column that exists only after the outcome is target leakage, one kind of
+# data leakage. The shots are in src/scenes/Pho.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A machine made of a phở pot, one big eye on a stalk: faces slide past, it stamps 'QUỴT' on the right ones, 100%; then its lamp goes green, towers of unpaid bowls grow on both sides, topple, and the shop's sign crashes"
+    shots:
+      - type: pho-hook
+        right_at: "một trăm phần trăm"
+        use_at: "đem ra dùng"
+        crash_at: "suýt sập tiệm"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "một trăm phần trăm"
+      - mood: surprised
+        at: "suýt sập tiệm"
+    hold: 0.4
+    narration: >-
+      Có một cái máy chỉ ra đúng *một trăm phần trăm* ai sẽ quỵt tiền phở, |
+      vậy mà vừa đem ra dùng, [0.3] nó làm quán *suýt sập tiệm*!
+  - id: test
+    beat: situation
+    visual: "Chị Bình's phở shop: customers slurp, bills go up on a spike; An wheels in the pot machine; then last year's tab book: a hundred faces, the eye sweeps over them and twenty turn red one by one, 20/20"
+    shots:
+      - type: pho-shop
+        tab_at: "cuối tháng mới trả"
+        machine_at: "chế cho chị"
+      - type: pho-book
+        at: "An đưa nó"
+        skipped_at: "hai mươi người"
+        right_at: "đúng hết"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "đúng hết"
+    hold: 0.3
+    narration: >-
+      Quán phở của chị Bình cho khách ăn trước, *cuối tháng mới trả*, | nên An chế cho chị một cái máy để đoán trước ai sẽ *quỵt nợ*. |
+      An đưa nó coi cuốn sổ nợ năm ngoái, có một trăm khách thì hai mươi người đã quỵt, | và nó chỉ mặt *đúng hết* cả hai mươi!
+  - id: gone
+    beat: trap
+    visual: "Customers walk in past the machine, green lamp and 'UY TÍN!' for each; a man in sunglasses eats a tower of thirty bowls; the calendar flips to the end of the month: he vanishes in a puff, then nineteen more, unpaid bills floating down; then the question to the viewer with a 3-2-1 countdown"
+    shots:
+      - type: pho-queue
+        green_at: "bật đèn xanh"
+        shades_at: "đeo kính đen"
+        gone_at: "biến mất"
+        more_at: "mười chín"
+      - type: countdown
+        at: "Vậy đố bạn"
+        question: "Máy nhìn vào đâu?"
+        options: ["Cái tô", "Cuộc gọi"]
+        seconds: 3
+    mascot:
+      - mood: happy
+      - mood: surprised
+        at: "biến mất"
+      - mood: curious
+        at: "Vậy đố bạn"
+    hold: 2
+    narration: >-
+      Chị Bình mừng quá, nên từ đó khách nào xin ghi nợ chị cũng *hỏi cái máy*, |
+      mà ai bước vô nó cũng *bật đèn xanh*, | kể cả ông khách đeo kính đen ăn một lèo ba chục tô. |
+      [thở dài] Tới cuối tháng, ông kính đen *biến mất*, | kéo theo mười chín người nữa! |
+      [0.3] Vậy đố bạn, hồi coi sổ cũ, máy *nhìn vào đâu* mà đoán trúng hết?
+  - id: eye
+    beat: trap
+    visual: "An lifts the pot's lid, light pours out, and we see through the machine's eye: the tab book's columns; the crosshair skips the bowls and locks on one covered column; the cover flies off, a phone rings: 'GỌI ĐÒI NỢ'; every row with a call turns red"
+    shots:
+      - type: pho-eye
+        look_at: "chẳng thèm đếm"
+        column_at: "một cột"
+        calls_at: "số lần gọi đòi nợ"
+        red_at: "Cứ ai bị gọi"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "số lần gọi đòi nợ"
+        big: true
+    sfx:
+      - sound: riser
+        at: "số lần gọi đòi nợ"
+    hold: 0.5
+    narration: >-
+      An mở cái máy ra coi | thì thấy nó chẳng thèm đếm khách ăn mấy tô, | nó chỉ nhìn đúng *một cột* trong cuốn sổ: |
+      [0.4] *số lần gọi đòi nợ*! | Cứ ai bị gọi đòi thì nó nói người đó quỵt.
+  - id: future
+    beat: concept
+    visual: "Three pictures in a row, in time: he eats, he runs, only then does Bình phone him; the machine stands under the first one, and its eye stalk creeps past the second into the third: 'COI TRƯỚC ĐÁP ÁN'; for a new customer the later pictures are fog, the eye finds 0 calls, and the lamp goes green"
+    shots:
+      - type: pho-future
+        after_at: "sau khi"
+        answer_at: "coi trước đáp án"
+        new_at: "Còn khách mới"
+        zero_at: "chưa ai gọi"
+        good_at: "người tốt"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "coi trước đáp án"
+      - mood: worried
+        at: "chưa ai gọi"
+    hold: 0.5
+    narration: >-
+      Mà chị Bình chỉ gọi đòi *sau khi* người ta đã quỵt, | nên cái máy đâu có đoán, nó đang *coi trước đáp án*! |
+      Còn khách mới bước vô thì *chưa ai gọi* đòi lần nào, | nên nhìn ai nó cũng tưởng là người tốt.
+  - id: term
+    beat: concept
+    visual: "'RÒ RỈ DỮ LIỆU' over 'DATA LEAKAGE'; left, while learning, a cracked pipe marked ĐÁP ÁN drips answers into the happy machine; right, when it must guess, the pipe is dry and it sweats"
+    shots:
+      - type: pho-leak
+        name_at: "rò rỉ dữ liệu"
+        learn_at: "lúc học"
+        real_at: "lúc đoán thật"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "rò rỉ dữ liệu"
+    hold: 0.7
+    narration: >-
+      Lỗi này có tên là *rò rỉ dữ liệu*, | tức là lúc học, máy được coi một thứ | mà tới lúc đoán thật thì *chưa hề có*.
+  - id: fix
+    beat: takeaway
+    visual: "An drops a cloth over the phone column; the eye goes over the columns that are left, slower, working; its score rolls down from 100% to 85%, and 'ĐOÁN THẬT' is stamped on it"
+    shots:
+      - type: pho-fix
+        cover_at: "che cái cột"
+        score_at: "tám mươi lăm phần trăm"
+        real_at: "đoán thật"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "đoán thật"
+    sfx:
+      - sound: stamp
+        at: "đoán thật"
+    hold: 0.4
+    narration: >-
+      An bèn *che cái cột* đó lại, | chỉ cho máy học những gì biết được ngay lúc khách bước vô. |
+      Giờ nó chỉ còn đúng *tám mươi lăm phần trăm*, | nhưng mà là *đoán thật*!
+  - id: beard
+    beat: takeaway
+    visual: "A man with a huge beard and sunglasses walks in; the lamp turns red, three neighbouring shops wave their unpaid bills; Bình pulls the beard off; then he is at the sink, scrubbing a mountain of bowls in the foam"
+    shots:
+      - type: pho-beard
+        red_at: "bật đèn đỏ"
+        owe_at: "ba quán bên cạnh"
+        pull_at: "giật bộ râu ra"
+        who_at: "ông kính đen"
+        wash_at: "từ đó"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "ông kính đen"
+      - mood: laugh
+        at: "rửa tô"
+    hold: 1
+    narration: >-
+      Bữa sau có một ông *râu xồm* bước vô xin ghi nợ, | thì cái máy liền *bật đèn đỏ*: | người này đang thiếu tiền *ba quán bên cạnh*! |
+      Chị Bình giật bộ râu ra… [0.4] thì ra là *ông kính đen*, | và từ đó quán có thêm một người *rửa tô*!
+  - id: peek
+    beat: takeaway
+    visual: "A machine on a podium with a gold medal, '100%' in lights, the crowd clapping; the curtain behind it lifts: its eye stalk runs round the back to a sheet marked ĐÁP ÁN"
+    shots:
+      - type: pho-peek
+        proud_at: "một trăm phần trăm"
+        curtain_at: "coi trước đáp án"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "coi trước đáp án"
+    hold: 0.7
+    narration: >-
+      Nên gặp cái máy nào khoe đúng *một trăm phần trăm*, thì bạn khoan hãy phục nó, |
+      vì có khi… [0.4] nó *coi trước đáp án* rồi!
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Còn muốn coi trước mấy chiêu lừa của số liệu | thì bạn nhớ *theo dõi Sigma* nha!
