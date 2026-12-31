@@ -33,7 +33,7 @@ const over = (frame: number, at: number, length: number) => smooth(interpolate(f
 
 // --- the cast and props --------------------------------------------------------
 
-const Mark = ({ x, y, s = 1, ok }: { x: number; y: number; s?: number; ok: boolean }) =>
+export const Mark = ({ x, y, s = 1, ok }: { x: number; y: number; s?: number; ok: boolean }) =>
   s > 0.01 ? (
     <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
       {[[ink, 13], [ok ? "#22C55E" : red, 7.5]].map(([stroke, width]) => (
@@ -42,7 +42,7 @@ const Mark = ({ x, y, s = 1, ok }: { x: number; y: number; s?: number; ok: boole
     </g>
   ) : null;
 
-const Sign = ({ x, y, w, h = 56, text, size, fill = colors.main, scale, tilt = -2, color = ink }: { x: number; y: number; w: number; h?: number; text: string; size: number; fill?: string; scale: number; tilt?: number; color?: string }) =>
+export const Sign = ({ x, y, w, h = 56, text, size, fill = colors.main, scale, tilt = -2, color = ink }: { x: number; y: number; w: number; h?: number; text: string; size: number; fill?: string; scale: number; tilt?: number; color?: string }) =>
   scale > 0.01 ? (
     <g transform={`translate(${x} ${y}) scale(${scale}) rotate(${tilt})`}>
       <rect x={-w / 2 + 6} y={-h / 2 + 6} width={w} height={h} rx={11} fill={ink} />
@@ -51,13 +51,13 @@ const Sign = ({ x, y, w, h = 56, text, size, fill = colors.main, scale, tilt = -
     </g>
   ) : null;
 
-const Rays = ({ x, y, frame, fill, opacity = 0.7 }: { x: number; y: number; frame: number; fill: string; opacity?: number }) => (
+export const Rays = ({ x, y, frame, fill, opacity = 0.7 }: { x: number; y: number; frame: number; fill: string; opacity?: number }) => (
   <g transform={`translate(${x} ${y})`} opacity={opacity}>
     {Array.from({ length: 14 }, (_, i) => <path key={i} d="M0 0 L-26 -460 L26 -460 Z" transform={`rotate(${i * 25.7 + frame * 0.4})`} fill={fill} />)}
   </g>
 );
 
-const Bill = ({ x, y, tilt = 0, s = 1 }: { x: number; y: number; tilt?: number; s?: number }) => (
+export const Bill = ({ x, y, tilt = 0, s = 1 }: { x: number; y: number; tilt?: number; s?: number }) => (
   <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${s})`} stroke={ink} strokeWidth={2}>
     <rect x={-17} y={-9} width={34} height={18} rx={2.5} fill={green} />
     <circle r={5} fill="#DCFCE7" strokeWidth={1.6} />

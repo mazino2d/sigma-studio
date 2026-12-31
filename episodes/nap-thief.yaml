@@ -1,0 +1,215 @@
+id: nap-thief
+title: "3 giờ sáng bị khóa tiền, còn trộm thì được cho qua?"
+category: real-world
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://en.wikipedia.org/wiki/Anomaly_detection
+  - https://www.profsandhu.com/cs5323_s17/a15-chandola.pdf
+  - https://vnexpress.net/hoi-ha-cho-hoa-dem-ha-noi-2285292.html
+cover:
+  text: "3 giờ sáng: | *khóa chủ*, | *tha trộm*?"
+  sub: "Vì máy chỉ nhìn đồng hồ"
+  icon: guard-dog
+  characters: [binh, cuong]
+music:
+  track: playful
+  drop: nap
+# One invented story told straight through; the app, the people and the numbers
+# are made up.
+# - The app's only rule looks at the clock: a transfer at 3 a.m. is locked,
+#   anything else passes. It locks a florist who has bought at the night market
+#   at 3 a.m. for ten years, and passes a thief who waits for 3 p.m.
+# - 3 p.m. is an ordinary hour for most people, but Bác Cường naps until four
+#   every day, so for him it is the odd one: 3 a.m. and 3 p.m. sit opposite each
+#   other on a 24-hour dial, and so do the two people's habits.
+# - The fix compares each person with their own past, not with everyone else:
+#   anomaly detection with a baseline per person. Unusual is not proof, so the
+#   app then asks (the last scene).
+# The English name is only shown, never read. The shots are in
+# src/scenes/Watchdog.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "Two pictures side by side: at the night flower market a padlock slams onto Bình's phone; in bright daylight a thief strolls through a raised barrier with a sack of 50 million, green light"
+    shots:
+      - type: watch-hook
+        lock_at: "khóa sạch tiền"
+        thief_at: "còn tên trộm"
+        pass_at: "cho qua"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "khóa sạch tiền"
+      - mood: surprised
+        at: "cho qua"
+    hold: 0.4
+    narration: >-
+      Ba giờ sáng, chị Bình đang mua hoa thì cái app *khóa sạch tiền* của chị, |
+      còn tên trộm lấy *năm mươi triệu* của bác Cường, | [0.3] thì nó lại *cho qua*! |
+  - id: rule
+    beat: situation
+    visual: "A sleeping town under the moon; a guard with a clock for a head stands by a barrier; his only rule on a board; the windows go dark one by one; a thief tiptoes up and the barrier slams down"
+    shots:
+      - type: watch-rule
+        rule_at: "ba giờ sáng"
+        lock_at: "khóa ngay"
+        sleep_at: "ngủ hết"
+        thief_at: "chỉ có trộm"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "chỉ có trộm"
+    hold: 0.3
+    narration: >-
+      Chuyện là cái app này chỉ có *đúng một luật*: | ai chuyển tiền lúc ba giờ sáng thì khóa ngay, |
+      vì giờ đó người ta ngủ hết rồi, *chỉ có trộm* là còn thức thôi! |
+  - id: market
+    beat: trap
+    visual: "The night flower market: lamps swinging, buckets of flowers, scooters loaded with flowers riding by; a calendar flips through ten years; Bình, arms full of flowers, pays; a padlock drops on her phone, the flowers fly up, the seller waits with his hand out"
+    shots:
+      - type: watch-market
+        years_at: "mười năm nay"
+        lock_at: "tài khoản bị khóa"
+        stuck_at: "ôm một đống hoa"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "tài khoản bị khóa"
+    hold: 0.3
+    narration: >-
+      Mà chị Bình bán hoa, nên *mười năm nay*, đêm nào chị cũng ra chợ lúc ba giờ sáng để lấy hàng. |
+      Đang trả tiền thì *tài khoản bị khóa*, | [thở dài] thế là chị đứng giữa chợ ôm một đống hoa, mà không có tiền trả! |
+  - id: thief
+    beat: trap
+    visual: "Bác Cường snores in his hammock; a thief lifts the phone off the stool beside him; then the guard's gate: night turns to day and the clock head spins from three to three while the thief waits on his sack; the barrier lifts, green light, he strolls through"
+    shots:
+      - type: watch-steal
+        steal_at: "chôm được"
+      - type: watch-gate
+        at: "mà hắn khôn lắm"
+        day_at: "ba giờ chiều"
+        open_at: "mở cổng"
+      - type: countdown
+        at: "Vậy đố bạn"
+        question: "3 giờ chiều: đáng ngờ?"
+        options: ["Có!", "Không!"]
+        seconds: 3
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "mở cổng"
+      - mood: curious
+        at: "Vậy đố bạn"
+    hold: 2
+    narration: >-
+      Còn tên trộm thì *chôm được* điện thoại của bác Cường, | mà hắn khôn lắm, hắn chờ tới tận *ba giờ chiều* mới bấm chuyển tiền. |
+      Cái app thấy giữa ban ngày thì *mở cổng* cho hắn đi luôn! |
+      [0.3] Vậy đố bạn, ba giờ chiều thì có gì *đáng ngờ* không? |
+  - id: nap
+    beat: concept
+    visual: "A 24-hour dial, night on top and day below: everyone's transfers are scattered all over the day; they fly off and thirty of Cường's drop in, all in the morning; a pink nap zone lights up from one to four; then one red dot lands right in the middle of it"
+    shots:
+      - type: watch-dial
+        his_at: "bác Cường"
+        nap_at: "ngủ một giấc"
+        odd_at: "ba giờ chiều"
+        who_at: "ai đang bấm"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "ngủ một giấc"
+      - mood: surprised
+        at: "ai đang bấm"
+    sfx:
+      - sound: riser
+        at: "ai đang bấm"
+    hold: 0.9
+    narration: >-
+      Với người khác thì không, | nhưng mà *bác Cường* thì trưa nào cũng *ngủ một giấc* tới bốn giờ mới dậy. |
+      Vậy mà ba giờ chiều, tiền của bác lại tự chạy đi, | [0.5] thì *ai đang bấm* vậy? |
+  - id: dog
+    beat: concept
+    visual: "An wheels the clock guard away and a yellow dog trots in; two small dials float over it, Bình's with its dots at three in the morning and Cường's with his in the morning; her new dot lands among hers and the dog wags; his lands alone and the dog barks the picture shaking"
+    shots:
+      - type: watch-dog
+        dog_at: "con chó canh cửa"
+        habit_at: "thói quen"
+        wag_at: "vẫy đuôi"
+        bark_at: "sủa ầm lên"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "vẫy đuôi"
+      - mood: surprised
+        at: "sủa ầm lên"
+    hold: 0.5
+    narration: >-
+      An bèn đuổi cái luật đó đi, rồi thay bằng một *con chó canh cửa*, | nó nhớ *thói quen* của từng người một. |
+      Chị Bình chuyển tiền lúc ba giờ sáng thì nó *vẫy đuôi*, | còn tiền của bác Cường mà chạy lúc ba giờ chiều thì nó *sủa ầm lên*! |
+  - id: term
+    beat: concept
+    visual: "'ANOMALY DETECTION' and its Vietnamese name; below, cards of Cường's days ride past the dog's magnifying glass, each the same; today's card has a thief on it and lights up red; a crowd of other people is crossed out, the row of his own days is framed"
+    shots:
+      - type: watch-term
+        name_at: "phát hiện bất thường"
+        odd_at: "khác hẳn mọi ngày"
+        self_at: "của chính bạn"
+        others_at: "người khác"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "phát hiện bất thường"
+    hold: 0.7
+    narration: >-
+      Cách này có tên là *phát hiện bất thường*, | tức là máy đi tìm chuyện gì *khác hẳn mọi ngày*, |
+      mà là mọi ngày *của chính bạn*, chứ không phải của người khác. |
+  - id: catch
+    beat: takeaway
+    visual: "The alley at nap time again: the thief presses the phone, the dog bursts out of the screen barking, windows fly open with startled neighbours; Cường leaps up, the hammock spins and wraps the thief up like a spring roll, 50 million rains back"
+    shots:
+      - type: watch-catch
+        press_at: "bấm chuyển"
+        bark_at: "sủa vang"
+        up_at: "bật dậy"
+        wrap_at: "gói gọn hắn"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "sủa vang"
+      - mood: laugh
+        at: "gói gọn hắn"
+    hold: 1
+    narration: >-
+      Hôm sau, tên trộm *quen đường cũ* lại mò tới, | mà hắn vừa bấm chuyển thì cái điện thoại *sủa vang* cả xóm, |
+      bác Cường đang ngủ cũng *bật dậy*… | [0.4] rồi *gói gọn hắn* trong cái võng! |
+  - id: ask
+    beat: takeaway
+    visual: "An's counter: every day one cup of instant noodles; today a giant pink teddy bear rolls in; the dog tilts its head on the phone and asks 'CÓ PHẢI BẠN KHÔNG?'; An, hearts in his eyes, taps 'TÔI ĐÂY!'"
+    shots:
+      - type: watch-ask
+        ask_at: "có phải bạn không"
+        why_at: "không giống bạn"
+    mascot:
+      - mood: neutral
+      - mood: laugh
+        at: "không giống bạn"
+    hold: 0.9
+    narration: >-
+      Nên lần tới, bạn mua cái gì mà app cứ hỏi lại *có phải bạn không*, | thì bạn khoan bực mình, |
+      có khi tại hôm nay… [0.3] bạn *không giống bạn* cho lắm! |
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Còn nếu muốn có thêm một thói quen tốt, | thì bạn nhớ *theo dõi Sigma* nha! |
