@@ -25,6 +25,7 @@ import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, 
 import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
 import { ProphetFunnel, ProphetGrab, ProphetKnock, ProphetOffer, ProphetPile, ProphetSieve, ProphetSplit, ProphetTexts } from "./Prophet";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
+import { WatchHook, WatchRule, WatchMarket, WatchSteal, WatchGate, WatchDial, WatchDog, WatchTerm, WatchCatch, WatchAsk } from "./Watchdog";
 
 export type Cue = (phrase?: string) => number | undefined;
 export type Props<T extends Shot["type"]> = {
@@ -643,6 +644,26 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <ProphetPile shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "prophet-knock":
       return <ProphetKnock shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-hook":
+      return <WatchHook shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-rule":
+      return <WatchRule shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-market":
+      return <WatchMarket shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-steal":
+      return <WatchSteal shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-gate":
+      return <WatchGate shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-dial":
+      return <WatchDial shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-dog":
+      return <WatchDog shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-term":
+      return <WatchTerm shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-catch":
+      return <WatchCatch shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "watch-ask":
+      return <WatchAsk shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
