@@ -50,7 +50,7 @@ Each idea has a `category` (the video's header chip and its YouTube playlist, `C
 
 | # | Idea | The insight | Formats | Keywords | Video |
 | --- | --- | --- | --- | --- | --- |
-| 21 | Anomaly detection | Two people send money at 3 a.m.: unusual means unusual for you, not for others | Đố bạn, two sides | bất thường, lừa đảo | |
+| 21 | Anomaly detection | Two people send money at 3 a.m.: unusual means unusual for you, not for others | Đố bạn, two sides | bất thường, lừa đảo | nap-thief |
 | 22 | Your data knows you | A shop knew a customer was pregnant before her family, from small buying habits | Story with a twist, rewind | dữ liệu, quyền riêng tư | |
 | 23 | Benford's law | Real numbers start with 1 six times as often as 9, which is how faked accounts get caught | Đố bạn, live experiment | thống kê, lừa đảo | |
 | 24 | Anonymous isn't anonymous | Birth date, sex and postcode alone pick out 87% of Americans | Myth-buster, Đố bạn | quyền riêng tư, dữ liệu | |

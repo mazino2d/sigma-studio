@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "pho"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "guard-dog", "pho"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -1173,6 +1173,106 @@ export const shotSchema = z.discriminatedUnion("type", [
     knock_at: cue,
     open_at: cue,
     police_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Two pictures: a padlock on Bình's phone at the night market at lock_at, and a thief
+    // (from thief_at) strolling through a raised barrier with 50 million at pass_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-hook"),
+    lock_at: cue,
+    thief_at: cue,
+    pass_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A sleeping town and the guard with a clock for a head: his one rule at rule_at, the
+    // barrier slams at lock_at, windows go dark from sleep_at, a thief is stopped at thief_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-rule"),
+    rule_at: cue,
+    lock_at: cue,
+    sleep_at: cue,
+    thief_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The night flower market: ten years flip by from years_at, a padlock drops on
+    // Bình's phone at lock_at, and she is stuck under her flowers at stuck_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-market"),
+    years_at: cue,
+    lock_at: cue,
+    stuck_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Bác Cường asleep in his hammock; a thief takes his phone at steal_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-steal"),
+    steal_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The thief waits at the guard's barrier from night until 3 p.m. at day_at; it opens at
+    // open_at and he walks through. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-gate"),
+    day_at: cue,
+    open_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A 24-hour dial of transfers, night on top: everyone's, then from his_at only Bác
+    // Cường's, all in the morning; his nap at nap_at, one red dot in it at odd_at, and who it is at who_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-dial"),
+    his_at: cue,
+    nap_at: cue,
+    odd_at: cue,
+    who_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The clock guard is wheeled off and a dog trots in at dog_at; two people's dials at
+    // habit_at; it wags at Bình's 3 a.m. at wag_at and barks at Cường's 3 p.m. at bark_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-dog"),
+    dog_at: cue,
+    habit_at: cue,
+    wag_at: cue,
+    bark_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The term, named at name_at over a row of one person's days: today's is the odd one at
+    // odd_at, the days are framed at self_at, other people crossed out at others_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-term"),
+    name_at: cue,
+    odd_at: cue,
+    self_at: cue,
+    others_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Nap time again: the thief presses at press_at, the dog bursts out of the phone at
+    // bark_at, Cường jumps up at up_at and the hammock wraps the thief at wrap_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-catch"),
+    press_at: cue,
+    bark_at: cue,
+    up_at: cue,
+    wrap_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An buys one cup of noodles every day, and today a giant teddy bear; the dog asks at
+    // ask_at; An is in love at why_at. (src/scenes/Watchdog.tsx)
+    type: z.literal("watch-ask"),
+    ask_at: cue,
+    why_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

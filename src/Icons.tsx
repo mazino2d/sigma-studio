@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "pho";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "guard-dog" | "pho";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -632,6 +632,25 @@ const ProphetIcon = ({ t }: { t: number }) => (
   </g>
 );
 
+// A guard dog in a cap, barking.
+const GuardDog = ({ t }: { t: number }) => {
+  const bark = Math.max(0, Math.sin(t * 0.5));
+  return (
+    <g stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      {[0, 1].map((i) => <path key={i} d={`M${84 + i * 7} ${50 - i * 6} Q${90 + i * 9} 62 ${84 + i * 7} ${74 + i * 6}`} fill="none" strokeWidth="4" opacity={bark > 0.3 ? 1 : 0.15} />)}
+      <path d="M22 34 Q6 40 10 66 Q22 70 27 52 Z M68 34 Q84 40 80 66 Q68 70 63 52 Z" fill="#B45309" />
+      <circle cx="45" cy="52" r="28" fill="#F59E0B" />
+      <ellipse cx="45" cy="66" rx="18" ry={13 + bark * 3} fill="#fff" />
+      <ellipse cx="45" cy="73" rx="8" ry={2 + bark * 6} fill="#7F1D1D" />
+      <ellipse cx="45" cy="59" rx="6" ry="4.5" fill={ink} />
+      <circle cx="34" cy="47" r="4" fill={ink} /><circle cx="56" cy="47" r="4" fill={ink} />
+      <path d="M20 32 Q22 8 45 8 Q68 8 70 32 Z" fill="#1D4ED8" />
+      <path d="M16 32 Q45 24 74 32 L70 39 Q45 31 20 39 Z" fill={ink} />
+      <circle cx="45" cy="20" r="5" fill="#FACC15" />
+    </g>
+  );
+};
+
 // A steaming bowl of phở, chopsticks lifting the noodles.
 const PhoIcon = ({ t }: { t: number }) => {
   const lift = Math.sin(t * 0.14) * 4;
@@ -648,11 +667,11 @@ const PhoIcon = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, pho: PhoIcon };
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, "guard-dog": GuardDog, pho: PhoIcon };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, pho: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, "guard-dog": colors.sky, pho: colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

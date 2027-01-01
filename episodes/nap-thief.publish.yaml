@@ -1,0 +1,10 @@
+title: "3 giờ sáng bị khóa tiền, còn trộm thì được cho qua?"
+schedule: "2027-01-03 19:30"   # a day after pho-debt
+description: |-
+  Cái app chỉ có đúng một luật: ai chuyển tiền lúc 3 giờ sáng thì khóa. Vậy là chị Bình đang mua hoa ở chợ đêm thì bị khóa sạch tiền, còn tên trộm chờ tới 3 giờ chiều thì đi qua ngon lành!
+  Muốn bắt được hắn, máy phải nhớ thói quen của từng người. Đó là anomaly detection (phát hiện bất thường). Nhân vật và số liệu là hư cấu.
+keywords: [data science, anomaly detection, phát hiện bất thường, lừa đảo, thống kê]
+comments:
+  - text: "Nói thật đi, lúc đầu bạn chọn Có hay Không? 👇"
+  - at: +1d
+    text: "Đố thêm: bác Cường đi du lịch nước ngoài, 3 giờ chiều vẫn thức mà mua sắm, thì con chó có sủa oan không? 😉"
