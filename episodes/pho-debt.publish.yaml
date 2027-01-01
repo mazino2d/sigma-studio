@@ -1,0 +1,10 @@
+title: "Máy đoán đúng 100% ai quỵt nợ, sao quán suýt sập?"
+schedule: "2027-01-02 19:30"   # a day after fake-prophet
+description: |-
+  An chế cho quán phở chị Bình một cái máy đoán ai sẽ quỵt nợ. Thử trên sổ cũ thì đúng 100%, vậy mà đem ra dùng thật thì quán suýt sập tiệm!
+  Thủ phạm là data leakage (rò rỉ dữ liệu): lúc học, máy được coi một thứ mà lúc đoán thật chưa hề có. Nhân vật và số liệu là hư cấu.
+keywords: [data science, machine learning, data leakage, rò rỉ dữ liệu, AI]
+comments:
+  - text: "Thú thật đi, lúc đầu bạn chọn Cái tô hay Cuộc gọi? 👇"
+  - at: +1d
+    text: "Đố thêm: máy đoán ai sắp nghỉ việc mà lại nhìn cột “ngày trả thẻ nhân viên” thì có bị rò rỉ không? 😉"

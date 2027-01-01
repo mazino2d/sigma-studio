@@ -23,6 +23,7 @@ import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, Tw
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
 import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
+import { PhoBeard, PhoBook, PhoEye, PhoFix, PhoFuture, PhoHook, PhoLeak, PhoPeek, PhoQueue, PhoShop } from "./Pho";
 import { ProphetFunnel, ProphetGrab, ProphetKnock, ProphetOffer, ProphetPile, ProphetSieve, ProphetSplit, ProphetTexts } from "./Prophet";
 import { Bumpy, Fleet, Flood, Fund, Pullback, Stall } from "./Insurance";
 import { WatchHook, WatchRule, WatchMarket, WatchSteal, WatchGate, WatchDial, WatchDog, WatchTerm, WatchCatch, WatchAsk } from "./Watchdog";
@@ -664,6 +665,26 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <WatchCatch shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "watch-ask":
       return <WatchAsk shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-hook":
+      return <PhoHook shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-shop":
+      return <PhoShop shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-book":
+      return <PhoBook shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-queue":
+      return <PhoQueue shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-eye":
+      return <PhoEye shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-future":
+      return <PhoFuture shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-leak":
+      return <PhoLeak shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-fix":
+      return <PhoFix shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-beard":
+      return <PhoBeard shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "pho-peek":
+      return <PhoPeek shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
