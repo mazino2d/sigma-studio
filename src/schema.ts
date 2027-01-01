@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "guard-dog", "pho"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "guard-dog", "pho", "tie-robot"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -1372,6 +1372,118 @@ export const shotSchema = z.discriminatedUnion("type", [
     type: z.literal("pho-peek"),
     proud_at: cue,
     curtain_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A robot judge hiring a guard for a gold shop: it lifts its red paddle for a champion (no_at), a
+    // spring glove knocks her out (out_at), a thief in a necktie strolls in (thief_at) and is hired (yes_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-hook"),
+    no_at: cue,
+    out_at: cue,
+    thief_at: cue,
+    yes_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The boss swears a machine cannot be biased (fair_at) and throws his old files into the robot from
+    // old_at, hired ones, then rejected ones (no_at), until it has learned (done_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-teach"),
+    fair_at: cue,
+    old_at: cue,
+    no_at: cue,
+    done_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Chị Bình smashes ten bricks (chop_at), red paddle (no_at); a masked man in a tie tiptoes in
+    // (man_at), green paddle (yes_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-test"),
+    chop_at: cue,
+    no_at: cue,
+    man_at: cue,
+    yes_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Spot the difference: her and him side by side under a moving magnifying glass, with a countdown
+    // of `seconds` to the end of the shot. (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-quiz"),
+    seconds: z.number().int().min(1).max(5).default(3),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The robot tosses the thief the keys (key_at), at night the gold flies into his sack; in the
+    // morning (morning_at) the boss finds the shop empty (empty_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-heist"),
+    key_at: cue,
+    morning_at: cue,
+    empty_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An opens the old files, 14 hired and 14 rejected people; the neckties of the hired light up at
+    // tie_at, and the boss owns up at boss_at. (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-files"),
+    tie_at: cue,
+    boss_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Inside the robot's head: skill goes into the bin (skill_at), a curtain opens on a little boss at
+    // the lever under a giant necktie (habit_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-head"),
+    skill_at: cue,
+    habit_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The same Bình, turned away; An throws her a necktie (tie_at) and the robot hires her (yes_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-proof"),
+    tie_at: cue,
+    yes_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The term, named at name_at; the boss feeds one old decision into the robot (old_at), copies pour
+    // out on a belt (copy_at), and a crowd cheers how fair it is (fair_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-term"),
+    name_at: cue,
+    old_at: cue,
+    copy_at: cue,
+    fair_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The boss hires Bình; the thief creeps back at night (in_at), she throws him (throw_at), ties him
+    // up (tie_at) with his own necktie (punch_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-catch"),
+    in_at: cue,
+    throw_at: cue,
+    tie_at: cue,
+    punch_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The necktie stands for sex, age or home town (gender_at, age_at, home_at); then one person twice,
+    // only the age changed (change_at): the robot changes its mind (flip_at), so it is biased (bias_at). (src/scenes/GoldShop.tsx)
+    type: z.literal("gold-real"),
+    gender_at: cue,
+    age_at: cue,
+    home_at: cue,
+    change_at: cue,
+    flip_at: cue,
+    bias_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

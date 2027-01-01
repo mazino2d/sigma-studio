@@ -1,0 +1,215 @@
+id: gold-guard
+title: "Máy loại nhà vô địch võ thuật, nhận luôn tên trộm?"
+category: ml
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://www.brookings.edu/articles/challenges-for-mitigating-bias-in-algorithmic-hiring/
+  - https://arxiv.org/pdf/1902.03731
+  - https://en.wikipedia.org/wiki/Algorithmic_bias
+cover:
+  text: "Loại *vô địch*, | nhận *tên trộm*?"
+  sub: "Nó học thói đó từ ai?"
+  icon: tie-robot
+  characters: [binh, sep]
+music:
+  track: playful
+  drop: proof
+# One invented story told straight through; the shop, the people and the files
+# are made up.
+# - A gold shop's boss wants a fair guard picker, so a machine learns from his
+#   own ten years of decisions. He only ever hired people in a tie, so "wears a
+#   tie" splits the old files perfectly (14 hired with, 14 rejected without) and
+#   that is what it learns: not who is good, but who he liked.
+# - The proof changes one thing and nothing else: the same woman with a tie on
+#   is hired. That an answer flips when only that feature changes is how to
+#   catch it; the reverse (no flip, so it is fair) is not claimed.
+# - Out of the story the tie stands for sex, age or home town.
+# The English name is only shown, never read. The shots are in
+# src/scenes/GoldShop.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A glittering gold shop hiring a guard: a robot judge with two paddles; a martial arts champion poses with her cup, LOẠI, a spring glove sends her flying out; a masked thief in a necktie strolls in with his sack, NHẬN, confetti"
+    shots:
+      - type: gold-hook
+        no_at: "nó loại"
+        out_at: "vô địch"
+        thief_at: "rồi nhận"
+        yes_at: "tên trộm"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "tên trộm"
+    hold: 0.5
+    narration: >-
+      Có một tiệm vàng nhờ máy chọn bảo vệ cho *công bằng*, | vậy mà nó loại *nhà vô địch võ thuật*, |
+      [0.3] rồi nhận luôn… *tên trộm*! |
+  - id: teach
+    beat: situation
+    visual: "The boss says a machine cannot be biased; he throws ten years of files into it, green-stamped ones, then red-stamped ones; its eyes roll, a bar fills up, HỌC XONG"
+    shots:
+      - type: gold-teach
+        fair_at: "thiên vị"
+        old_at: "hồ sơ"
+        no_at: "đã loại"
+        done_at: "mà chọn"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "học theo đó"
+    hold: 0.3
+    narration: >-
+      Chuyện là ông sếp nghĩ máy thì làm gì biết *thiên vị*, |
+      nên ông đưa cho nó hồ sơ *mười năm qua*, ông đã nhận ai, đã loại ai, | rồi bảo nó cứ *học theo đó* mà chọn. |
+  - id: test
+    beat: trap
+    visual: "Chị Bình in her white suit and black belt smashes ten bricks; the robot lifts its red paddle; a masked man in a tie tiptoes in whistling, green paddle, confetti; then the two side by side under a magnifying glass, 3-2-1"
+    shots:
+      - type: gold-test
+        chop_at: "vỡ mười viên"
+        no_at: "loại"
+        man_at: "ông lạ mặt"
+        yes_at: "nhận"
+      - type: gold-quiz
+        at: "Vậy đố bạn"
+        seconds: 3
+    mascot:
+      - mood: happy
+      - mood: worried
+        at: "loại"
+      - mood: surprised
+        at: "nhận"
+      - mood: curious
+        at: "Vậy đố bạn"
+    hold: 2.2
+    narration: >-
+      Chị Bình bước vào, chặt một phát *vỡ mười viên gạch*, | vậy mà cái máy hô: *loại*! |
+      Tới lượt một ông lạ mặt, chưa kịp làm gì hết, | thì nó hô: *nhận*! |
+      [0.3] Vậy đố bạn, ông này có cái gì mà *chị Bình không có*? |
+  - id: heist
+    beat: trap
+    visual: "The robot tosses him the keys; night, the gold flies off the shelves into his sack; morning, the boss walks into an empty shop, a spider on its thread"
+    shots:
+      - type: gold-heist
+        key_at: "chìa khóa"
+        morning_at: "sáng hôm sau"
+        empty_at: "không còn"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "không còn"
+    hold: 0.6
+    narration: >-
+      Nó giao luôn *chìa khóa* cho ông ta, | [thở dài] và sáng hôm sau, cả tiệm vàng *không còn một chỉ*! |
+  - id: files
+    beat: concept
+    visual: "An opens the box of old files, they fly up into two groups, hired and rejected; the ties of the hired light up red one after another; the boss pops up: CÀ VẠT LÀ TIN; then inside the robot's head: the champion's cup goes into the bin, a curtain opens, and a little boss sits there at the lever under a giant tie"
+    shots:
+      - type: gold-files
+        tie_at: "thắt cà vạt"
+        boss_at: "tại ông sếp"
+      - type: gold-head
+        at: "Vậy là cái máy"
+        skill_at: "ai giỏi"
+        habit_at: "cái tật"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "thắt cà vạt"
+      - mood: aha
+        at: "cái tật"
+        big: true
+    sfx:
+      - sound: riser
+        at: "cái tật"
+    hold: 0.7
+    narration: >-
+      An mở đống hồ sơ cũ ra coi thì mới té ngửa: | mười năm nay, người nào được nhận cũng *thắt cà vạt*, | tại ông sếp cứ thấy cà vạt là tin! |
+      Vậy là cái máy đâu có học coi *ai giỏi*, | [0.4] nó học đúng *cái tật của ông sếp*! |
+  - id: proof
+    beat: concept
+    visual: "The same Bình in front of the robot, red paddle up; An throws a necktie, it lands round her neck; green paddle, rays, confetti"
+    shots:
+      - type: gold-proof
+        tie_at: "thắt thêm"
+        yes_at: "nhận"
+    mascot:
+      - mood: curious
+      - mood: surprised
+        at: "nhận"
+    hold: 0.8
+    narration: >-
+      Bạn chưa tin hả? | Vẫn là chị Bình đó, An chỉ *thắt thêm cho chị cái cà vạt*… | [0.5] thì cái máy hô: *nhận*! |
+  - id: term
+    beat: concept
+    visual: "'THIÊN LỆCH THUẬT TOÁN' and 'ALGORITHMIC BIAS'; the boss feeds one old decision into the robot, and copies of it pour out on a belt, faster and faster; a halo drops on the robot, the crowd below cheers how fair it is"
+    shots:
+      - type: gold-term
+        name_at: "thiên lệch thuật toán"
+        old_at: "quyết định cũ"
+        copy_at: "chép luôn"
+        fair_at: "công bằng"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "thiên lệch thuật toán"
+      - mood: worried
+        at: "công bằng"
+    hold: 0.7
+    narration: >-
+      Lỗi này có tên là *thiên lệch thuật toán*, | tức là máy học từ quyết định cũ của con người, |
+      thì nó chép luôn cả *thành kiến cũ*, | mà ai cũng tưởng nó công bằng lắm! |
+  - id: catch
+    beat: takeaway
+    visual: "The red-faced boss puts a guard's cap on Bình; night, new gold on the shelves, the thief tiptoes back in; she flips him over her head, he lands flat, and she ties him up like a parcel with his own necktie"
+    shots:
+      - type: gold-catch
+        in_at: "tên trộm"
+        throw_at: "quật"
+        tie_at: "trói gọn"
+        punch_at: "cái cà vạt"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "quật"
+      - mood: laugh
+        at: "cái cà vạt"
+    hold: 1
+    narration: >-
+      Ông sếp ngượng quá, bèn mời chị Bình vào làm liền. | Tuần sau, tên trộm *quen đường cũ* lại mò tới, |
+      thì bị chị quật cho một phát, rồi trói gọn bằng… | [0.5] chính *cái cà vạt* của hắn! |
+  - id: real
+    beat: takeaway
+    visual: "The giant tie swings on a hook; out of it drop three cards: sex, age, home town; then one person twice, everything the same but the age: the robot lifts green for one and red for the other, THIÊN VỊ"
+    shots:
+      - type: gold-real
+        gender_at: "giới tính"
+        age_at: "tuổi tác"
+        home_at: "quê quán"
+        change_at: "chỉ đổi đúng"
+        flip_at: "đổi ý"
+        bias_at: "thiên vị"
+    mascot:
+      - mood: worried
+      - mood: aha
+        at: "đổi ý"
+    hold: 0.8
+    narration: >-
+      Còn ngoài đời, cái cà vạt đó có khi là *giới tính*, *tuổi tác*, hay *quê quán* của bạn. |
+      Nên nếu bạn chỉ đổi đúng một thứ đó, mà máy *đổi ý* liền, | thì nó đang thiên vị rồi đó! |
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Còn muốn khỏi bị cái cà vạt nào lừa nữa, | thì bạn nhớ *theo dõi Sigma* nha! |

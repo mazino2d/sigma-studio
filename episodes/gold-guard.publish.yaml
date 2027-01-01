@@ -1,0 +1,10 @@
+title: "Máy loại nhà vô địch võ thuật, nhận luôn tên trộm?"
+schedule: "2027-01-04 19:30"   # a day after nap-thief
+description: |-
+  Tiệm vàng nhờ máy chọn bảo vệ cho công bằng, vậy mà nó loại chị Bình đai đen rồi giao chìa khóa cho tên trộm. Mở hồ sơ cũ ra mới biết nó học thói đó từ ai!
+  Đó là algorithmic bias (thiên lệch thuật toán): máy học từ quyết định cũ của con người thì chép luôn cả thành kiến cũ. Nhân vật và số liệu là hư cấu.
+keywords: [data science, machine learning, AI, algorithmic bias, thiên lệch thuật toán, công bằng]
+comments:
+  - text: "Lúc đố, bạn có nhìn ra cái cà vạt không? 👇"
+  - at: +1d
+    text: "Đố thêm: xóa cột “cà vạt” đi, nhưng hồ sơ vẫn ghi “hay mua cà vạt ở tiệm nào”, thì máy hết thiên vị chưa? 😉"

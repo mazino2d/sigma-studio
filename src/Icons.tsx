@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "guard-dog" | "pho";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "guard-dog" | "pho" | "tie-robot";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -667,11 +667,23 @@ const PhoIcon = ({ t }: { t: number }) => {
   );
 };
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, "guard-dog": GuardDog, pho: PhoIcon };
+// A robot judge with neckties for eyes, its lamp blinking.
+const TieRobot = ({ t }: { t: number }) => (
+  <g stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M50 26 V14" strokeWidth="5" /><circle cx="50" cy="10" r="7" fill={Math.sin(t * 0.3) > 0 ? "#4ADE80" : "#EF4444"} />
+    <path d="M24 106 L28 86 H72 L76 106 Z" fill="#A78BFA" />
+    <rect x="10" y="26" width="80" height="60" rx="12" fill="#A78BFA" /><rect x="18" y="33" width="64" height="46" rx="8" fill="#312E81" />
+    {[35, 65].map((x) => (
+      <g key={x} transform={`rotate(${Math.sin(t * 0.14) * 7} ${x} 38)`}><path d={`M${x - 4} 45 L${x - 8} 65 L${x} 74 L${x + 8} 65 L${x + 4} 45 Z`} fill="#EF4444" /><path d={`M${x - 6} 38 H${x + 6} L${x + 4} 46 H${x - 4} Z`} fill="#EF4444" /></g>
+    ))}
+  </g>
+);
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, "guard-dog": GuardDog, pho: PhoIcon, "tie-robot": TieRobot };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, "guard-dog": colors.sky, pho: colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, "guard-dog": colors.sky, pho: colors.sky, "tie-robot": colors.sky,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.
