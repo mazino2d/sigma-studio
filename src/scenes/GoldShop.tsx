@@ -25,12 +25,12 @@ const PW = 394;
 const PH = 346;
 const FLOOR = 262;
 
-const useAt = (cue: Props<"gold-hook">["cue"]) => (phrase?: string) => cue(phrase) ?? NEVER;
-const Boom = ({ name, at, volume = 0.45 }: { name: string; at: number; volume?: number }) => (at < NEVER / 2 ? <Sfx name={name} delay={Math.max(0, at)} volume={volume} /> : null);
+export const useAt = (cue: Props<"gold-hook">["cue"]) => (phrase?: string) => cue(phrase) ?? NEVER;
+export const Boom = ({ name, at, volume = 0.45 }: { name: string; at: number; volume?: number }) => (at < NEVER / 2 ? <Sfx name={name} delay={Math.max(0, at)} volume={volume} /> : null);
 // 0 to 1 over `length` frames from `at`.
-const over = (frame: number, at: number, length: number) => smooth(interpolate(frame, [at, at + length], [0, 1], clamp));
+export const over = (frame: number, at: number, length: number) => smooth(interpolate(frame, [at, at + length], [0, 1], clamp));
 // A shake that starts at `at` and dies out.
-const quake = (frame: number, at: number, size = 6, length = 16) => (frame >= at ? Math.sin((frame - at) * 2.4) * size * Math.max(0, 1 - (frame - at) / length) : 0);
+export const quake = (frame: number, at: number, size = 6, length = 16) => (frame >= at ? Math.sin((frame - at) * 2.4) * size * Math.max(0, 1 - (frame - at) / length) : 0);
 
 // --- the necktie and the people ----------------------------------------------------
 
@@ -92,7 +92,7 @@ const Sack = ({ x, y, s = 1, tilt = 0 }: { x: number; y: number; s?: number; til
   </g>
 );
 
-const Confetti = ({ frame, at, x, y }: { frame: number; at: number; x: number; y: number }) =>
+export const Confetti = ({ frame, at, x, y }: { frame: number; at: number; x: number; y: number }) =>
   frame >= at ? (
     <>
       {Array.from({ length: 34 }, (_, i) => {

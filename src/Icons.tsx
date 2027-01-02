@@ -1,7 +1,7 @@
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { colors } from "./theme";
 
-export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "guard-dog" | "pho" | "tie-robot";
+export type Icon = "credit-score" | "fraud" | "ab-test" | "target" | "transfer" | "card" | "app" | "ask" | "mine" | "answer" | "balance" | "median" | "ice-cream" | "sun" | "swim" | "thermometer" | "plane" | "shield" | "snowflake" | "roulette" | "lottery" | "thief" | "candy" | "parrot" | "prophet" | "guard-dog" | "pho" | "tie-robot" | "nosy-till";
 
 const ink = colors.ink;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -679,11 +679,24 @@ const TieRobot = ({ t }: { t: number }) => (
   </g>
 );
 
-const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, "guard-dog": GuardDog, pho: PhoIcon, "tie-robot": TieRobot };
+// A till with big ears, whispering about a baby.
+const NosyTill = ({ t }: { t: number }) => (
+  <g stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+    {[-1, 1].map((d) => <g key={d} transform={`translate(${50 + d * 29} 58) scale(${d} 1) rotate(${Math.sin(t * 0.3) * 6})`}><path d="M-3 -9 Q4 -25 14 -19 Q22 -11 14 2 Q7 13 -3 9 Z" fill="#FCD9B8" /><path d="M5 -8 Q10 -14 13 -8 Q14 -2 7 1" fill="none" strokeWidth="2" /></g>)}
+    <path d="M26 106 L30 80 H70 L74 106 Z" fill="#2DD4BF" />
+    <rect x="21" y="40" width="58" height="43" rx="9" fill="#2DD4BF" /><rect x="27" y="46" width="46" height="31" rx="5" fill="#134E4A" />
+    {[40, 60].map((x) => <g key={x}><circle cx={x} cy="57" r="7" fill="#fff" /><circle cx={x + Math.sin(t * 0.1) * 2} cy="58" r="3" fill={ink} /></g>)}
+    <ellipse cx="50" cy="71" rx="5" ry={2 + Math.abs(Math.sin(t * 0.4)) * 2} fill="#F87171" strokeWidth="2" />
+    <path d="M56 32 L52 41 L66 32 Z" fill="#fff" /><ellipse cx="68" cy="19" rx="23" ry="15" fill="#fff" />
+    <circle cx="68" cy="20" r="9.5" fill="#FCD9B8" strokeWidth="2.4" /><path d="M68 10 Q64 7 69 6" fill="none" strokeWidth="2" /><circle cx="64.5" cy="19" r="1" /><circle cx="71.5" cy="19" r="1" /><circle cx="68" cy="24" r="2.4" fill="#7DD3FC" strokeWidth="1.6" />
+  </g>
+);
+
+const art = { "credit-score": CreditScore, fraud: Fraud, "ab-test": AbTest, target: Target, transfer: Transfer, card: Card, app: App, ask: Ask, mine: Mine, answer: Answer, balance: Balance, median: Median, "ice-cream": IceCream, sun: Sun, swim: Swim, thermometer: Thermometer, plane: Plane, shield: Shield, snowflake: Snowflake, roulette: RouletteIcon, lottery: Lottery, thief: Thief, candy: CandyIcon, parrot: ParrotIcon, prophet: ProphetIcon, "guard-dog": GuardDog, pho: PhoIcon, "tie-robot": TieRobot, "nosy-till": NosyTill };
 const tile = {
   "credit-score": colors.sky, fraud: colors.orange, "ab-test": colors.main, target: colors.sky,
   transfer: colors.sky, card: colors.main, app: colors.orange, ask: colors.main, mine: colors.orange, answer: colors.sky,
-  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, "guard-dog": colors.sky, pho: colors.sky, "tie-robot": colors.sky,
+  balance: colors.sky, median: colors.main, "ice-cream": colors.sky, sun: colors.orange, swim: colors.main, thermometer: colors.sky, plane: colors.sky, shield: colors.main, snowflake: colors.sky, roulette: "#86EFAC", lottery: colors.sky, thief: colors.sky, candy: colors.sky, parrot: colors.main, prophet: colors.main, "guard-dog": colors.sky, pho: colors.sky, "tie-robot": colors.sky, "nosy-till": colors.main,
 };
 
 // A drawn, animated icon on its own colour tile; `delay` is when it appears.

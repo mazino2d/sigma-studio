@@ -9,7 +9,7 @@ const cue = z.string().optional();
 // Drawn characters (src/Characters.tsx), a cast any episode may use.
 const character = z.enum(["binh", "cuong", "sep", "an", "dung", "phat"]);
 
-const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "guard-dog", "pho", "tie-robot"]);
+const icon = z.enum(["credit-score", "fraud", "ab-test", "target", "transfer", "card", "app", "ask", "mine", "answer", "balance", "median", "ice-cream", "sun", "swim", "thermometer", "plane", "shield", "snowflake", "roulette", "lottery", "thief", "candy", "parrot", "prophet", "guard-dog", "pho", "tie-robot", "nosy-till"]);
 
 // One visual inside a scene. Shots split their scene's time evenly unless a
 // weight says otherwise; one with `at` starts when that phrase is spoken.
@@ -1484,6 +1484,120 @@ export const shotSchema = z.discriminatedUnion("type", [
     change_at: cue,
     flip_at: cue,
     bias_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A supermarket till with big ears scans Bình's trolley and blurts out that she is pregnant (baby_at); her
+    // husband has no idea (husband_at), and she has bought no diapers (none_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-hook"),
+    baby_at: cue,
+    husband_at: cue,
+    none_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An gets a letter: a coupon for diapers (open_at), with no cot in the house (none_at); he runs to the
+    // shop (run_at) and slams the counter (slam_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-coupon"),
+    open_at: cue,
+    none_at: cue,
+    run_at: cue,
+    slam_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Bình lifts a pregnancy test, two lines light up (stick_at); nobody was told (secret_at); the room goes
+    // dark and the till's ears rise outside the window (who_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-test"),
+    stick_at: cue,
+    secret_at: cue,
+    who_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A police line-up of four things from the trolley, each stepping in at its cue; a spotlight jumps between
+    // them from ask_at, with a countdown of `seconds` to the end of the shot. (src/scenes/Basket.tsx)
+    type: z.literal("cart-lineup"),
+    lotion_at: cue,
+    cotton_at: cue,
+    zinc_at: cue,
+    bag_at: cue,
+    ask_at: cue,
+    seconds: z.number().int().min(1).max(5).default(3),
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The four suspects are let go (none_at): a street full of people carries one of them each (all_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-crowd"),
+    none_at: cue,
+    all_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // Earlier mothers' trolleys roll under the till; the four things are joined up (set_at), months pass
+    // (later_at), and the line ends at a pack of diapers (diaper_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-pattern"),
+    set_at: cue,
+    later_at: cue,
+    diaper_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // The term, named at name_at; people walk into the till (people_at); four puzzle pieces fly together
+    // (join_at) and turn over into a baby's picture (reveal_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-term"),
+    name_at: cue,
+    people_at: cue,
+    join_at: cue,
+    reveal_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An laughs on the sofa; Bình's phone rings (ting_at): a coupon for hangover pills (pill_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-payback"),
+    ting_at: cue,
+    pill_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // At night An tiptoes home, mints, lemonade and balm dropping into his bag at their cues; the light snaps on
+    // over Bình and a long receipt, and his vow to quit drinking is crossed out (swear_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-caught"),
+    mint_at: cue,
+    lemon_at: cue,
+    balm_at: cue,
+    swear_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // A shop's leaflet with diapers alone (same_at) gives a shopper the creeps (creep_at); a lawn mower drives in
+    // beside them (mower_at), and it all looks like chance (chance_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-real"),
+    same_at: cue,
+    creep_at: cue,
+    mower_at: cue,
+    chance_at: cue,
+    weight: z.number().positive().default(1),
+    at: cue,
+  }),
+  z.object({
+    // An ad hits the bull's-eye on a phone (hit_at); the phone's ear is crossed out (ear_at); it was the trolley,
+    // telling the till everything (talk_at, punch_at). (src/scenes/Basket.tsx)
+    type: z.literal("cart-tip"),
+    hit_at: cue,
+    ear_at: cue,
+    talk_at: cue,
+    punch_at: cue,
     weight: z.number().positive().default(1),
     at: cue,
   }),

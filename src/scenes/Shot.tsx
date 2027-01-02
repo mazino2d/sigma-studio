@@ -21,6 +21,7 @@ import { Memory, Past, Streaks } from "./Coins";
 import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
 import { GoldHook, GoldTeach, GoldTest, GoldQuiz, GoldHeist, GoldFiles, GoldHead, GoldProof, GoldTerm, GoldCatch, GoldReal } from "./GoldShop";
+import { CartHook, CartCoupon, CartTest, CartLineup, CartCrowd, CartPattern, CartTerm, CartPayback, CartCaught, CartReal, CartTip } from "./Basket";
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
 import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
@@ -708,6 +709,28 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <GoldCatch shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "gold-real":
       return <GoldReal shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-hook":
+      return <CartHook shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-coupon":
+      return <CartCoupon shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-test":
+      return <CartTest shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-lineup":
+      return <CartLineup shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-crowd":
+      return <CartCrowd shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-pattern":
+      return <CartPattern shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-term":
+      return <CartTerm shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-payback":
+      return <CartPayback shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-caught":
+      return <CartCaught shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-real":
+      return <CartReal shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "cart-tip":
+      return <CartTip shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
