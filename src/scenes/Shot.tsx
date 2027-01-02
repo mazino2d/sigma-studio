@@ -20,6 +20,7 @@ import { Roulette } from "./Roulette";
 import { Memory, Past, Streaks } from "./Coins";
 import { Debate, Flights, Form, Retest, Tosses } from "./Cadets";
 import { AwardStage, CoinFork, FairScales, FlowerDay, FlowerHill, FlowerShop, TwoLawns } from "./FlowerShop";
+import { GoldHook, GoldTeach, GoldTest, GoldQuiz, GoldHeist, GoldFiles, GoldHead, GoldProof, GoldTerm, GoldCatch, GoldReal } from "./GoldShop";
 import { GoodCrowd, NightCam, NightMarket, OneLine, ScamDeal, ShopDoor, Siren, ThiefParade } from "./Scam";
 import { CandyBag, CandyBelief, CandyBuyers, CandyFactory, CandyGerm, CandyPay, CandyRelief, CandyRing, CandyTest } from "./Candy";
 import { ParrotBet, ParrotBrain, ParrotExam, ParrotLesson, ParrotRide, ParrotRobot, ParrotStar, ParrotVault, ParrotWalk } from "./Parrot";
@@ -685,6 +686,28 @@ export const ShotView = ({ shot, durationInFrames, unit, cue }: { shot: Shot; du
       return <PhoBeard shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "pho-peek":
       return <PhoPeek shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-hook":
+      return <GoldHook shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-teach":
+      return <GoldTeach shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-test":
+      return <GoldTest shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-quiz":
+      return <GoldQuiz shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-heist":
+      return <GoldHeist shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-files":
+      return <GoldFiles shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-head":
+      return <GoldHead shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-proof":
+      return <GoldProof shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-term":
+      return <GoldTerm shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-catch":
+      return <GoldCatch shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
+    case "gold-real":
+      return <GoldReal shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
     case "follow":
       return <Follow shot={shot} durationInFrames={durationInFrames} unit={unit} cue={cue} />;
   }
