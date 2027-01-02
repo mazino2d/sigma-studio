@@ -170,7 +170,7 @@ scenes:
     narration: >-
       Anh An khoái quá, ngồi cười vợ *giấu dở*, | thì điện thoại của chị kêu ting một cái: |
       siêu thị tặng nhà mình phiếu giảm giá… [0.5] *thuốc giải rượu*! |
-      Té ra đêm nào anh cũng lén mua kẹo bạc hà, nước chanh, với dầu gió, | mà tuần trước anh mới thề *bỏ nhậu* xong! |
+      [0.7] Té ra đêm nào anh cũng lén mua kẹo bạc hà, nước chanh, với dầu gió, | mà tuần trước anh mới thề *bỏ nhậu* xong! |
   - id: real
     beat: takeaway
     visual: "A shop's leaflet with one big diaper coupon stares at a shopper, who shivers; a lawn mower drives across the leaflet, parks beside the diapers, a wine glass hops in too; the shopper shrugs, the till whistles"

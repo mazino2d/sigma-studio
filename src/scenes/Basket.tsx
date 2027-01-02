@@ -256,7 +256,7 @@ export const CartCoupon = ({ shot, unit, cue }: Props<"cart-coupon">) => {
                   <rect x={-46} y={-31} width={92} height={62} rx={5} fill={colors.white} /><path d="M-46 -29 L0 8 L46 -29" fill="none" /><circle cy={6} r={10} fill={red} />
                 </g>
               )}
-              <Coupon x={frame >= noneAt ? 250 : 236} y={frame >= noneAt ? 92 : 150} s={pop(openAt) * (frame >= noneAt ? 0.98 : 1.24)} tilt={4 + Math.sin(frame * 0.14) * 2} thing="diapers" text="TÃ EM BÉ" />
+              <Coupon x={frame >= noneAt ? 250 : 236} y={frame >= noneAt ? 92 : 150} s={pop(openAt) * (frame >= noneAt ? 0.98 : 1.12)} tilt={4 + Math.sin(frame * 0.14) * 2} thing="diapers" text="TÃ EM BÉ" />
             </>
           ) : (
             <g transform={`translate(${slam} ${Math.abs(slam) * 0.5})`}>
@@ -424,7 +424,7 @@ export const CartCrowd = ({ shot, unit, cue }: Props<"cart-crowd">) => {
               </g>
             );
           }))}
-          {frame < allAt - 24 ? <Sign x={197} y={62} w={336} h={70} text="KHÔNG MÓN NÀO!" size={32} fill={red} color={colors.white} scale={pop(noneAt)} /> : <Sign x={197} y={62} w={300} h={66} text="AI CŨNG MUA!" size={38} fill={colors.main} scale={pop(allAt - 24)} />}
+          {frame < allAt - 24 ? <Sign x={197} y={62} w={304} h={66} text="KHÔNG MÓN NÀO!" size={29} fill={red} color={colors.white} scale={pop(noneAt)} /> : <Sign x={197} y={62} w={300} h={66} text="AI CŨNG MUA!" size={38} fill={colors.main} scale={pop(allAt - 24)} />}
         </Panel>
       </Stage>
       <Boom name="stamp" at={noneAt} volume={0.7} />
