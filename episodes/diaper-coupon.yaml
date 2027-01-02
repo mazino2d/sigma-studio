@@ -1,0 +1,222 @@
+id: diaper-coupon
+title: "Siêu thị biết vợ có bầu trước cả chồng?"
+category: real-world
+voice: vieneu-hai-dang
+disclaimer: false
+captions:
+  burn_in: [portrait]
+sources:
+  - https://www.kdnuggets.com/2012/02/how-companies-learn-your-secrets.html
+  - https://www.techdirt.com/2012/02/17/getting-past-uncanny-valley-targeted-advertising/
+  - https://en.wikipedia.org/wiki/Predictive_analytics
+cover:
+  text: "Siêu thị biết | *có bầu* trước | cả *chồng*?"
+  sub: "Ai đã mách lẻo?"
+  icon: nosy-till
+  characters: [an, binh]
+music:
+  track: playful
+  drop: answer
+# One invented story told straight through; the couple, the shop and its
+# coupons are made up, loosely after a public case: a US retailer's "pregnancy
+# prediction" score, as the New York Times told it in 2012 (first two sources).
+# - Lotion without scent, zinc, big bags of cotton balls are products named in
+#   that report (which used about 25). No single one means anything: many
+#   people buy each. Together, compared with earlier shoppers known to be
+#   pregnant, they make a good guess; hence "thường", not "always".
+# - The husband's hangover coupon is the same trick on him.
+# - The retailer then mixed in ads such as a lawn mower's next to the diapers,
+#   so that the baby ads looked random (second source).
+# - The tip says "có khi": a well-aimed ad is no proof of anything.
+# The English name is only shown, never read. The shots are in
+# src/scenes/Basket.tsx.
+scenes:
+  - id: hook
+    beat: hook
+    visual: "A supermarket till with big ears scans Bình's trolley and blurts out a baby in a speech bubble; An stands behind a shelf with question marks; a pack of diapers is stamped 0"
+    shots:
+      - type: cart-hook
+        baby_at: "có bầu"
+        husband_at: "chồng"
+        none_at: "một cái tã"
+    mascot:
+      - mood: neutral
+      - mood: surprised
+        at: "có bầu"
+    hold: 0.4
+    narration: >-
+      Có một siêu thị biết chị Bình *có bầu*, trước cả *chồng của chị*, |
+      [0.3] mà chị còn chưa mua *một cái tã* nào! |
+  - id: coupon
+    beat: situation
+    visual: "The letter box spits out an envelope, a coupon for diapers unfolds; An looks round an empty cot-less room; he storms to the counter and slams it, everything jumps: GỬI LỘN NHÀ RỒI!"
+    shots:
+      - type: cart-coupon
+        open_at: "tã em bé"
+        none_at: "làm gì có"
+        run_at: "nên anh chạy"
+        slam_at: "gửi lộn nhà"
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "tã em bé"
+      - mood: surprised
+        at: "gửi lộn nhà"
+    hold: 0.4
+    narration: >-
+      Chuyện là hôm đó, anh An nhận được phiếu giảm giá… *tã em bé*. |
+      Mà nhà anh làm gì có em bé, | nên anh chạy ra siêu thị đập bàn: *gửi lộn nhà rồi*! |
+  - id: test
+    beat: situation
+    visual: "Back home An grumbles; Bình lifts a test stick, two lines light up, hearts; then the lights dim and the till's ears and eyes rise outside the window"
+    shots:
+      - type: cart-test
+        stick_at: "giơ ra"
+        secret_at: "chưa hề kể"
+        who_at: "vậy thì siêu thị"
+    mascot:
+      - mood: neutral
+      - mood: happy
+        at: "hai vạch"
+      - mood: curious
+        at: "vậy thì siêu thị"
+    hold: 0.5
+    narration: >-
+      Ai ngờ anh về nhà kể lại, thì chị Bình cười tủm tỉm, rồi giơ ra *que thử hai vạch*. |
+      Chị định chờ tới sinh nhật anh mới nói, nên *chưa hề kể với ai*, | [ừm] vậy thì siêu thị nghe từ đâu ra? |
+  - id: suspects
+    beat: trap
+    visual: "A police line-up: lotion, cotton wool, zinc pills and a huge bag step in one by one under a swinging lamp; a spotlight jumps between them, 3-2-1"
+    shots:
+      - type: cart-lineup
+        lotion_at: "kem dưỡng"
+        cotton_at: "bông gòn"
+        zinc_at: "viên kẽm"
+        bag_at: "một cái túi"
+        ask_at: "Vậy đố bạn"
+        seconds: 3
+    mascot:
+      - mood: neutral
+      - mood: curious
+        at: "Vậy đố bạn"
+    hold: 2
+    narration: >-
+      An lục lại giỏ đồ của chị, thì chỉ thấy có bốn món: | kem dưỡng da *không mùi*, bông gòn, viên kẽm, với một cái túi thật bự. |
+      [0.3] Vậy đố bạn, món nào đã *mách lẻo*? |
+  - id: answer
+    beat: concept
+    visual: "All four are let go, and a whole street of people walks by, each carrying one of them; then trolleys of earlier mothers roll under the till: the four things light up, a line joins them, and it ends at a pack of diapers"
+    shots:
+      - type: cart-crowd
+        none_at: "Không món nào"
+        all_at: "ai mà chẳng mua"
+      - type: cart-pattern
+        at: "Nhưng cái máy"
+        set_at: "gom đủ"
+        later_at: "vài tháng sau"
+        diaper_at: "mua tã"
+    mascot:
+      - mood: surprised
+      - mood: curious
+        at: "Nhưng cái máy"
+      - mood: aha
+        at: "mua tã"
+        big: true
+    sfx:
+      - sound: riser
+        at: "mua tã"
+    hold: 0.8
+    narration: >-
+      [0.3] *Không món nào hết*! | Vì từng món một thì ai mà chẳng mua. |
+      Nhưng cái máy đã coi giỏ đồ của *hàng nghìn bà bầu* trước đó, | nên nó thấy ai gom đủ *cả bộ này*, |
+      thì vài tháng sau thường quay lại… [0.4] *mua tã*! |
+  - id: term
+    beat: concept
+    visual: "'PHÂN TÍCH DỰ ĐOÁN' and 'PREDICTIVE ANALYTICS'; little people stream into the till; four puzzle pieces with a thing on each fly together, and the finished picture is a baby"
+    shots:
+      - type: cart-term
+        name_at: "phân tích dự đoán"
+        people_at: "rất nhiều người"
+        join_at: "ghép"
+        reveal_at: "đoán ra"
+    mascot:
+      - mood: neutral
+      - mood: aha
+        at: "đoán ra"
+    hold: 0.7
+    narration: >-
+      Cách này có tên là *phân tích dự đoán*, | tức là máy học từ chuyện của rất nhiều người đi trước, |
+      rồi ghép mấy *dấu vết nhỏ xíu* của bạn lại, | để đoán ra chuyện bạn *chưa hề kể*. |
+  - id: payback
+    beat: takeaway
+    visual: "An rolls about laughing on the sofa; Bình's phone rings and a coupon unrolls: hangover pills, his grin drops; flashback: at night he tiptoes along the shop, mints, lemonade and balm drop into his bag, and the lamp snaps on over Bình with the endless receipt"
+    shots:
+      - type: cart-payback
+        ting_at: "kêu ting"
+        pill_at: "thuốc giải rượu"
+      - type: cart-caught
+        at: "Té ra"
+        mint_at: "kẹo bạc hà"
+        lemon_at: "nước chanh"
+        balm_at: "dầu gió"
+        swear_at: "bỏ nhậu"
+    mascot:
+      - mood: laugh
+      - mood: surprised
+        at: "thuốc giải rượu"
+      - mood: laugh
+        at: "bỏ nhậu"
+    hold: 1
+    narration: >-
+      Anh An khoái quá, ngồi cười vợ *giấu dở*, | thì điện thoại của chị kêu ting một cái: |
+      siêu thị tặng nhà mình phiếu giảm giá… [0.5] *thuốc giải rượu*! |
+      Té ra đêm nào anh cũng lén mua kẹo bạc hà, nước chanh, với dầu gió, | mà tuần trước anh mới thề *bỏ nhậu* xong! |
+  - id: real
+    beat: takeaway
+    visual: "A shop's leaflet with one big diaper coupon stares at a shopper, who shivers; a lawn mower drives across the leaflet, parks beside the diapers, a wine glass hops in too; the shopper shrugs, the till whistles"
+    shots:
+      - type: cart-real
+        same_at: "đã làm y"
+        creep_at: "nổi da gà"
+        mower_at: "máy cắt cỏ"
+        chance_at: "tình cờ"
+    mascot:
+      - mood: neutral
+      - mood: worried
+        at: "nổi da gà"
+      - mood: surprised
+        at: "máy cắt cỏ"
+    hold: 0.8
+    narration: >-
+      Còn ngoài đời, một chuỗi cửa hàng bên Mỹ đã làm y như vậy, |
+      rồi sợ khách *nổi da gà*, nên họ kẹp phiếu tã kế bên phiếu… *máy cắt cỏ*, | [0.3] cho khách tưởng là *tình cờ* thôi! |
+  - id: tip
+    beat: takeaway
+    visual: "An ad on a phone hits the bull's-eye; An suspects the phone's ear; then the shopping trolley behind him opens its mouth and tells the till everything"
+    shots:
+      - type: cart-tip
+        hit_at: "trúng phóc"
+        ear_at: "nghe lén"
+        talk_at: "giỏ đồ"
+        punch_at: "nhiều chuyện"
+    mascot:
+      - mood: curious
+      - mood: laugh
+        at: "nhiều chuyện"
+    hold: 0.9
+    narration: >-
+      Nên lần tới bạn thấy quảng cáo *trúng phóc* ý mình, | thì khoan nghĩ là điện thoại *nghe lén*, |
+      có khi tại cái giỏ đồ của bạn nó… [0.3] *nhiều chuyện* quá thôi! |
+  - id: follow
+    beat: takeaway
+    visual: "The channel's card; a finger taps Follow, it turns to Followed, hearts float up"
+    shots:
+      - type: follow
+        handle: "@sigma.mazino2d"
+        sub: "Hiểu trong 1 phút"
+        tap_at: "theo dõi"
+    mascot:
+      - mood: happy
+    hold: 0.8
+    narration: >-
+      Còn muốn biết dữ liệu đang *kể gì* về bạn, | thì bạn nhớ *theo dõi Sigma* nha! |
